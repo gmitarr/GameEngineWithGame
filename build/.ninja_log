@@ -1,0 +1,8 @@
+# ninja log v6
+3	11	7580597488779027	clean	928fd3fb414e28e3
+8	1966	7580597491102502	CMakeFiles/GameEngine.dir/WinEntry.cpp.obj	8d33ad2bc6deffa0
+3	1346	7580597491056419	GGengine/CMakeFiles/GGengine.dir/Window/Window.cpp.obj	c10a9a9c9345050b
+6	2024	7580597491087384	GGengine/CMakeFiles/GGengine.dir/Graphics/src/Graphics.cpp.obj	c792b1cde798719d
+2024	2181	7580597512713052	GGengine/libGGengine.dll.a	27908aa5b471f2ab
+2024	2181	7580597512713052	libGGengine.dll	27908aa5b471f2ab
+2181	2323	7580597512838023	GameEngine.exe	310997aef5e2e095

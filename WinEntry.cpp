@@ -15,6 +15,7 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLine
     MSG msg = {};
     while (GetMessage(&msg, NULL, 0, 0) > 0)
     {
+
         // If there are Window messages then process them.
         if (PeekMessage(&msg, 0, 0, 0, PM_REMOVE)) // run this and check if there is a message
         {
