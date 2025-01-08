@@ -156,8 +156,7 @@ namespace GGengine {
 		Microsoft::WRL::ComPtr<ID3D11PixelShader> pPixelShader;
 		Microsoft::WRL::ComPtr<ID3DBlob> pBlob;
 		// Load bytecode
-		// C:\\Users\\Gmitar.Minic\\GGengine\\GGengine\\Gengine\\PixelShader.cso
-		HRESULT hr = D3DReadFileToBlob(L"C:\\Users\\gmita\\Pictures\\PROJEKT_GAME_ENGINE\\GGengine\\GGengine\\GGengine\\PixelShader.cso", &pBlob);
+		HRESULT hr = D3DReadFileToBlob(L"C:/Exercises/CPP/GameEngineWithGame/build/GGengine/Shaders/PixelShader.cso", &pBlob);
 		if (FAILED(hr))
 		{
 			// Handle the error (e.g., file not found)
@@ -177,7 +176,7 @@ namespace GGengine {
 		// create a vertex shader
 		Microsoft::WRL::ComPtr<ID3D11VertexShader> pVertexShader;
 		// blob is a binary blob of a data
-		D3DReadFileToBlob(L"C:\\Users\\gmita\\Pictures\\PROJEKT_GAME_ENGINE\\GGengine\\GGengine\\GGengine\\VertexShader.cso", &pBlob);
+		D3DReadFileToBlob(L"C:/Exercises/CPP/GameEngineWithGame/build/GGengine/Shaders/VertexShader.cso", &pBlob);
 		pDevice->CreateVertexShader(pBlob->GetBufferPointer(), pBlob->GetBufferSize(), nullptr, &pVertexShader);
 
 		// bind vertex shader

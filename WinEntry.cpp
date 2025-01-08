@@ -12,8 +12,11 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLine
 
     // Run the message loop.
 
-    MSG msg = {};
-    while (GetMessage(&msg, NULL, 0, 0) > 0)
+    MSG msg = {0};
+    
+    // while (GetMessage(&msg, NULL, 0, 0) > 0) // old code
+
+    while (msg.message != WM_QUIT) // while the message is not WM_QUIT
     {
 
         // If there are Window messages then process them.
@@ -25,6 +28,9 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLine
         }
         else
         {
+            graphics.ClearBuffer(0.0f, 0.0f, 0.0f); // Clear to black
+            graphics.DrawTestTriangle();
+            graphics.EndFrame();
         }
     }
 

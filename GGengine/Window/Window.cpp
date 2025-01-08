@@ -100,9 +100,10 @@ LRESULT WindowProc(HWND hwnd, UINT uMsg, WPARAM wParam, LPARAM lParam)
             PAINTSTRUCT ps;
             HDC hdc = BeginPaint(hwnd, &ps);
 
-            // All painting occurs here, between BeginPaint and EndPaint.
-
-            FillRect(hdc, &ps.rcPaint, (HBRUSH) (COLOR_WINDOW+1));
+            // Set the color of the window (e.g., light blue)
+            HBRUSH hBrush = CreateSolidBrush(RGB(173, 216, 230)); // Light blue color
+            FillRect(hdc, &ps.rcPaint, hBrush);
+            DeleteObject(hBrush);
 
             EndPaint(hwnd, &ps);
         }

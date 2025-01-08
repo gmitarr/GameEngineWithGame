@@ -111,7 +111,7 @@ build rebuild_cache: phony CMakeFiles/rebuild_cache.util
 #############################################
 # Order-only phony target for GGengine
 
-build cmake_object_order_depends_target_GGengine: phony || .
+build cmake_object_order_depends_target_GGengine: phony || GGengine/Shaders
 
 build GGengine/CMakeFiles/GGengine.dir/Window/Window.cpp.obj: CXX_COMPILER__GGengine_unscanned_Debug C$:/Exercises/CPP/GameEngineWithGame/GGengine/Window/Window.cpp || cmake_object_order_depends_target_GGengine
   DEFINES = -DBUILD_DLL -DGGengine_EXPORTS -DUNICODE -D_UNICODE
@@ -137,7 +137,7 @@ build GGengine/CMakeFiles/GGengine.dir/Graphics/src/Graphics.cpp.obj: CXX_COMPIL
 #############################################
 # Link the shared library libGGengine.dll
 
-build libGGengine.dll GGengine/libGGengine.dll.a: CXX_SHARED_LIBRARY_LINKER__GGengine_Debug GGengine/CMakeFiles/GGengine.dir/Window/Window.cpp.obj GGengine/CMakeFiles/GGengine.dir/Graphics/src/Graphics.cpp.obj
+build libGGengine.dll GGengine/libGGengine.dll.a: CXX_SHARED_LIBRARY_LINKER__GGengine_Debug GGengine/CMakeFiles/GGengine.dir/Window/Window.cpp.obj GGengine/CMakeFiles/GGengine.dir/Graphics/src/Graphics.cpp.obj || GGengine/Shaders
   LANGUAGE_COMPILE_FLAGS = -g
   LINK_LIBRARIES = -ld3d11  -ld3dcompiler  -lkernel32 -luser32 -lgdi32 -lwinspool -lshell32 -lole32 -loleaut32 -luuid -lcomdlg32 -ladvapi32
   OBJECT_DIR = GGengine\CMakeFiles\GGengine.dir
@@ -147,6 +147,12 @@ build libGGengine.dll GGengine/libGGengine.dll.a: CXX_SHARED_LIBRARY_LINKER__GGe
   TARGET_FILE = libGGengine.dll
   TARGET_IMPLIB = GGengine\libGGengine.dll.a
   TARGET_PDB = GGengine.dll.dbg
+
+
+#############################################
+# Utility command for Shaders
+
+build GGengine/Shaders: phony GGengine/CMakeFiles/Shaders GGengine/Shaders/PixelShader.cso GGengine/Shaders/VertexShader.cso
 
 
 #############################################
@@ -172,12 +178,38 @@ build GGengine/CMakeFiles/rebuild_cache.util: CUSTOM_COMMAND
 
 build GGengine/rebuild_cache: phony GGengine/CMakeFiles/rebuild_cache.util
 
+
+#############################################
+# Phony custom command for GGengine\CMakeFiles\Shaders
+
+build GGengine/CMakeFiles/Shaders | ${cmake_ninja_workdir}GGengine/CMakeFiles/Shaders: phony GGengine/Shaders/VertexShader.cso GGengine/Shaders/PixelShader.cso
+
+
+#############################################
+# Custom command for GGengine\Shaders\PixelShader.cso
+
+build GGengine/Shaders/PixelShader.cso | ${cmake_ninja_workdir}GGengine/Shaders/PixelShader.cso: CUSTOM_COMMAND C$:/Exercises/CPP/GameEngineWithGame/GGengine/Graphics/Shaders/PixelShader.hlsl
+  COMMAND = C:\WINDOWS\system32\cmd.exe /C "cd /D C:\Exercises\CPP\GameEngineWithGame\build\GGengine && "C:\Program Files (x86)\Windows Kits\10\bin\10.0.22000.0\x64\fxc.exe" /T ps_5_0 /Fo C:/Exercises/CPP/GameEngineWithGame/build/GGengine/Shaders/PixelShader.cso C:/Exercises/CPP/GameEngineWithGame/GGengine/Graphics/Shaders/PixelShader.hlsl"
+  DESC = Compiling PixelShader.hlsl
+  restat = 1
+
+
+#############################################
+# Custom command for GGengine\Shaders\VertexShader.cso
+
+build GGengine/Shaders/VertexShader.cso | ${cmake_ninja_workdir}GGengine/Shaders/VertexShader.cso: CUSTOM_COMMAND C$:/Exercises/CPP/GameEngineWithGame/GGengine/Graphics/Shaders/VertexShader.hlsl
+  COMMAND = C:\WINDOWS\system32\cmd.exe /C "cd /D C:\Exercises\CPP\GameEngineWithGame\build\GGengine && "C:\Program Files (x86)\Windows Kits\10\bin\10.0.22000.0\x64\fxc.exe" /T vs_5_0 /Fo C:/Exercises/CPP/GameEngineWithGame/build/GGengine/Shaders/VertexShader.cso C:/Exercises/CPP/GameEngineWithGame/GGengine/Graphics/Shaders/VertexShader.hlsl"
+  DESC = Compiling VertexShader.hlsl
+  restat = 1
+
 # =============================================================================
 # Target aliases.
 
 build GGengine: phony libGGengine.dll
 
 build GameEngine: phony GameEngine.exe
+
+build Shaders: phony GGengine/Shaders
 
 # =============================================================================
 # Folder targets.
@@ -194,7 +226,7 @@ build all: phony GameEngine.exe GGengine/all
 #############################################
 # Folder: C:/Exercises/CPP/GameEngineWithGame/build/GGengine
 
-build GGengine/all: phony libGGengine.dll
+build GGengine/all: phony libGGengine.dll GGengine/Shaders
 
 # =============================================================================
 # Built-in targets
