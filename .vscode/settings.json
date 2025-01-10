@@ -1,0 +1,8 @@
+{
+    "files.associations": {
+        "*.dpf": "yaml",
+        "*.rh": "cpp",
+        "chrono": "cpp",
+        "cmath": "cpp"
+    }
+}

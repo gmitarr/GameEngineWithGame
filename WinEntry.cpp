@@ -1,5 +1,30 @@
 #include "Window.h"
 #include "Graphics.h"
+#include <chrono>
+#include <math.h>
+
+// void TriangleExample(GGengine::Graphics *graphics)
+// {
+//     int i = 0;
+//     if (i <= 10000)
+//     {
+//         float speed = 0.1f;
+//         float amplitude = 0.1f;
+
+//         // Calculate a slow offset using a sine wave
+//         float slowOffset = sin(i * speed) * amplitude;  // Adjust speed and amplitude
+//         float slowOffset2 = cos(i * speed) * amplitude; // Adjust speed and amplitude
+//         float slowOffset3 = cos(i * speed) * amplitude; // Adjust speed and amplitude
+//         graphics.ClearBuffer(0.0f, 0.0f, 0.0f);         // Clear to black
+//         graphics.DrawTestTriangle(slowOffset, slowOffset2, slowOffset3);
+//         graphics.EndFrame();
+//         i++;
+//     }
+//     else
+//     {
+//         i = 0;
+//     }
+// }
 
 int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLine, INT nCmdShow)
 {
@@ -13,7 +38,8 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLine
     // Run the message loop.
 
     MSG msg = {0};
-    
+    int i = 0;
+
     // while (GetMessage(&msg, NULL, 0, 0) > 0) // old code
 
     while (msg.message != WM_QUIT) // while the message is not WM_QUIT
@@ -28,9 +54,24 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLine
         }
         else
         {
-            graphics.ClearBuffer(0.0f, 0.0f, 0.0f); // Clear to black
-            graphics.DrawTestTriangle();
-            graphics.EndFrame();
+            if (i <= 10000)
+            {
+                float speed = 0.1f;
+                float amplitude = 0.1f;
+
+                // Calculate a slow offset using a sine wave
+                float slowOffset = sin(i * speed) * amplitude;  // Adjust speed and amplitude
+                float slowOffset2 = cos(i * speed) * amplitude; // Adjust speed and amplitude
+                float slowOffset3 = cos(i * speed) * amplitude; // Adjust speed and amplitude
+                graphics.ClearBuffer(0.0f, 0.0f, 0.0f);         // Clear to black
+                graphics.DrawTestTriangle(slowOffset, slowOffset2, slowOffset3);
+                graphics.EndFrame();
+                i++;
+            }
+            else
+            {
+                i = 0;
+            }
         }
     }
 

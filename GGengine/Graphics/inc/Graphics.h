@@ -15,6 +15,7 @@
 #pragma once
 
 #include <d3d11.h>
+#include <DirectXMath.h>
 #include <d3dcompiler.h>
 #include <dxgi.h>
 #include <iostream>
@@ -54,9 +55,11 @@ namespace GGengine {
 
 		VOID EndFrame();  
 		VOID ClearBuffer(float red, float green, float blue) noexcept;
-		VOID DrawTestTriangle();
+		VOID DrawTestTriangle(float offset1, float offset2, float offset3);
+		VOID DrawTestCube(float angle);
 
 
+		HWND getWindowHandle() const { return m_hWnd; }
 		
 
 
@@ -73,6 +76,10 @@ namespace GGengine {
 
 		Microsoft::WRL::ComPtr<IDXGISwapChain>				pSwap;
 		Microsoft::WRL::ComPtr<ID3D11RenderTargetView>		pTarget;
+		Microsoft::WRL::ComPtr<ID3D11Buffer>				pConstantBuffer;
+
+		HWND m_hWnd;
+
 
 	};
 
