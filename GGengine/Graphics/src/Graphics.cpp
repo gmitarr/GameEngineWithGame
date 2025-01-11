@@ -348,6 +348,12 @@ namespace GGengine
          */
         m_pDevice->CreateBuffer(&bd, &sd, &pVertexBuffer);
 
+        // we are setting the vertex buffer to the input assembler stage of the pipeline
+        // the GPU can access it during the draw call
+        const UINT stride = sizeof(Vertex);
+        const UINT offset = 0u;
+        m_pContext->IASetVertexBuffers(0u, 1u, pVertexBuffer.GetAddressOf(), &stride, &offset);
+
         // Indices for the hexagon vertices in the vertex buffer
         const unsigned short indices[] =
             {
@@ -371,12 +377,17 @@ namespace GGengine
 
         m_pContext->IASetIndexBuffer(pIndexBuffer.Get(), DXGI_FORMAT_R16_UINT, 0u);
 
-        // we are setting the vertex buffer to the input assembler stage of the pipeline
-        // the GPU can access it during the draw call
-        const UINT stride = sizeof(Vertex);
-        const UINT offset = 0u;
-        m_pContext->IASetVertexBuffers(0u, 1u, pVertexBuffer.GetAddressOf(), &stride, &offset);
 
+        // Create constant buffer for transformation matrix
+        struct ConstantBuffer
+        {
+            struct 
+            {
+                float element[4][4];
+            }transformation;
+            
+        };
+        
         /* Pixel Shader */
         // Empty Pixel Shader COM object
         Microsoft::WRL::ComPtr<ID3D11PixelShader> pPixelShader;
