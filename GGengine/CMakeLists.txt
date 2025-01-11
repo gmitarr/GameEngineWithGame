@@ -17,7 +17,7 @@ target_include_directories(GGengine PUBLIC
     ${CMAKE_SOURCE_DIR}/GGengine/Graphics/inc
 )
 
-# Link Direct3D 11 and Direct3D Compiler libraries
+# Link Direct3D 11, Direct3D Compiler, and DirectX Error libraries
 target_link_libraries(GGengine d3d11 d3dcompiler)
 
 # Define DLL-specific macros for Windows in the library
@@ -26,7 +26,7 @@ target_compile_definitions(GGengine PRIVATE BUILD_DLL)
 # Set the output directory for DLL files to be the same as the executable
 set_target_properties(GGengine PROPERTIES RUNTIME_OUTPUT_DIRECTORY ${CMAKE_BINARY_DIR})
 
-# Set the shader source and output directorie path variables
+# Set the shader source and output directory path variables
 set(SHADER_SRC_DIR "${CMAKE_SOURCE_DIR}/GGengine/Graphics/Shaders")
 # Create Shader Folder in build directory
 set(SHADER_BIN_DIR "${CMAKE_BINARY_DIR}/GGengine/Shaders")

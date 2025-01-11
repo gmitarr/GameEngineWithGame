@@ -23,6 +23,7 @@
 #include <string>
 #include <wrl.h>
 #include "pch.h"
+#include <cmath>
 
 
 /* INCLUDES ***************************************************************************************/
@@ -56,7 +57,8 @@ namespace GGengine {
 		VOID EndFrame();  
 		VOID ClearBuffer(float red, float green, float blue) noexcept;
 		VOID DrawTestTriangle(float offset1, float offset2, float offset3);
-		VOID DrawTestHexagon();
+		VOID DrawTestHexagonWithoutIndices(float wobble);
+		VOID DrawTestHexagonWithIndices(float wobble);
 		VOID DrawTestCube(float angle);
 
 

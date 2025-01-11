@@ -1,9 +1,56 @@
 #include "Window.h"
 #include "Graphics.h"
-#include <chrono>
 #include <math.h>
 
 
+// Predeclarations
+VOID TriangleExample(GGengine::Graphics *graphics, int *i);
+VOID HexagonWithoutIndicesExample(GGengine::Graphics *graphics, int *i);
+VOID HexagonWithIndicesExample(GGengine::Graphics *graphics);
+
+
+
+int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLine, INT nCmdShow)
+{
+
+    Window Window(L"First VSCode Window", hInstance);
+    Window.RegisterNewClass();
+    Window.CallWindow(nCmdShow);
+
+    GGengine::Graphics graphics(Window.GetHWND());
+
+    // Run the message loop.
+
+    MSG msg = {0};
+    int *i = new int; // Allocate memory for the integer and initialize it to 0
+    *i = 0;           // Set the value of the integer to 0
+    // while (GetMessage(&msg, NULL, 0, 0) > 0) // old code
+
+    while (msg.message != WM_QUIT) // while the message is not WM_QUIT
+    {
+
+        // If there are Window messages then process them.
+        if (PeekMessage(&msg, 0, 0, 0, PM_REMOVE)) // run this and check if there is a message
+        {
+            // translate and send message
+            TranslateMessage(&msg);
+            DispatchMessage(&msg);
+        }
+        else
+        {
+
+            // TriangleExample(&graphics, i);
+            // HexagonWithoutIndicesExample(&graphics, i);
+            HexagonWithIndicesExample(&graphics);
+
+        }
+    }
+
+    return 0;
+}
+
+
+// EXAMPLE CODE
 void TriangleExample(GGengine::Graphics *graphics, int *i)
 {
 
@@ -27,40 +74,30 @@ void TriangleExample(GGengine::Graphics *graphics, int *i)
     }
 }
 
-int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLine, INT nCmdShow)
+VOID HexagonWithoutIndicesExample(GGengine::Graphics *graphics, int *i)
 {
-
-    Window Window(L"First VSCode Window", hInstance);
-    Window.RegisterNewClass();
-    Window.CallWindow(nCmdShow);
-
-    GGengine::Graphics graphics(Window.GetHWND());
-
-    // Run the message loop.
-
-    MSG msg = {0};
-    int i = 0;
-
-    // while (GetMessage(&msg, NULL, 0, 0) > 0) // old code
-
-    while (msg.message != WM_QUIT) // while the message is not WM_QUIT
+    if (*i <= 10000)
     {
+        float speed = 0.1f;
+        float amplitude = 0.1f;
 
-        // If there are Window messages then process them.
-        if (PeekMessage(&msg, 0, 0, 0, PM_REMOVE)) // run this and check if there is a message
-        {
-            // translate and send message
-            TranslateMessage(&msg);
-            DispatchMessage(&msg);
-        }
-        else
-        {
-
-            TriangleExample(&graphics, &i);
-            // graphics.DrawTestHexagon();
-
-        }
+        // Calculate a slow offset using a sine wave
+        float slowOffset = sin(*i * speed) * amplitude;  // Adjust speed and amplitude
+        graphics->ClearBuffer(0.0f, 0.0f, 0.0f);         // Clear to black
+        graphics->DrawTestHexagonWithoutIndices(slowOffset);
+        graphics->EndFrame();
+        (*i)++;
     }
-
-    return 0;
+    else
+    {
+        *i = 0;
+    }
 }
+
+VOID HexagonWithIndicesExample(GGengine::Graphics *graphics)
+{
+    graphics->ClearBuffer(0.0f, 0.0f, 0.0f); // Clear to black
+    graphics->DrawTestHexagonWithIndices(1.0f);
+    graphics->EndFrame();
+}
+// END EXAMPLE CODE
