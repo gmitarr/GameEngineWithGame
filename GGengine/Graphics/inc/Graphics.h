@@ -56,6 +56,7 @@ namespace GGengine {
 		VOID EndFrame();  
 		VOID ClearBuffer(float red, float green, float blue) noexcept;
 		VOID DrawTestTriangle(float offset1, float offset2, float offset3);
+		VOID DrawTestHexagon();
 		VOID DrawTestCube(float angle);
 
 
@@ -71,12 +72,12 @@ namespace GGengine {
 		// 3rd Reason is 
 
 		//We use pDevice to create stuff and pContext issues commands
-		Microsoft::WRL::ComPtr<ID3D11Device>				pDevice;
-		Microsoft::WRL::ComPtr<ID3D11DeviceContext>			pContext;
+		Microsoft::WRL::ComPtr<ID3D11Device>				m_pDevice;
+		Microsoft::WRL::ComPtr<ID3D11DeviceContext>			m_pContext;
 
-		Microsoft::WRL::ComPtr<IDXGISwapChain>				pSwap;
-		Microsoft::WRL::ComPtr<ID3D11RenderTargetView>		pTarget;
-		Microsoft::WRL::ComPtr<ID3D11Buffer>				pConstantBuffer;
+		Microsoft::WRL::ComPtr<IDXGISwapChain>				m_pSwap;
+		Microsoft::WRL::ComPtr<ID3D11RenderTargetView>		m_pTarget;
+		Microsoft::WRL::ComPtr<ID3D11Buffer>				m_pConstantBuffer;
 
 		HWND m_hWnd;
 

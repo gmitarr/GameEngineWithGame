@@ -40,46 +40,46 @@ namespace GGengine
             0,
             D3D11_SDK_VERSION,
             &sd, // pointer to a descriptor structure
-            &pSwap,
-            &pDevice,
+            &m_pSwap,
+            &m_pDevice,
             nullptr,
-            &pContext);
+            &m_pContext);
 
         Microsoft::WRL::ComPtr<ID3D11Resource> pBackBuffer;
-        pSwap->GetBuffer(0, __uuidof(ID3D11Resource), &pBackBuffer);
-        pDevice->CreateRenderTargetView(pBackBuffer.Get(), nullptr, &pTarget);
+        m_pSwap->GetBuffer(0, __uuidof(ID3D11Resource), &pBackBuffer);
+        m_pDevice->CreateRenderTargetView(pBackBuffer.Get(), nullptr, &m_pTarget);
     }
 
     // Destructor
     Graphics::~Graphics()
     {
-        if (pContext != nullptr)
+        if (m_pContext != nullptr)
         {
-            pContext->Release();
+            m_pContext->Release();
         }
-        if (pSwap != nullptr)
+        if (m_pSwap != nullptr)
         {
-            pSwap->Release();
+            m_pSwap->Release();
         }
-        if (pDevice != nullptr)
+        if (m_pDevice != nullptr)
         {
-            pDevice->Release();
+            m_pDevice->Release();
         }
-        if (pTarget != nullptr)
+        if (m_pTarget != nullptr)
         {
-            pTarget->Release();
+            m_pTarget->Release();
         }
     }
 
     void Graphics::EndFrame()
     {
-        HRESULT hresult = pSwap->Present(1u, 0u);
+        HRESULT hresult = m_pSwap->Present(1u, 0u);
     }
 
     VOID Graphics::ClearBuffer(float red, float green, float blue) noexcept
     {
         const float color[] = {red, green, blue, 1.0f};
-        pContext->ClearRenderTargetView(pTarget.Get(), color);
+        m_pContext->ClearRenderTargetView(m_pTarget.Get(), color);
     }
 
     VOID Graphics::DrawTestTriangle(float offset1, float offset2, float offset3)
@@ -98,12 +98,13 @@ namespace GGengine
 
                 // Additional triangle
                 /* It appears behind the first one because its being rendered after the 1st triangle vertices obviously */
-                { 0.5f + offset1,  1.0f, 1.0f, 1.0f, 0.0f }, // top of second triangle (yellow)
-                { 1.0f + offset2,  -0.5f, 0.0f, 1.0f, 1.0f }, // right corner of second triangle (cyan)
-                { 0.5f + offset3,  -0.5f, 1.0f, 0.0f, 1.0f }, // bottom left corner of second triangle (magenta)
+                {0.5f + offset1, 1.0f, 1.0f, 1.0f, 0.0f},  // top of second triangle (yellow)
+                {1.0f + offset2, -0.5f, 0.0f, 1.0f, 1.0f}, // right corner of second triangle (cyan)
+                {0.5f + offset3, -0.5f, 1.0f, 0.0f, 1.0f}, // bottom left corner of second triangle (magenta)
             };
-
+        // Empty Vertex Buffer COM object
         Microsoft::WRL::ComPtr<ID3D11Buffer> pVertexBuffer;
+        // Buffer Descriptor
         D3D11_BUFFER_DESC bd = {};
         bd.BindFlags = D3D11_BIND_VERTEX_BUFFER;
         bd.Usage = D3D11_USAGE_DEFAULT;
@@ -111,32 +112,55 @@ namespace GGengine
         bd.MiscFlags = 0u;
         bd.ByteWidth = sizeof(vertices);
         bd.StructureByteStride = sizeof(Vertex);
+        // Subresource Data
         D3D11_SUBRESOURCE_DATA sd = {};
         sd.pSysMem = vertices;
 
-        pDevice->CreateBuffer(&bd, &sd, &pVertexBuffer);
+        /* Creating the Vertex Buffer with this function by passing:
+         * the vertex buffer COM object
+         * the buffer descriptor
+         * and the subresource data
+         */
+        m_pDevice->CreateBuffer(&bd, &sd, &pVertexBuffer);
 
+        // we are setting the vertex buffer to the input assembler stage of the pipeline 
+        // the GPU can access it during the draw call  
         const UINT stride = sizeof(Vertex);
         const UINT offset = 0u;
-        pContext->IASetVertexBuffers(0u, 1u, pVertexBuffer.GetAddressOf(), &stride, &offset);
+        m_pContext->IASetVertexBuffers(0u, 1u, pVertexBuffer.GetAddressOf(), &stride, &offset);
 
+        /* Pixel Shader */
+        // Empty Pixel Shader COM object
         Microsoft::WRL::ComPtr<ID3D11PixelShader> pPixelShader;
+        // Blob for Pixel Shader
+        // Blob (Binary Large Object) is a data structure that holds compiled shader code
         Microsoft::WRL::ComPtr<ID3DBlob> pBlob;
-
+        // Compile the Pixel Shader file and check for errors
         HRESULT hr = D3DReadFileToBlob(L"C:/Exercises/CPP/GameEngineWithGame/build/GGengine/Shaders/PixelShader.cso", &pBlob);
         if (FAILED(hr))
         {
             MessageBox(nullptr, L"Failed to load PixelShader.cso", L"Error", MB_OK);
         }
+        // Create the Pixel Shader 
+        m_pDevice->CreatePixelShader(pBlob->GetBufferPointer(), pBlob->GetBufferSize(), nullptr, &pPixelShader);
+        m_pContext->PSSetShader(pPixelShader.Get(), nullptr, 0u);
 
-        pDevice->CreatePixelShader(pBlob->GetBufferPointer(), pBlob->GetBufferSize(), nullptr, &pPixelShader);
-        pContext->PSSetShader(pPixelShader.Get(), nullptr, 0u);
-
+        /* Vertex Shader */
+        // Empty Vertex Shader COM object
         Microsoft::WRL::ComPtr<ID3D11VertexShader> pVertexShader;
         D3DReadFileToBlob(L"C:/Exercises/CPP/GameEngineWithGame/build/GGengine/Shaders/VertexShader.cso", &pBlob);
-        pDevice->CreateVertexShader(pBlob->GetBufferPointer(), pBlob->GetBufferSize(), nullptr, &pVertexShader);
-        pContext->VSSetShader(pVertexShader.Get(), 0, 0);
+        // Create the Vertex Shader
+        m_pDevice->CreateVertexShader(pBlob->GetBufferPointer(), pBlob->GetBufferSize(), nullptr, &pVertexShader);
+        // Set the Vertex Shader to the Input Assembler stage of the pipeline
+        // the GPU can access it during the draw call
+        m_pContext->VSSetShader(pVertexShader.Get(), 0, 0);
 
+        // Input Layout  
+        // The InputLayout in Direct3D 11 defines how the vertex data is interpreted by the input-assembler stage of the graphics pipeline. 
+        // It specifies the format of the vertex data, including the types and order of the elements in each vertex, such as position, color, texture coordinates, normals, etc.
+        /* Purpose of InputLayout */
+        /* The InputLayout is used to describe the structure of the vertex data so that the GPU knows how to read and interpret the data correctly. It ensures that the vertex data in the vertex buffer matches the input expected by the vertex shader.
+        */
         Microsoft::WRL::ComPtr<ID3D11InputLayout> pInputLayout;
         const D3D11_INPUT_ELEMENT_DESC ied[] =
             {
@@ -144,15 +168,16 @@ namespace GGengine
                 {"Color", 0, DXGI_FORMAT_R32G32B32_FLOAT, 0, 8u, D3D11_INPUT_PER_VERTEX_DATA, 0} // Added color input layout
             };
 
-        pDevice->CreateInputLayout(
+        m_pDevice->CreateInputLayout(
             ied, (UINT)std::size(ied),
             pBlob->GetBufferPointer(),
             pBlob->GetBufferSize(),
-            &pInputLayout);
+            &pInputLayout
+            );
 
-        pContext->IASetInputLayout(pInputLayout.Get());
-        pContext->OMSetRenderTargets(1u, pTarget.GetAddressOf(), nullptr);
-        pContext->IASetPrimitiveTopology(D3D11_PRIMITIVE_TOPOLOGY_TRIANGLELIST);
+        m_pContext->IASetInputLayout(pInputLayout.Get());
+        m_pContext->OMSetRenderTargets(1u, m_pTarget.GetAddressOf(), nullptr);
+        m_pContext->IASetPrimitiveTopology(D3D11_PRIMITIVE_TOPOLOGY_TRIANGLELIST);
 
         RECT rect;
         GetClientRect(m_hWnd, &rect);
@@ -166,9 +191,150 @@ namespace GGengine
         viewport.MaxDepth = 1.0f;
         viewport.TopLeftX = 0;
         viewport.TopLeftY = 0;
-        pContext->RSSetViewports(1u, &viewport);
+        m_pContext->RSSetViewports(1u, &viewport);
 
-        pContext->Draw((UINT)std::size(vertices), 0u);
+        m_pContext->Draw((UINT)std::size(vertices), 0u);
+    }
+
+
+
+    VOID Graphics::DrawTestHexagon()    // DrawTestHexagon function definition
+    {
+        struct Vertex
+        {
+            float x, y;    // Position
+            float r, g, b; // Added color components
+        };
+
+        const Vertex vertices[] =
+            {
+                {0.0f, 0.5f, 1.0f, 0.0f, 0.0f}, // top of hexagon (red)
+                {0.5f, 0.25f, 0.0f, 1.0f, 0.0f}, // top right of hexagon (green)
+                {0.5f, -0.25f, 0.0f, 0.0f, 1.0f}, // bottom right of hexagon (blue)
+                {0.0f, -0.5f, 1.0f, 1.0f, 0.0f}, // bottom of hexagon (yellow)
+                {-0.5f, -0.25f, 0.0f, 1.0f, 1.0f}, // bottom left of hexagon (cyan)
+                {-0.5f, 0.25f, 1.0f, 0.0f, 1.0f}, // top left of hexagon (magenta)
+            };
+
+
+        // Empty Vertex Buffer COM object
+        Microsoft::WRL::ComPtr<ID3D11Buffer> pVertexBuffer;
+        // Buffer Descriptor
+        D3D11_BUFFER_DESC bd = {};
+        bd.BindFlags = D3D11_BIND_VERTEX_BUFFER;
+        bd.Usage = D3D11_USAGE_DEFAULT;
+        bd.CPUAccessFlags = 0u;
+        bd.MiscFlags = 0u;
+        bd.ByteWidth = sizeof(vertices);
+        bd.StructureByteStride = sizeof(Vertex);
+        // Subresource Data
+        D3D11_SUBRESOURCE_DATA sd = {};
+        sd.pSysMem = vertices;
+
+        /* Creating the Vertex Buffer with this function by passing:
+         * the vertex buffer COM object
+         * the buffer descriptor
+         * and the subresource data
+         */
+        m_pDevice->CreateBuffer(&bd, &sd, &pVertexBuffer);
+
+                // Indices for the hexagon vertices in the vertex buffer 
+        const unsigned short indices[] =
+        {
+            0, 1, 2,
+            0, 2, 3,
+            0, 3, 4,
+            0, 4, 5,
+            0, 5, 1
+        };
+
+        Microsoft::WRL::ComPtr<ID3D11Buffer> pIndexBuffer;
+        D3D11_BUFFER_DESC ibd = {};
+        ibd.BindFlags = D3D11_BIND_INDEX_BUFFER;
+        ibd.Usage = D3D11_USAGE_DEFAULT;
+        ibd.CPUAccessFlags = 0u;
+        ibd.MiscFlags = 0u;
+        ibd.ByteWidth = sizeof(indices);
+        ibd.StructureByteStride = sizeof(unsigned short);
+        D3D11_SUBRESOURCE_DATA isd = {};
+        isd.pSysMem = indices;
+        m_pDevice->CreateBuffer(&ibd, &isd, &pIndexBuffer);
+        
+        m_pContext->IASetIndexBuffer(pIndexBuffer.Get(), DXGI_FORMAT_R16_UINT, 0u); 
+         
+         
+        // we are setting the vertex buffer to the input assembler stage of the pipeline 
+        // the GPU can access it during the draw call  
+        const UINT stride = sizeof(Vertex);
+        const UINT offset = 0u;
+        m_pContext->IASetVertexBuffers(0u, 1u, pVertexBuffer.GetAddressOf(), &stride, &offset);
+
+        
+        /* Pixel Shader */
+        // Empty Pixel Shader COM object
+        Microsoft::WRL::ComPtr<ID3D11PixelShader> pPixelShader;
+        // Blob for Pixel Shader
+        // Blob (Binary Large Object) is a data structure that holds compiled shader code
+        Microsoft::WRL::ComPtr<ID3DBlob> pBlob;
+        // Compile the Pixel Shader file and check for errors
+        HRESULT hr = D3DReadFileToBlob(L"C:/Exercises/CPP/GameEngineWithGame/build/GGengine/Shaders/PixelShader.cso", &pBlob);
+        if (FAILED(hr))
+        {
+            MessageBox(nullptr, L"Failed to load PixelShader.cso", L"Error", MB_OK);
+        }
+        // Create the Pixel Shader 
+        m_pDevice->CreatePixelShader(pBlob->GetBufferPointer(), pBlob->GetBufferSize(), nullptr, &pPixelShader);
+        m_pContext->PSSetShader(pPixelShader.Get(), nullptr, 0u);
+
+        /* Vertex Shader */
+        // Empty Vertex Shader COM object
+        Microsoft::WRL::ComPtr<ID3D11VertexShader> pVertexShader;
+        D3DReadFileToBlob(L"C:/Exercises/CPP/GameEngineWithGame/build/GGengine/Shaders/VertexShader.cso", &pBlob);
+        // Create the Vertex Shader
+        m_pDevice->CreateVertexShader(pBlob->GetBufferPointer(), pBlob->GetBufferSize(), nullptr, &pVertexShader);
+        // Set the Vertex Shader to the Input Assembler stage of the pipeline
+        // the GPU can access it during the draw call
+        m_pContext->VSSetShader(pVertexShader.Get(), 0, 0);
+
+        // Input Layout  
+        // The InputLayout in Direct3D 11 defines how the vertex data is interpreted by the input-assembler stage of the graphics pipeline. 
+        // It specifies the format of the vertex data, including the types and order of the elements in each vertex, such as position, color, texture coordinates, normals, etc.
+        /* Purpose of InputLayout */
+        /* The InputLayout is used to describe the structure of the vertex data so that the GPU knows how to read and interpret the data correctly. It ensures that the vertex data in the vertex buffer matches the input expected by the vertex shader.
+        */
+        Microsoft::WRL::ComPtr<ID3D11InputLayout> pInputLayout;
+        const D3D11_INPUT_ELEMENT_DESC ied[] =
+            {
+                {"Position", 0, DXGI_FORMAT_R32G32_FLOAT, 0, 0, D3D11_INPUT_PER_VERTEX_DATA, 0},
+                {"Color", 0, DXGI_FORMAT_R32G32B32_FLOAT, 0, 8u, D3D11_INPUT_PER_VERTEX_DATA, 0} // Added color input layout
+            };
+
+        m_pDevice->CreateInputLayout(
+            ied, (UINT)std::size(ied),
+            pBlob->GetBufferPointer(),
+            pBlob->GetBufferSize(),
+            &pInputLayout
+            );
+
+        m_pContext->IASetInputLayout(pInputLayout.Get());
+        m_pContext->OMSetRenderTargets(1u, m_pTarget.GetAddressOf(), nullptr);
+        m_pContext->IASetPrimitiveTopology(D3D11_PRIMITIVE_TOPOLOGY_TRIANGLELIST);
+
+        RECT rect;
+        GetClientRect(m_hWnd, &rect);
+        float width = static_cast<float>(rect.right - rect.left);
+        float height = static_cast<float>(rect.bottom - rect.top);
+
+        D3D11_VIEWPORT viewport;
+        viewport.Width = width;
+        viewport.Height = height;
+        viewport.MinDepth = 0.0f;
+        viewport.MaxDepth = 1.0f;
+        viewport.TopLeftX = 0;
+        viewport.TopLeftY = 0;
+        m_pContext->RSSetViewports(1u, &viewport);
+
+        m_pContext->DrawIndexed((UINT)std::size(indices), 0u, 0u); 
     }
 
 } // end namespace GGengine

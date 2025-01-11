@@ -3,28 +3,29 @@
 #include <chrono>
 #include <math.h>
 
-// void TriangleExample(GGengine::Graphics *graphics)
-// {
-//     int i = 0;
-//     if (i <= 10000)
-//     {
-//         float speed = 0.1f;
-//         float amplitude = 0.1f;
 
-//         // Calculate a slow offset using a sine wave
-//         float slowOffset = sin(i * speed) * amplitude;  // Adjust speed and amplitude
-//         float slowOffset2 = cos(i * speed) * amplitude; // Adjust speed and amplitude
-//         float slowOffset3 = cos(i * speed) * amplitude; // Adjust speed and amplitude
-//         graphics.ClearBuffer(0.0f, 0.0f, 0.0f);         // Clear to black
-//         graphics.DrawTestTriangle(slowOffset, slowOffset2, slowOffset3);
-//         graphics.EndFrame();
-//         i++;
-//     }
-//     else
-//     {
-//         i = 0;
-//     }
-// }
+void TriangleExample(GGengine::Graphics *graphics, int *i)
+{
+
+    if (*i <= 10000)
+    {
+        float speed = 0.1f;
+        float amplitude = 0.1f;
+
+        // Calculate a slow offset using a sine wave
+        float slowOffset = sin(*i * speed) * amplitude;  // Adjust speed and amplitude
+        float slowOffset2 = cos(*i * speed) * amplitude; // Adjust speed and amplitude
+        float slowOffset3 = cos(*i * speed) * amplitude; // Adjust speed and amplitude
+        graphics->ClearBuffer(0.0f, 0.0f, 0.0f);         // Clear to black
+        graphics->DrawTestTriangle(slowOffset, slowOffset2, slowOffset3);
+        graphics->EndFrame();
+        (*i)++;
+    }
+    else
+    {
+        *i = 0;
+    }
+}
 
 int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLine, INT nCmdShow)
 {
@@ -54,24 +55,10 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLine
         }
         else
         {
-            if (i <= 10000)
-            {
-                float speed = 0.1f;
-                float amplitude = 0.1f;
 
-                // Calculate a slow offset using a sine wave
-                float slowOffset = sin(i * speed) * amplitude;  // Adjust speed and amplitude
-                float slowOffset2 = cos(i * speed) * amplitude; // Adjust speed and amplitude
-                float slowOffset3 = cos(i * speed) * amplitude; // Adjust speed and amplitude
-                graphics.ClearBuffer(0.0f, 0.0f, 0.0f);         // Clear to black
-                graphics.DrawTestTriangle(slowOffset, slowOffset2, slowOffset3);
-                graphics.EndFrame();
-                i++;
-            }
-            else
-            {
-                i = 0;
-            }
+            TriangleExample(&graphics, &i);
+            // graphics.DrawTestHexagon();
+
         }
     }
 
