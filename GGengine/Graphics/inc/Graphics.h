@@ -15,7 +15,7 @@
 #pragma once
 
 #include <d3d11.h>
-#include <DirectXMath.h>
+#include <directxmath.h>
 #include <d3dcompiler.h>
 #include <dxgi.h>
 #include <iostream>
@@ -24,6 +24,7 @@
 #include <wrl.h>
 #include "pch.h"
 #include <cmath>
+
 
 
 /* INCLUDES ***************************************************************************************/

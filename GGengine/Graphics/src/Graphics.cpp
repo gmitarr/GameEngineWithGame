@@ -1,6 +1,6 @@
 #include "Graphics.h"
 #include <comdef.h>
-
+#include <sstream>
 
 #pragma comment(lib, "d3d11.lib")
 #pragma comment(lib, "D3DCompiler.lib")
@@ -84,7 +84,7 @@ namespace GGengine
         m_pContext->ClearRenderTargetView(m_pTarget.Get(), color);
     }
 
-/** Currently is drawing a hexagon */
+    /** Currently is drawing a hexagon */
     VOID Graphics::DrawTestTriangle(float offset1, float offset2, float offset3)
     {
         struct Vertex
@@ -309,7 +309,7 @@ namespace GGengine
         m_pContext->Draw((UINT)std::size(vertices), 0u);
     }
 
-    VOID Graphics::DrawTestHexagonWithIndices(float wobble) // DrawTestHexagon function definition
+    VOID Graphics::DrawTestHexagonWithIndices(float angle) // DrawTestHexagon function definition
     {
         struct Vertex
         {
@@ -319,12 +319,12 @@ namespace GGengine
 
         const Vertex vertices[] =
             {
-                {0.0f, 0.5f, 1.0f, 0.0f, 0.0f},    // top of hexagon (red)
-                {0.3f, 0.25f, 0.0f, 0.0f, 0.0f},   // top right of hexagon (green)
+                {0.0f, 0.5f, 1.0f, 0.0f, 0.0f},   // top of hexagon (red)
+                {0.3f, 0.25f, 0.0f, 0.0f, 0.0f},  // top right of hexagon (green)
                 {0.5f, -0.5f, 0.0f, 1.0f, 0.0f},  // bottom right of hexagon (blue)
-                {0.0f, -0.8f, 1.0f, 1.0f, 1.0f},   // bottom of hexagon (yellow)
+                {0.0f, -0.8f, 1.0f, 1.0f, 1.0f},  // bottom of hexagon (yellow)
                 {-0.5f, -0.5f, 0.0f, 0.0f, 1.0f}, // bottom left of hexagon (cyan)
-                {-0.3f, 0.25f, 1.0f, 0.0f, 1.0f},  // top left of hexagon (magenta)
+                {-0.3f, 0.25f, 1.0f, 0.0f, 1.0f}, // top left of hexagon (magenta)
             };
 
         // Empty Vertex Buffer COM object
@@ -377,17 +377,54 @@ namespace GGengine
 
         m_pContext->IASetIndexBuffer(pIndexBuffer.Get(), DXGI_FORMAT_R16_UINT, 0u);
 
-
         // Create constant buffer for transformation matrix
         struct ConstantBuffer
         {
-            struct 
+            struct
             {
                 float element[4][4];
-            }transformation;
-            
+            } transformation;
         };
-        
+
+        const ConstantBuffer cb =
+            {
+                {(3.0f/4.0f)*std::cos(angle),  std::sin(angle), 0.0f, 0.0f,
+                 -(3.0f/4.0f)*std::sin(angle),  std::cos(angle), 0.0f, 0.0f,
+                 0.0f,             0.0f,            1.0f, 0.0f,
+                 0.0f,             0.0f,            0.0f, 1.0f}};
+
+        // Constant Buffer
+        Microsoft::WRL::ComPtr<ID3D11Buffer> pConstantBuffer;
+        D3D11_BUFFER_DESC cbd = {};
+        cbd.BindFlags = D3D11_BIND_CONSTANT_BUFFER;
+        cbd.Usage = D3D11_USAGE_DYNAMIC;
+        cbd.CPUAccessFlags = D3D11_CPU_ACCESS_WRITE;
+        cbd.MiscFlags = 0u;
+        cbd.ByteWidth = sizeof(cb);
+        cbd.StructureByteStride = 0u;
+        D3D11_SUBRESOURCE_DATA csd = {};
+        csd.pSysMem = &cb;
+
+        HRESULT hr = m_pDevice->CreateBuffer(&cbd, &csd, &pConstantBuffer);
+        if (FAILED(hr))
+        {
+            _com_error err(hr); // Create a _com_error object from the HRESULT
+            std::wstring errorMessage = L"Failed to create constant buffer:\n";
+            errorMessage += err.ErrorMessage(); // Append the error message
+
+            // Display the error message in a message box
+            MessageBoxW(
+                nullptr,              // Owner window handle (nullptr for no owner)
+                errorMessage.c_str(), // Message text
+                L"Error",             // Message box title
+                MB_ICONERROR | MB_OK  // Icon and buttons
+            );
+
+            // Optionally, handle the error further (e.g., log it, throw an exception, etc.)
+        }
+        // Create constant buffer
+        m_pContext->VSSetConstantBuffers(0u, 1u, pConstantBuffer.GetAddressOf());
+
         /* Pixel Shader */
         // Empty Pixel Shader COM object
         Microsoft::WRL::ComPtr<ID3D11PixelShader> pPixelShader;
@@ -395,7 +432,7 @@ namespace GGengine
         // Blob (Binary Large Object) is a data structure that holds compiled shader code
         Microsoft::WRL::ComPtr<ID3DBlob> pBlob;
         // Compile the Pixel Shader file and check for errors
-        HRESULT hr = D3DReadFileToBlob(L"C:/Exercises/CPP/GameEngineWithGame/build/GGengine/Shaders/PixelShader.cso", &pBlob);
+        hr = D3DReadFileToBlob(L"C:/Exercises/CPP/GameEngineWithGame/build/GGengine/Shaders/PixelShader.cso", &pBlob);
         if (FAILED(hr))
         {
             MessageBox(nullptr, L"Failed to load PixelShader.cso", L"Error", MB_OK);

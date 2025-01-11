@@ -2,13 +2,10 @@
 #include "Graphics.h"
 #include <math.h>
 
-
 // Predeclarations
 VOID TriangleExample(GGengine::Graphics *graphics, int *i);
 VOID HexagonWithoutIndicesExample(GGengine::Graphics *graphics, int *i);
-VOID HexagonWithIndicesExample(GGengine::Graphics *graphics);
-
-
+VOID HexagonWithIndicesExample(GGengine::Graphics *graphics, int *i);
 
 int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLine, INT nCmdShow)
 {
@@ -41,14 +38,14 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLine
 
             // TriangleExample(&graphics, i);
             // HexagonWithoutIndicesExample(&graphics, i);
-            HexagonWithIndicesExample(&graphics);
-
+            HexagonWithIndicesExample(&graphics, i);
         }
     }
 
+    delete i; // Deallocate the memory for the integer
+
     return 0;
 }
-
 
 // EXAMPLE CODE
 void TriangleExample(GGengine::Graphics *graphics, int *i)
@@ -82,8 +79,8 @@ VOID HexagonWithoutIndicesExample(GGengine::Graphics *graphics, int *i)
         float amplitude = 0.1f;
 
         // Calculate a slow offset using a sine wave
-        float slowOffset = sin(*i * speed) * amplitude;  // Adjust speed and amplitude
-        graphics->ClearBuffer(0.0f, 0.0f, 0.0f);         // Clear to black
+        float slowOffset = sin(*i * speed) * amplitude; // Adjust speed and amplitude
+        graphics->ClearBuffer(0.0f, 0.0f, 0.0f);        // Clear to black
         graphics->DrawTestHexagonWithoutIndices(slowOffset);
         graphics->EndFrame();
         (*i)++;
@@ -94,10 +91,20 @@ VOID HexagonWithoutIndicesExample(GGengine::Graphics *graphics, int *i)
     }
 }
 
-VOID HexagonWithIndicesExample(GGengine::Graphics *graphics)
+VOID HexagonWithIndicesExample(GGengine::Graphics *graphics, int *i)
 {
-    graphics->ClearBuffer(0.0f, 0.0f, 0.0f); // Clear to black
-    graphics->DrawTestHexagonWithIndices(1.0f);
-    graphics->EndFrame();
+    if (*i <= 10000)
+    {
+        float speed = 0.05f;
+        float angle = *i * speed; // Calculate the rotation angle
+        graphics->ClearBuffer(0.0f, 0.0f, 0.0f);        // Clear to black
+        graphics->DrawTestHexagonWithIndices(angle);
+        graphics->EndFrame();
+        (*i)++;
+    }
+    else
+    {
+        *i = 0;
+    }
 }
 // END EXAMPLE CODE

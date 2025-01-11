@@ -20,6 +20,7 @@ target_include_directories(GGengine PUBLIC
 # Link Direct3D 11, Direct3D Compiler, and DirectX Error libraries
 target_link_libraries(GGengine d3d11 d3dcompiler)
 
+
 # Define DLL-specific macros for Windows in the library
 target_compile_definitions(GGengine PRIVATE BUILD_DLL)
 
