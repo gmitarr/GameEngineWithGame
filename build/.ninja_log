@@ -1,12 +1,12 @@
 # ninja log v6
 9	34	7583405256571948	GGengine/Shaders/VertexShader.cso	647744c27683f1cb
-41	2155	7583405256681986	CMakeFiles/GameEngine.dir/WinEntry.cpp.obj	8d33ad2bc6deffa0
+25	2504	7583810934730064	CMakeFiles/GameEngine.dir/WinEntry.cpp.obj	41fc1e1ac55f3f0a
 2	15	7583405254330647	clean	928fd3fb414e28e3
-34	1430	7583405256614497	GGengine/CMakeFiles/GGengine.dir/Window/Window.cpp.obj	c10a9a9c9345050b
+18	2123	7583810934662152	GGengine/CMakeFiles/GGengine.dir/Window/Window.cpp.obj	297ada840bc52cef
 4	28	7583405256508736	GGengine/Shaders/PixelShader.cso	315a776ccd2d51c4
 4	28	7583405256508736	C:/Exercises/CPP/GameEngineWithGame/build/GGengine/Shaders/PixelShader.cso	315a776ccd2d51c4
 9	34	7583405256571948	C:/Exercises/CPP/GameEngineWithGame/build/GGengine/Shaders/VertexShader.cso	647744c27683f1cb
-37	2298	7583405256640535	GGengine/CMakeFiles/GGengine.dir/Graphics/src/Graphics.cpp.obj	c792b1cde798719d
-2298	2435	7583405280523781	libGGengine.dll	27908aa5b471f2ab
-2298	2435	7583405280523781	GGengine/libGGengine.dll.a	27908aa5b471f2ab
-2435	2566	7583405280619881	GameEngine.exe	310997aef5e2e095
+21	2656	7583810934688036	GGengine/CMakeFiles/GGengine.dir/Graphics/src/Graphics.cpp.obj	be3f55c186da7cf6
+2656	3092	7583810965269398	libGGengine.dll	27908aa5b471f2ab
+2656	3092	7583810965269398	GGengine/libGGengine.dll.a	27908aa5b471f2ab
+3092	3270	7583810965395705	GameEngine.exe	310997aef5e2e095

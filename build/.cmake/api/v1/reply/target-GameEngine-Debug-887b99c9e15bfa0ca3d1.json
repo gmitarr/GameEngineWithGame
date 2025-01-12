@@ -45,7 +45,7 @@
 			{
 				"command" : 1,
 				"file" : 1,
-				"line" : 21,
+				"line" : 23,
 				"parent" : 3
 			},
 			{
@@ -93,6 +93,34 @@
 				{
 					"backtrace" : 2,
 					"path" : "C:/Exercises/CPP/GameEngineWithGame/GGengine/Graphics/inc"
+				},
+				{
+					"backtrace" : 2,
+					"path" : "C:/Program"
+				},
+				{
+					"backtrace" : 2,
+					"path" : "C:/Exercises/CPP/GameEngineWithGame/GGengine/Files"
+				},
+				{
+					"backtrace" : 2,
+					"path" : "C:/Exercises/CPP/GameEngineWithGame/GGengine/("
+				},
+				{
+					"backtrace" : 2,
+					"path" : "C:/Exercises/CPP/GameEngineWithGame/GGengine/x86"
+				},
+				{
+					"backtrace" : 2,
+					"path" : "C:/Exercises/CPP/GameEngineWithGame/GGengine/)"
+				},
+				{
+					"backtrace" : 2,
+					"path" : "/Windows"
+				},
+				{
+					"backtrace" : 2,
+					"path" : "C:/Exercises/CPP/GameEngineWithGame/GGengine/Kits/10/Include/10.0.26100.0/um"
 				}
 			],
 			"language" : "CXX",

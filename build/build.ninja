@@ -53,7 +53,7 @@ build CMakeFiles/GameEngine.dir/WinEntry.cpp.obj: CXX_COMPILER__GameEngine_unsca
   DEFINES = -DUNICODE -D_UNICODE
   DEP_FILE = CMakeFiles\GameEngine.dir\WinEntry.cpp.obj.d
   FLAGS = -g
-  INCLUDES = -IC:/Exercises/CPP/GameEngineWithGame/GGengine/Window -IC:/Exercises/CPP/GameEngineWithGame/GGengine/pch -IC:/Exercises/CPP/GameEngineWithGame/GGengine/Graphics/src -IC:/Exercises/CPP/GameEngineWithGame/GGengine/Graphics/inc
+  INCLUDES = -IC:/Exercises/CPP/GameEngineWithGame/GGengine/Window -IC:/Exercises/CPP/GameEngineWithGame/GGengine/pch -IC:/Exercises/CPP/GameEngineWithGame/GGengine/Graphics/src -IC:/Exercises/CPP/GameEngineWithGame/GGengine/Graphics/inc -IC:/Program -IC:/Exercises/CPP/GameEngineWithGame/GGengine/Files -IC:/Exercises/CPP/GameEngineWithGame/GGengine/( -IC:/Exercises/CPP/GameEngineWithGame/GGengine/x86 -IC:/Exercises/CPP/GameEngineWithGame/GGengine/) -I/Windows -IC:/Exercises/CPP/GameEngineWithGame/GGengine/Kits/10/Include/10.0.26100.0/um
   OBJECT_DIR = CMakeFiles\GameEngine.dir
   OBJECT_FILE_DIR = CMakeFiles\GameEngine.dir
 
@@ -117,7 +117,7 @@ build GGengine/CMakeFiles/GGengine.dir/Window/Window.cpp.obj: CXX_COMPILER__GGen
   DEFINES = -DBUILD_DLL -DGGengine_EXPORTS -DUNICODE -D_UNICODE
   DEP_FILE = GGengine\CMakeFiles\GGengine.dir\Window\Window.cpp.obj.d
   FLAGS = -g
-  INCLUDES = -IC:/Exercises/CPP/GameEngineWithGame/GGengine/Window -IC:/Exercises/CPP/GameEngineWithGame/GGengine/pch -IC:/Exercises/CPP/GameEngineWithGame/GGengine/Graphics/src -IC:/Exercises/CPP/GameEngineWithGame/GGengine/Graphics/inc
+  INCLUDES = -IC:/Exercises/CPP/GameEngineWithGame/GGengine/Window -IC:/Exercises/CPP/GameEngineWithGame/GGengine/pch -IC:/Exercises/CPP/GameEngineWithGame/GGengine/Graphics/src -IC:/Exercises/CPP/GameEngineWithGame/GGengine/Graphics/inc -IC:/Program -IC:/Exercises/CPP/GameEngineWithGame/GGengine/Files -IC:/Exercises/CPP/GameEngineWithGame/GGengine/( -IC:/Exercises/CPP/GameEngineWithGame/GGengine/x86 -IC:/Exercises/CPP/GameEngineWithGame/GGengine/) -I/Windows -IC:/Exercises/CPP/GameEngineWithGame/GGengine/Kits/10/Include/10.0.26100.0/um
   OBJECT_DIR = GGengine\CMakeFiles\GGengine.dir
   OBJECT_FILE_DIR = GGengine\CMakeFiles\GGengine.dir\Window
 
@@ -125,7 +125,7 @@ build GGengine/CMakeFiles/GGengine.dir/Graphics/src/Graphics.cpp.obj: CXX_COMPIL
   DEFINES = -DBUILD_DLL -DGGengine_EXPORTS -DUNICODE -D_UNICODE
   DEP_FILE = GGengine\CMakeFiles\GGengine.dir\Graphics\src\Graphics.cpp.obj.d
   FLAGS = -g
-  INCLUDES = -IC:/Exercises/CPP/GameEngineWithGame/GGengine/Window -IC:/Exercises/CPP/GameEngineWithGame/GGengine/pch -IC:/Exercises/CPP/GameEngineWithGame/GGengine/Graphics/src -IC:/Exercises/CPP/GameEngineWithGame/GGengine/Graphics/inc
+  INCLUDES = -IC:/Exercises/CPP/GameEngineWithGame/GGengine/Window -IC:/Exercises/CPP/GameEngineWithGame/GGengine/pch -IC:/Exercises/CPP/GameEngineWithGame/GGengine/Graphics/src -IC:/Exercises/CPP/GameEngineWithGame/GGengine/Graphics/inc -IC:/Program -IC:/Exercises/CPP/GameEngineWithGame/GGengine/Files -IC:/Exercises/CPP/GameEngineWithGame/GGengine/( -IC:/Exercises/CPP/GameEngineWithGame/GGengine/x86 -IC:/Exercises/CPP/GameEngineWithGame/GGengine/) -I/Windows -IC:/Exercises/CPP/GameEngineWithGame/GGengine/Kits/10/Include/10.0.26100.0/um
   OBJECT_DIR = GGengine\CMakeFiles\GGengine.dir
   OBJECT_FILE_DIR = GGengine\CMakeFiles\GGengine.dir\Graphics\src
 
