@@ -1,7 +1,7 @@
 /***************************************************************************************************
  * (c) ChillyTomatoNoodle Youtube
  **************************************************************************************************/
- /**
+/**
  @addtogroup GGengine
  @{
  @file       Graphics.h
@@ -15,16 +15,14 @@
 #pragma once
 
 #include <d3d11.h>
-#include <directxmath.h>
 #include <d3dcompiler.h>
-#include <dxgi.h>
 #include <iostream>
 #include <stdexcept>
 #include <string>
 #include <wrl.h>
 #include "pch.h"
 #include <cmath>
-
+#include <DirectXMath.h> // Ensure this line is present
 
 
 /* INCLUDES ***************************************************************************************/
@@ -55,12 +53,39 @@ namespace GGengine {
 		Graphics(const Graphics&) = delete;
 		Graphics& operator=(const Graphics&) = delete;
 
+		/**
+		 * @brief Creates a constant buffer for the transformation matrix.
+		 * 
+		 * This method initializes a constant buffer that will be used to store
+		 * the transformation matrix for rendering. The buffer is created with
+		 * the specified rotation angle.
+		 * 
+		 * @param angle The rotation angle for the transformation matrix.
+		 */
+		VOID CreateConstantBuffer(float angle);
+
+		/**
+		 * @brief Creates a constant buffer for the transformation matrix using DirectXMath.
+		 * 
+		 * This method initializes a constant buffer that will be used to store
+		 * the transformation matrix for rendering. The buffer is created with
+		 * the specified rotation angle using DirectXMath for matrix calculations.
+		 * 
+		 * @param angle The rotation angle for the transformation matrix.
+		 */
+		VOID CreateConstantBufferWithDirectXMath(float angle);
+
+		// Important methods
 		VOID EndFrame();  
 		VOID ClearBuffer(float red, float green, float blue) noexcept;
+
+		// Exercises
+		// DONT WORK (because of matrix multiplikation for rotation. Buffer is missing)
 		VOID DrawTestTriangle(float offset1, float offset2, float offset3);
 		VOID DrawTestHexagonWithoutIndices(float wobble);
+		// WORKS
 		VOID DrawTestHexagonWithIndices(float wobble);
-		VOID DrawTestCube(float angle);
+		// VOID DrawTestCube(float angle);
 
 
 		HWND getWindowHandle() const { return m_hWnd; }

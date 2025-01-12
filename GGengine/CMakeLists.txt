@@ -15,7 +15,13 @@ target_include_directories(GGengine PUBLIC
     ${CMAKE_SOURCE_DIR}/GGengine/pch
     ${CMAKE_SOURCE_DIR}/GGengine/Graphics/src
     ${CMAKE_SOURCE_DIR}/GGengine/Graphics/inc
+    # DirectXMath paths. Doesnt work sadly
+    "C:/Program Files (x86)/Windows Kits/10/Include/10.0.26100.0/um"
+    "C:/Program Files (x86)/Windows Kits/10/Include/10.0.26100.0/shared"
+    "C:/Program Files (x86)/Windows Kits/10/Include/10.0.26100.0/winrt"
+    # "C:/Program Files (x86)/Windows Kits/10/Include/10.0.26100.0/cppwinrt"
 )
+
 
 # Link Direct3D 11, Direct3D Compiler, and DirectX Error libraries
 target_link_libraries(GGengine d3d11 d3dcompiler)

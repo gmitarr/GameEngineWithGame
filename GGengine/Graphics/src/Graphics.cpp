@@ -5,9 +5,11 @@
 #pragma comment(lib, "d3d11.lib")
 #pragma comment(lib, "D3DCompiler.lib")
 
+// STRG + K + 0  für collapsing all functions
 namespace GGengine
 {
 
+    VOID CreateBuffer();
     // Graphics Object Constructor
     Graphics::Graphics(HWND hWnd)
     {
@@ -357,10 +359,18 @@ namespace GGengine
         // Indices for the hexagon vertices in the vertex buffer
         const unsigned short indices[] =
             {
-                0, 1, 2,
-                2, 3, 4,
-                0, 2, 4,
-                0, 4, 5,
+                0,
+                1,
+                2,
+                2,
+                3,
+                4,
+                0,
+                2,
+                4,
+                0,
+                4,
+                5,
             };
 
         Microsoft::WRL::ComPtr<ID3D11Buffer> pIndexBuffer;
@@ -377,53 +387,8 @@ namespace GGengine
 
         m_pContext->IASetIndexBuffer(pIndexBuffer.Get(), DXGI_FORMAT_R16_UINT, 0u);
 
-        // Create constant buffer for transformation matrix
-        struct ConstantBuffer
-        {
-            struct
-            {
-                float element[4][4];
-            } transformation;
-        };
-
-        const ConstantBuffer cb =
-            {
-                {(3.0f/4.0f)*std::cos(angle),  std::sin(angle), 0.0f, 0.0f,
-                 -(3.0f/4.0f)*std::sin(angle),  std::cos(angle), 0.0f, 0.0f,
-                 0.0f,             0.0f,            1.0f, 0.0f,
-                 0.0f,             0.0f,            0.0f, 1.0f}};
-
-        // Constant Buffer
-        Microsoft::WRL::ComPtr<ID3D11Buffer> pConstantBuffer;
-        D3D11_BUFFER_DESC cbd = {};
-        cbd.BindFlags = D3D11_BIND_CONSTANT_BUFFER;
-        cbd.Usage = D3D11_USAGE_DYNAMIC;
-        cbd.CPUAccessFlags = D3D11_CPU_ACCESS_WRITE;
-        cbd.MiscFlags = 0u;
-        cbd.ByteWidth = sizeof(cb);
-        cbd.StructureByteStride = 0u;
-        D3D11_SUBRESOURCE_DATA csd = {};
-        csd.pSysMem = &cb;
-
-        HRESULT hr = m_pDevice->CreateBuffer(&cbd, &csd, &pConstantBuffer);
-        if (FAILED(hr))
-        {
-            _com_error err(hr); // Create a _com_error object from the HRESULT
-            std::wstring errorMessage = L"Failed to create constant buffer:\n";
-            errorMessage += err.ErrorMessage(); // Append the error message
-
-            // Display the error message in a message box
-            MessageBoxW(
-                nullptr,              // Owner window handle (nullptr for no owner)
-                errorMessage.c_str(), // Message text
-                L"Error",             // Message box title
-                MB_ICONERROR | MB_OK  // Icon and buttons
-            );
-
-            // Optionally, handle the error further (e.g., log it, throw an exception, etc.)
-        }
-        // Create constant buffer
-        m_pContext->VSSetConstantBuffers(0u, 1u, pConstantBuffer.GetAddressOf());
+        CreateConstantBuffer(angle);
+        // CreateConstantBufferWithDirectXMath(angle);
 
         /* Pixel Shader */
         // Empty Pixel Shader COM object
@@ -432,7 +397,7 @@ namespace GGengine
         // Blob (Binary Large Object) is a data structure that holds compiled shader code
         Microsoft::WRL::ComPtr<ID3DBlob> pBlob;
         // Compile the Pixel Shader file and check for errors
-        hr = D3DReadFileToBlob(L"C:/Exercises/CPP/GameEngineWithGame/build/GGengine/Shaders/PixelShader.cso", &pBlob);
+        HRESULT hr = D3DReadFileToBlob(L"C:/Exercises/CPP/GameEngineWithGame/build/GGengine/Shaders/PixelShader.cso", &pBlob);
         if (FAILED(hr))
         {
             MessageBox(nullptr, L"Failed to load PixelShader.cso", L"Error", MB_OK);
@@ -489,6 +454,108 @@ namespace GGengine
         m_pContext->RSSetViewports(1u, &viewport);
 
         m_pContext->DrawIndexed((UINT)std::size(indices), 0u, 0u);
+    }
+
+    VOID Graphics::CreateConstantBuffer(float angle)
+    {
+        // Create constant buffer for transformation matrix
+        struct ConstantBuffer
+        {
+            struct
+            {
+                float element[4][4];
+            } transformation;
+        };
+
+        const ConstantBuffer cb =
+            {
+                {(3.0f / 4.0f) * std::cos(angle), std::sin(angle), 0.0f, 0.0f,
+                 -(3.0f / 4.0f) * std::sin(angle), std::cos(angle), 0.0f, 0.0f,
+                 0.0f, 0.0f, 1.0f, 0.0f,
+                 0.0f, 0.0f, 0.0f, 1.0f}};
+
+        // Constant Buffer
+        Microsoft::WRL::ComPtr<ID3D11Buffer> pConstantBuffer;
+        D3D11_BUFFER_DESC cbd = {};
+        cbd.BindFlags = D3D11_BIND_CONSTANT_BUFFER;
+        cbd.Usage = D3D11_USAGE_DYNAMIC;
+        cbd.CPUAccessFlags = D3D11_CPU_ACCESS_WRITE;
+        cbd.MiscFlags = 0u;
+        cbd.ByteWidth = sizeof(cb);
+        cbd.StructureByteStride = 0u;
+        D3D11_SUBRESOURCE_DATA csd = {};
+        csd.pSysMem = &cb;
+
+        HRESULT hr = m_pDevice->CreateBuffer(&cbd, &csd, &pConstantBuffer);
+        if (FAILED(hr))
+        {
+            _com_error err(hr); // Create a _com_error object from the HRESULT
+            std::wstring errorMessage = L"Failed to create constant buffer:\n";
+            errorMessage += err.ErrorMessage(); // Append the error message
+
+            // Display the error message in a message box
+            MessageBoxW(
+                nullptr,              // Owner window handle (nullptr for no owner)
+                errorMessage.c_str(), // Message text
+                L"Error",             // Message box title
+                MB_ICONERROR | MB_OK  // Icon and buttons
+            );
+
+            // Optionally, handle the error further (e.g., log it, throw an exception, etc.)
+        }
+        // Create constant buffer
+        m_pContext->VSSetConstantBuffers(0u, 1u, pConstantBuffer.GetAddressOf());
+    }
+
+    VOID Graphics::CreateConstantBufferWithDirectXMath(float angle)
+    {
+        // Create constant buffer for transformation matrix
+        struct ConstantBuffer
+        {
+            DirectX::XMMATRIX transform;
+        };
+
+        const ConstantBuffer cb =
+            {
+                {
+                    DirectX::XMMatrixMultiply
+                    (
+                        DirectX::XMMatrixRotationZ(angle),
+                        DirectX::XMMatrixScaling(3.0f / 4.0f, 1.0f, 1.0f)
+                    )
+                }
+            };
+        // Constant Buffer
+        Microsoft::WRL::ComPtr<ID3D11Buffer> pConstantBuffer;
+        D3D11_BUFFER_DESC cbd = {};
+        cbd.BindFlags = D3D11_BIND_CONSTANT_BUFFER;
+        cbd.Usage = D3D11_USAGE_DYNAMIC;
+        cbd.CPUAccessFlags = D3D11_CPU_ACCESS_WRITE;
+        cbd.MiscFlags = 0u;
+        cbd.ByteWidth = sizeof(cb);
+        cbd.StructureByteStride = 0u;
+        D3D11_SUBRESOURCE_DATA csd = {};
+        csd.pSysMem = &cb;
+
+        HRESULT hr = m_pDevice->CreateBuffer(&cbd, &csd, &pConstantBuffer);
+        if (FAILED(hr))
+        {
+            _com_error err(hr); // Create a _com_error object from the HRESULT
+            std::wstring errorMessage = L"Failed to create constant buffer:\n";
+            errorMessage += err.ErrorMessage(); // Append the error message
+
+            // Display the error message in a message box
+            MessageBoxW(
+                nullptr,              // Owner window handle (nullptr for no owner)
+                errorMessage.c_str(), // Message text
+                L"Error",             // Message box title
+                MB_ICONERROR | MB_OK  // Icon and buttons
+            );
+
+            // Optionally, handle the error further (e.g., log it, throw an exception, etc.)
+        }
+        // Create constant buffer
+        m_pContext->VSSetConstantBuffers(0u, 1u, pConstantBuffer.GetAddressOf());
     }
 
 } // end namespace GGengine

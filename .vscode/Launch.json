@@ -1,4 +1,3 @@
-
 // Launch.json run and debug command 
 
 {
@@ -8,12 +7,12 @@
             "name": "C++ Launch",
             "type": "cppdbg",
             "request": "launch",
-            "program": "${workspaceFolder}/build/GameEngine.exe",
+            "program": "${workspaceFolder}/build/MSVC/GameEngine.exe",
             "args": [],
             "stopAtEntry": false,
             "cwd": "${workspaceFolder}",
             "environment": [],
-            "externalConsole": true, // This line opens the terminal
+            "externalConsole": false, // This line opens the terminal
             "MIMode": "gdb",
             "setupCommands": [
                 {
