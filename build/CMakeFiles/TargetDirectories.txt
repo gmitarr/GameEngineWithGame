@@ -1,7 +1,0 @@
-C:/Exercises/CPP/GameEngineWithGame/build/CMakeFiles/GameEngine.dir
-C:/Exercises/CPP/GameEngineWithGame/build/CMakeFiles/edit_cache.dir
-C:/Exercises/CPP/GameEngineWithGame/build/CMakeFiles/rebuild_cache.dir
-C:/Exercises/CPP/GameEngineWithGame/build/GGengine/CMakeFiles/GGengine.dir
-C:/Exercises/CPP/GameEngineWithGame/build/GGengine/CMakeFiles/Shaders.dir
-C:/Exercises/CPP/GameEngineWithGame/build/GGengine/CMakeFiles/edit_cache.dir
-C:/Exercises/CPP/GameEngineWithGame/build/GGengine/CMakeFiles/rebuild_cache.dir
