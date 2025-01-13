@@ -12,7 +12,9 @@
             "cacheVariables": {
                 "CMAKE_INSTALL_PREFIX": "${sourceDir}/out/install/${presetName}",
                 "CMAKE_C_COMPILER": "cl.exe",
-                "CMAKE_CXX_COMPILER": "cl.exe"
+                "CMAKE_CXX_COMPILER": "cl.exe",
+                "CMAKE_RUNTIME_OUTPUT_DIRECTORY": "${sourceDir}/build",
+                "CMAKE_LIBRARY_OUTPUT_DIRECTORY": "${sourceDir}/build"
             }
         }
     ],

@@ -3,23 +3,21 @@ project(GGengine VERSION 0.1.0 LANGUAGES C CXX)
 
 add_definitions(-DUNICODE -D_UNICODE)
 
-# Create GGengine as a shared library
+## Create GGengine as a shared library
+# These are our .dll files
 add_library(GGengine SHARED
     Window/Window.cpp
     Graphics/src/Graphics.cpp
 )
 
+## INCLUDE PATHS
+message(NOTICE "Including directories")
 # Include directories for header files
 target_include_directories(GGengine PUBLIC
     ${CMAKE_SOURCE_DIR}/GGengine/Window
     ${CMAKE_SOURCE_DIR}/GGengine/pch
     ${CMAKE_SOURCE_DIR}/GGengine/Graphics/src
     ${CMAKE_SOURCE_DIR}/GGengine/Graphics/inc
-    # DirectXMath paths. Doesnt work sadly
-    "C:/Program Files (x86)/Windows Kits/10/Include/10.0.26100.0/um"
-    "C:/Program Files (x86)/Windows Kits/10/Include/10.0.26100.0/shared"
-    "C:/Program Files (x86)/Windows Kits/10/Include/10.0.26100.0/winrt"
-    # "C:/Program Files (x86)/Windows Kits/10/Include/10.0.26100.0/cppwinrt"
 )
 
 
@@ -30,14 +28,12 @@ target_link_libraries(GGengine d3d11 d3dcompiler)
 # Define DLL-specific macros for Windows in the library
 target_compile_definitions(GGengine PRIVATE BUILD_DLL)
 
-# Set the output directory for DLL files to be the same as the executable
-set_target_properties(GGengine PROPERTIES RUNTIME_OUTPUT_DIRECTORY ${CMAKE_BINARY_DIR})
-
+## SHADERS BEGIN
+message(NOTICE "Configuring Shaders")
 # Set the shader source and output directory path variables
 set(SHADER_SRC_DIR "${CMAKE_SOURCE_DIR}/GGengine/Graphics/Shaders")
 # Create Shader Folder in build directory
 set(SHADER_BIN_DIR "${CMAKE_BINARY_DIR}/GGengine/Shaders")
-
 # Create the output directory if it doesn't exist
 file(MAKE_DIRECTORY ${SHADER_BIN_DIR})
 
@@ -68,12 +64,14 @@ foreach(SHADER ${SHADERS})
     list(APPEND SHADER_OUTPUTS ${SHADER_BIN_DIR}/${SHADER_NAME}.cso)
 endforeach()
 
+message(NOTICE "Finished Configuring Shaders")
+
 # Add a custom target to build the shaders
 add_custom_target(Shaders ALL DEPENDS ${SHADER_OUTPUTS})
 
 # Ensure shaders are built before the main target
 add_dependencies(${PROJECT_NAME} Shaders)
 
-
+## SHADERS END
 
 

@@ -518,9 +518,9 @@ namespace GGengine
         const ConstantBuffer cb =
             {
                 {
-                    DirectX::XMMatrixMultiply
+                    DirectX::XMMatrixTranspose
                     (
-                        DirectX::XMMatrixRotationZ(angle),
+                        DirectX::XMMatrixRotationY(angle) *
                         DirectX::XMMatrixScaling(3.0f / 4.0f, 1.0f, 1.0f)
                     )
                 }

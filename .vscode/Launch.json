@@ -1,19 +1,17 @@
-// Launch.json run and debug command 
-
 {
     "version": "0.2.0",
     "configurations": [
         {
-            "name": "C++ Launch",
-            "type": "cppdbg",
+            "name": "Launch GameEngineWithGame",
+            "type": "cppvsdbg",
             "request": "launch",
-            "program": "${workspaceFolder}/build/MSVC/GameEngine.exe",
+            "program": "${workspaceFolder}/build/Debug/GameEngine.exe",
             "args": [],
             "stopAtEntry": false,
             "cwd": "${workspaceFolder}",
             "environment": [],
-            "externalConsole": false, // This line opens the terminal
-            "MIMode": "gdb",
+            "externalConsole": false,
+            "preLaunchTask": "CMake: build",
             "setupCommands": [
                 {
                     "description": "Enable pretty-printing for gdb",
@@ -21,15 +19,12 @@
                     "ignoreFailures": true
                 }
             ],
-            "preLaunchTask": "CMake: build",
             "miDebuggerPath": "gdb",
             "logging": {
                 "moduleLoad": false,
-                "trace": false,
-                "engineLogging": false,
-                "programOutput": true,
-                "exceptions": false
-            }
+                "trace": false
+            },
+            "visualizerFile": "${workspaceFolder}/.vscode/msvc.natvis"
         }
     ]
 }
