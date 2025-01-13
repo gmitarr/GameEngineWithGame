@@ -91,7 +91,6 @@ namespace GGengine {
 		HWND getWindowHandle() const { return m_hWnd; }
 		
 
-
 	private:
 		// Using com ptr like in chilly youtube tutorial part 16
 		// 1st Reason is it calls release on its own when it leaves scope

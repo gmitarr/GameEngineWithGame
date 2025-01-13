@@ -1,6 +1,7 @@
 #include "Window.h"
 #include "Graphics.h"
 #include <math.h>
+#include <iostream> // Include iostream for printing
 
 // Predeclarations
 VOID TriangleExample(GGengine::Graphics *graphics, int *i);
@@ -10,11 +11,11 @@ VOID HexagonWithIndicesExample(GGengine::Graphics *graphics, int *i);
 int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLine, INT nCmdShow)
 {
 
-    Window Window(L"First VSCode Window", hInstance);
-    Window.RegisterNewClass();
-    Window.CallWindow(nCmdShow);
+    Window window(L"First VSCode Window", hInstance);
+    window.RegisterNewClass();
+    window.CallWindow(nCmdShow);
 
-    GGengine::Graphics graphics(Window.GetHWND());
+    GGengine::Graphics graphics(window.GetHWND());
 
     // Run the message loop.
 
@@ -31,10 +32,13 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLine
         {
             // translate and send message
             TranslateMessage(&msg);
-            DispatchMessage(&msg);
+            DispatchMessage(&msg); // This calls WindowProc
         }
         else
         {
+            // Print the mouse position
+            LPPOINT mousePos = window.GetMousePosition();
+            std::cout << "Mouse Position: (" << mousePos->x << ", " << mousePos->y << ")" << std::endl;
 
             // TriangleExample(&graphics, i);
             // HexagonWithoutIndicesExample(&graphics, i);
