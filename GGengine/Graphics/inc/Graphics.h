@@ -23,6 +23,8 @@
 #include <wrl.h>
 #include <cmath>
 #include <DirectXMath.h> // Ensure this line is present
+#include <comdef.h>
+#include <sstream>
 // Private libraries
 #include "pch.h"
 #include "Window.h"
@@ -87,7 +89,8 @@ namespace GGengine {
 		VOID DrawTestTriangle(float offset1, float offset2, float offset3);
 		VOID DrawTestHexagonWithoutIndices(float wobble);
 		// WORKS
-		VOID DrawTestHexagonWithIndices(float wobble);
+		VOID DrawTestHexagonWithIndices(float wobble, LONG x, LONG y);
+		VOID DrawTestCube(float angle, LPPOINT MousePosition);
 		// VOID DrawTestCube(float angle);
 
 

@@ -3,10 +3,12 @@
 #include <math.h>
 #include <iostream> // Include iostream for printing
 
-// Predeclarations
+// PREDECLERATIONS
 VOID TriangleExample(GGengine::Graphics *graphics, int *i);
 VOID HexagonWithoutIndicesExample(GGengine::Graphics *graphics, int *i);
 VOID HexagonWithIndicesExample(GGengine::Graphics *graphics, int *i);
+VOID CubeExample(GGengine::Graphics *graphics, int *i, LPPOINT MousePosition);
+// PREDECLERATIONS
 
 int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLine, INT nCmdShow)
 {
@@ -39,7 +41,8 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLine
 
             // TriangleExample(&graphics, i);
             // HexagonWithoutIndicesExample(&graphics, i);
-            HexagonWithIndicesExample(&graphics, i);
+            // HexagonWithIndicesExample(&graphics, i);
+            CubeExample(&graphics, i, window.GetMousePosition());
         }
     }
 
@@ -98,9 +101,9 @@ VOID HexagonWithIndicesExample(GGengine::Graphics *graphics, int *i)
     {
         float speed = 0.05f;
         float angle = *i * speed; // Calculate the rotation angle
-        graphics->ClearBuffer(0.0f, 0.0f, 0.0f);        // Clear to black
-        graphics->DrawTestHexagonWithIndices(angle);
-        graphics->EndFrame();
+        // graphics->ClearBuffer(0.0f, 0.0f, 0.0f);        // Clear to black
+        // graphics->DrawTestHexagonWithIndices(angle);
+        // graphics->EndFrame();
         (*i)++;
     }
     else
@@ -108,4 +111,18 @@ VOID HexagonWithIndicesExample(GGengine::Graphics *graphics, int *i)
         *i = 0;
     }
 }
+
+VOID CubeExample(GGengine::Graphics *graphics, int *i, LPPOINT MousePosition)
+{
+    float speed = 0.1f;
+    float amplitude = 0.1f;
+
+    // Calculate a slow offset using a sine wave
+    float slowOffset = sin(*i * speed) * amplitude; // Adjust speed and amplitude
+    graphics->ClearBuffer(0.0f, 0.0f, 0.0f);        // Clear to black
+    graphics->DrawTestCube(slowOffset, MousePosition);
+    graphics->EndFrame();
+    (*i)++;
+}
+
 // END EXAMPLE CODE

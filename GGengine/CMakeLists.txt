@@ -33,7 +33,7 @@ message(NOTICE "Configuring Shaders")
 # Set the shader source and output directory path variables
 set(SHADER_SRC_DIR "${CMAKE_SOURCE_DIR}/GGengine/Graphics/Shaders")
 # Create Shader Folder in build directory
-set(SHADER_BIN_DIR "${CMAKE_BINARY_DIR}/GGengine/Shaders")
+set(SHADER_BIN_DIR "${CMAKE_BINARY_DIR}/Debug/Shaders")
 # Create the output directory if it doesn't exist
 file(MAKE_DIRECTORY ${SHADER_BIN_DIR})
 
