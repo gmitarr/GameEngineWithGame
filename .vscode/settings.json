@@ -1,6 +1,8 @@
 {
     "files.associations": {
         "*.dpf": "yaml",
-        "ostream": "cpp"
+        "ostream": "cpp",
+        "sstream": "cpp",
+        "xstring": "cpp"
     }
 }

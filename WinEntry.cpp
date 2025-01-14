@@ -15,7 +15,7 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLine
     window.RegisterNewClass();
     window.CallWindow(nCmdShow);
 
-    GGengine::Graphics graphics(window.GetHWND());
+    GGengine::Graphics graphics(window.GetHWND(), &window);
 
     // Run the message loop.
 
@@ -36,9 +36,6 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLine
         }
         else
         {
-            // Print the mouse position
-            LPPOINT mousePos = window.GetMousePosition();
-            std::cout << "Mouse Position: (" << mousePos->x << ", " << mousePos->y << ")" << std::endl;
 
             // TriangleExample(&graphics, i);
             // HexagonWithoutIndicesExample(&graphics, i);

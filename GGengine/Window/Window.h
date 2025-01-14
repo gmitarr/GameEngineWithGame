@@ -15,7 +15,6 @@
 
 /* INCLUDES ***************************************************************************************/
 #include "pch.h"
-#include "Graphics.h"
 
 /* NAMESPACES *************************************************************************************/
 
@@ -36,6 +35,10 @@ public:
     {
         delete m_mousePosition;
     }
+    
+    Window(const Window &) = delete;
+    Window &operator=(const Window &) = delete;
+
 
     virtual VOID RegisterNewClass();
     virtual INT CallWindow(INT nCmdShow);
@@ -48,10 +51,6 @@ private:
     HINSTANCE m_hInstance;
     HWND m_hwnd;
     LPPOINT m_mousePosition = new POINT;
-
-
-    // Alternatively, you can use a friend declaration
-    // friend LRESULT CALLBACK WindowProc(HWND hwnd, UINT uMsg, WPARAM wParam, LPARAM lParam);
 };
 
 /* PROTOTYPES *************************************************************************************/

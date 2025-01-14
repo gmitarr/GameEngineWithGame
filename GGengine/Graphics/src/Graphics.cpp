@@ -1,4 +1,5 @@
 #include "Graphics.h"
+#include "Window.h" // Include the Window header file
 #include <comdef.h>
 #include <sstream>
 
@@ -11,12 +12,13 @@ namespace GGengine
 
     VOID CreateBuffer();
     // Graphics Object Constructor
-    Graphics::Graphics(HWND hWnd)
+    Graphics::Graphics(HWND hWnd, Window *window)
     {
         // Local variable for Error Handling (stack memory)
         HRESULT hresult;
 
         m_hWnd = hWnd;
+        m_MainWindow = window;
 
         DXGI_SWAP_CHAIN_DESC sd = {};
         sd.BufferDesc.Width = 0;
@@ -387,8 +389,8 @@ namespace GGengine
 
         m_pContext->IASetIndexBuffer(pIndexBuffer.Get(), DXGI_FORMAT_R16_UINT, 0u);
 
-        CreateConstantBuffer(angle);
-        // CreateConstantBufferWithDirectXMath(angle);
+        // CreateConstantBuffer(angle);
+        CreateConstantBufferWithDirectXMath(angle);
 
         /* Pixel Shader */
         // Empty Pixel Shader COM object
@@ -515,6 +517,7 @@ namespace GGengine
             DirectX::XMMATRIX transform;
         };
 
+        // TRANSFORMATION
         const ConstantBuffer cb =
             {
                 {
@@ -556,6 +559,8 @@ namespace GGengine
         }
         // Create constant buffer
         m_pContext->VSSetConstantBuffers(0u, 1u, pConstantBuffer.GetAddressOf());
+
+        std::cout << "PRINTING SAME COORDS?" << " (" << m_MainWindow->GetMousePosition()->x << " |" << m_MainWindow->GetMousePosition()->y << " )" << std::endl;
     }
 
 } // end namespace GGengine

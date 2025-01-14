@@ -123,7 +123,7 @@ LRESULT CALLBACK WindowProc(HWND hwnd, UINT uMsg, WPARAM wParam, LPARAM lParam)
             pWindow->SetMousePosition(p); // Update the mouse position in the Window instance
 
             // Print the mouse position
-            std::cout << "Mouse Position: (" << p->x << ", " << p->y << ")" << std::endl;
+            // std::cout << "Mouse Position: (" << p->x << ", " << p->y << ")" << std::endl;
             
             delete p;
         }

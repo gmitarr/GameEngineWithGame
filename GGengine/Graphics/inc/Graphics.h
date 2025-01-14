@@ -14,15 +14,18 @@
  ***************************************************************************************************/
 #pragma once
 
+// System libraries
 #include <d3d11.h>
 #include <d3dcompiler.h>
 #include <iostream>
 #include <stdexcept>
 #include <string>
 #include <wrl.h>
-#include "pch.h"
 #include <cmath>
 #include <DirectXMath.h> // Ensure this line is present
+// Private libraries
+#include "pch.h"
+#include "Window.h"
 
 
 /* INCLUDES ***************************************************************************************/
@@ -45,7 +48,7 @@ namespace GGengine {
 	class  GGENGINE_API Graphics
 	{
 	public:
-		Graphics(HWND hWnd);
+		Graphics(HWND hWnd, Window *window);
 		~Graphics();
 
 		/** What we are  doing here is we ensure that Copy Constructors
@@ -107,6 +110,7 @@ namespace GGengine {
 		Microsoft::WRL::ComPtr<ID3D11Buffer>				m_pConstantBuffer;
 
 		HWND m_hWnd;
+		Window *m_MainWindow;
 
 
 	};
