@@ -1,20 +1,20 @@
 /***************************************************************************************************
  * (c) ChillyTomatoNoodle Youtube
  **************************************************************************************************/
-/**
- @addtogroup GGengine
- @{
- @file       Graphics.h
+ /**
+  @addtogroup GGengine
+  @{
+  @file       Graphics.h
 
- This is an attempt to code Graphics and print it to the Window.
- I think we still dont really have input handling of mouse and keyboard.
+  This is an attempt to code Graphics and print it to the Window.
+  I think we still dont really have input handling of mouse and keyboard.
 
- Enter detailed description here.
- * @}
- ***************************************************************************************************/
+  Enter detailed description here.
+  * @}
+  ***************************************************************************************************/
 #pragma once
 
-// System libraries
+  // System libraries
 #include <d3d11.h>
 #include <d3dcompiler.h>
 #include <iostream>
@@ -50,7 +50,7 @@ namespace GGengine {
 	class  GGENGINE_API Graphics
 	{
 	public:
-		Graphics(HWND hWnd, Window *window);
+		Graphics(HWND hWnd, Window* window);
 		~Graphics();
 
 		/** What we are  doing here is we ensure that Copy Constructors
@@ -60,28 +60,30 @@ namespace GGengine {
 
 		/**
 		 * @brief Creates a constant buffer for the transformation matrix.
-		 * 
+		 *
 		 * This method initializes a constant buffer that will be used to store
 		 * the transformation matrix for rendering. The buffer is created with
 		 * the specified rotation angle.
-		 * 
+		 *
 		 * @param angle The rotation angle for the transformation matrix.
 		 */
 		VOID CreateConstantBuffer(float angle);
 
 		/**
 		 * @brief Creates a constant buffer for the transformation matrix using DirectXMath.
-		 * 
+		 *
 		 * This method initializes a constant buffer that will be used to store
 		 * the transformation matrix for rendering. The buffer is created with
 		 * the specified rotation angle using DirectXMath for matrix calculations.
-		 * 
+		 *
 		 * @param angle The rotation angle for the transformation matrix.
 		 */
 		VOID CreateConstantBufferWithDirectXMath(float angle);
+		VOID CreateConstantBufferWithDirectXMathandMousePosition(float angle, LPPOINT MousePosition);
+
 
 		// Important methods
-		VOID EndFrame();  
+		VOID EndFrame();
 		VOID ClearBuffer(float red, float green, float blue) noexcept;
 
 		// Exercises
@@ -95,7 +97,7 @@ namespace GGengine {
 
 
 		HWND getWindowHandle() const { return m_hWnd; }
-		
+
 
 	private:
 		// Using com ptr like in chilly youtube tutorial part 16
@@ -113,7 +115,7 @@ namespace GGengine {
 		Microsoft::WRL::ComPtr<ID3D11Buffer>				m_pConstantBuffer;
 
 		HWND m_hWnd;
-		Window *m_MainWindow;
+		Window* m_MainWindow;
 
 
 	};

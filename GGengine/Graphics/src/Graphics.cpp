@@ -4,6 +4,9 @@
 #pragma comment(lib, "d3d11.lib")
 #pragma comment(lib, "D3DCompiler.lib")
 
+// Define this macro to suppress rotation
+#define SUPPRESS_ROTATION 0
+
 // STRG + K + 0  für collapsing all functions
 namespace GGengine
 {
@@ -37,7 +40,7 @@ namespace GGengine
             nullptr,
             D3D_DRIVER_TYPE_HARDWARE,
             nullptr,
-            0,
+            D3D11_CREATE_DEVICE_DEBUG,
             nullptr,
             0,
             D3D11_SDK_VERSION,
@@ -523,7 +526,6 @@ namespace GGengine
         // Create constant buffer
         m_pContext->VSSetConstantBuffers(0u, 1u, pConstantBuffer.GetAddressOf());
     }
-
     VOID Graphics::CreateConstantBufferWithDirectXMath(float angle)
     {
         // Create constant buffer for transformation matrix
@@ -532,15 +534,19 @@ namespace GGengine
             DirectX::XMMATRIX transform;
         };
 
+#ifdef SUPPRESS_ROTATION
         angle = 0; // Suppress the circular rotation
+#endif
+
         // TRANSFORMATION
         const ConstantBuffer cb =
         {
             {DirectX::XMMatrixTranspose
             (
-                DirectX::XMMatrixRotationZ(angle) *
-                DirectX::XMMatrixScaling(3.0f / 4.0f, 1.0f, 1.0f) 
-                // * DirectX::XMMatrixPerspectiveLH(1.0f, 3.0f / 4.0f, 0.5, 10.0f)
+                DirectX::XMMatrixRotationX(angle) *
+                DirectX::XMMatrixRotationZ(angle)
+                //DirectX::XMMatrixScaling(3.0f / 4.0f, 1.0f, 1.0f) 
+                // DirectX::XMMatrixPerspectiveLH(1.0f, 3.0f / 4.0f, 0.5, 10.0f)
             )
 
                 }
@@ -579,6 +585,82 @@ namespace GGengine
 
         std::cout << "PRINTING SAME COORDS?" << " (" << m_MainWindow->GetMousePosition()->x << " |" << m_MainWindow->GetMousePosition()->y << " )" << std::endl;
     }
+    VOID Graphics::CreateConstantBufferWithDirectXMathandMousePosition(float angle, LPPOINT MousePosition)
+    {
+
+        std::cout << "PRINTING SAME COORDS?" << " (" << m_MainWindow->GetMousePosition()->x << " |" << m_MainWindow->GetMousePosition()->y << " )" << std::endl;
+
+        // WINDOW SIZE MOUSE FOLLOWING FEATURE
+        RECT rect;
+        GetClientRect(m_hWnd, &rect);
+        float width = static_cast<float>(rect.right - rect.left);
+        float height = static_cast<float>(rect.bottom - rect.top);
+        float normX = (static_cast<float>(MousePosition->x) / width) * 2 - 1;
+        float normY = (-static_cast<float>(MousePosition->y) / height) * 2 + 1;
+        // WINDOW SIZE MOUSE FOLLOWING FEATURE
+        std::cout << "normX: " << normX << "    " << "normY: " << normY << std::endl;
+
+        // Create constant buffer for transformation matrix
+        struct ConstantBuffer
+        {
+            DirectX::XMMATRIX transform;
+        };
+
+#if SUPPRESS_ROTATION == 1
+        angle = 0; // Suppress the circular rotation
+#endif
+
+        // TRANSFORMATION
+        const ConstantBuffer cb =
+        {
+            {
+                DirectX::XMMatrixTranspose
+                (
+                    DirectX::XMMatrixRotationZ(angle) *
+                    DirectX::XMMatrixRotationX(angle) *
+                    DirectX::XMMatrixScaling(0.5f,0.5f,0.5f) *
+                    //DirectX::XMMatrixTranslation(normX, normY, 4.0f) *
+                    Direct::
+                )
+            }
+
+
+        };
+
+        
+        // Constant Buffer
+        Microsoft::WRL::ComPtr<ID3D11Buffer> pConstantBuffer;
+        D3D11_BUFFER_DESC cbd = {};
+        cbd.BindFlags = D3D11_BIND_CONSTANT_BUFFER;
+        cbd.Usage = D3D11_USAGE_DYNAMIC;
+        cbd.CPUAccessFlags = D3D11_CPU_ACCESS_WRITE;
+        cbd.MiscFlags = 0u;
+        cbd.ByteWidth = sizeof(cb);
+        cbd.StructureByteStride = 0u;
+        D3D11_SUBRESOURCE_DATA csd = {};
+        csd.pSysMem = &cb;
+
+        HRESULT hr = m_pDevice->CreateBuffer(&cbd, &csd, &pConstantBuffer);
+        if (FAILED(hr))
+        {
+            _com_error err(hr); // Create a _com_error object from the HRESULT
+            std::wstring errorMessage = L"Failed to create constant buffer:\n";
+            errorMessage += err.ErrorMessage(); // Append the error message
+
+            // Display the error message in a message box
+            MessageBoxW(
+                nullptr,              // Owner window handle (nullptr for no owner)
+                errorMessage.c_str(), // Message text
+                L"Error",             // Message box title
+                MB_ICONERROR | MB_OK  // Icon and buttons
+            );
+
+            // Optionally, handle the error further (e.g., log it, throw an exception, etc.)
+        }
+        // Create constant buffer
+        m_pContext->VSSetConstantBuffers(0u, 1u, pConstantBuffer.GetAddressOf());
+    }
+
 
     VOID Graphics::DrawTestCube(float angle, LPPOINT MousePosition) // DrawTestHexagon function definition
     {
@@ -599,8 +681,8 @@ namespace GGengine
         float width = static_cast<float>(rect.right - rect.left);
         float height = static_cast<float>(rect.bottom - rect.top);
 
-        float normX = (static_cast<float>(MousePosition->x) / width) * 2 - 1;
-        float normY = (-static_cast<float>(MousePosition->y) / height) * 2 + 1;
+        // float normX = (static_cast<float>(MousePosition->x) / width) * 2 - 1;
+        // float normY = (-static_cast<float>(MousePosition->y) / height) * 2 + 1;
 
         D3D11_VIEWPORT viewport;
         viewport.Width = width;
@@ -611,20 +693,34 @@ namespace GGengine
         viewport.TopLeftY = 0;
         m_pContext->RSSetViewports(1u, &viewport);
         /***********************************************************/
+        // const Vertex vertices[] =
+        // {
+        //     // Front face
+        //     {normX + 0.5f, 0.5f + normY, 0.5f, 1.0f, 0.0f, 0.0f},  // Top Right (Red)
+        //     {normX + 0.5f, -0.5f + normY, 0.5f, 0.0f, 1.0f, 0.0f}, // Bottom Right (Green)
+        //     {normX + -0.5f, -0.5f + normY, 0.5f, 0.0f, 0.0f, 1.0f}, // Bottom Left (Blue)
+        //     {normX + -0.5f, 0.5f + normY, 0.5f, 1.0f, 1.0f, 0.0f}, // Top Left (Yellow)
+
+        //     // Back face
+        //     {normX + 0.5f, 0.5f + normY, -0.5f, 1.0f, 0.0f, 1.0f}, // Top Right (Magenta)
+        //     {normX + 0.5f, -0.5f + normY, -0.5f, 0.0f, 1.0f, 1.0f}, // Bottom Right (Cyan)
+        //     {normX + -0.5f, -0.5f + normY, -0.5f, 1.0f, 1.0f, 1.0f}, // Bottom Left (White)
+        //     {normX + -0.5f, 0.5f + normY, -0.5f, 0.0f, 1.0f, 0.0f}, // Top Left (Black)
+        // };
 
         const Vertex vertices[] =
         {
             // Front face
-            {normX + 0.5f, 0.5f + normY, 0.5f, 1.0f, 0.0f, 0.0f},  // Top Right (Red)
-            {normX + 0.5f, -0.5f + normY, 0.5f, 0.0f, 1.0f, 0.0f}, // Bottom Right (Green)
-            {normX + -0.5f, -0.5f + normY, 0.5f, 0.0f, 0.0f, 1.0f}, // Bottom Left (Blue)
-            {normX + -0.5f, 0.5f + normY, 0.5f, 1.0f, 1.0f, 0.0f}, // Top Left (Yellow)
+            {-0.5f, -0.5f, -0.5f, 1.0f, 0.0f, 0.0f},  // Bottom Left (Red)
+            {-0.5f, -0.5f, 0.5f, 0.0f, 1.0f, 0.0f},   // Bottom Right (Green)
+            {-0.5f, 0.5f, -0.5f, 0.0f, 0.0f, 1.0f},   // Top Left (Blue)
+            {-0.5f, 0.5f, 0.5f, 1.0f, 1.0f, 0.0f},    // Top Right (Yellow)
 
             // Back face
-            {normX + 0.5f, 0.5f + normY, -0.5f, 1.0f, 0.0f, 1.0f}, // Top Right (Magenta)
-            {normX + 0.5f, -0.5f + normY, -0.5f, 0.0f, 1.0f, 1.0f}, // Bottom Right (Cyan)
-            {normX + -0.5f, -0.5f + normY, -0.5f, 1.0f, 1.0f, 1.0f}, // Bottom Left (White)
-            {normX + -0.5f, 0.5f + normY, -0.5f, 0.0f, 0.0f, 0.0f}, // Top Left (Black)
+            {0.5f, -0.5f, -0.5f, 1.0f, 0.0f, 1.0f},   // Bottom Left (Magenta)
+            {0.5f, -0.5f, 0.5f, 0.0f, 1.0f, 1.0f},    // Bottom Right (Cyan)
+            {0.5f, 0.5f, -0.5f, 1.0f, 1.0f, 1.0f},    // Top Left (White)
+            {0.5f, 0.5f, 0.5f, 0.0f, 1.0f, 0.0f},     // Top Right (Black)
         };
 
         /***********************************************************/
@@ -658,32 +754,26 @@ namespace GGengine
         const UINT offset = 0u;
         m_pContext->IASetVertexBuffers(0u, 1u, pVertexBuffer.GetAddressOf(), &stride, &offset);
 
-        // Indices for the hexagon vertices in the vertex buffer
+        // Indices for the cube vertices in the vertex buffer
         const unsigned short indices[] =
         {
-            // Front face
-            0, 1, 2,
-            2, 3, 0,
+            0,2,1, // -x
+            1,2,3,
 
-            // Back face
-            4, 5, 6,
-            6, 7, 4,
+            4,5,6, // +x
+            5,7,6,
 
-            // Left face
-            7, 6, 2,
-            2, 3, 7,
+            0,1,5, // -y
+            0,5,4,
 
-            // Right face
-            0, 1, 5,
-            5, 4, 0,
+            2,6,7, // +y
+            2,7,3,
 
-            // Top face
-            0, 4, 7,
-            7, 3, 0,
+            0,4,6, // -z
+            0,6,2,
 
-            // Bottom face
-            1, 5, 6,
-            6, 2, 1,
+            1,3,7, // +z
+            1,7,5,
         };
 
         Microsoft::WRL::ComPtr<ID3D11Buffer> pIndexBuffer;
@@ -701,7 +791,10 @@ namespace GGengine
         m_pContext->IASetIndexBuffer(pIndexBuffer.Get(), DXGI_FORMAT_R16_UINT, 0u);
 
         // CreateConstantBuffer(angle);
-        CreateConstantBufferWithDirectXMath(angle);
+        CreateConstantBufferWithDirectXMathandMousePosition(angle, MousePosition);
+        /***********************************************************/
+
+
 
         /***********************************************************/
         /* Pixel Shader */
@@ -724,10 +817,6 @@ namespace GGengine
         // Construct the relative path to the shader files
         std::wstring vertexShaderPath = exeDir + L"\\Shaders\\VertexShader.cso";
         std::wstring pixelShaderPath = exeDir + L"\\Shaders\\PixelShader.cso";
-
-        // Debug output to verify paths
-        std::wcout << L"Vertex Shader Path: " << vertexShaderPath << std::endl;
-        std::wcout << L"Pixel Shader Path: " << pixelShaderPath << std::endl;
 
         // Compile the Pixel Shader file and check for errors
         HRESULT hr = D3DReadFileToBlob(pixelShaderPath.c_str(), &pBlob);
@@ -767,8 +856,8 @@ namespace GGengine
         const D3D11_INPUT_ELEMENT_DESC ied[] =
         {
             // THE NAMES HAVE TO BE USED IN THE SHADER AS VARIABLES
-            {"Position", 0, DXGI_FORMAT_R32G32_FLOAT, 0, 0, D3D11_INPUT_PER_VERTEX_DATA, 0},
-            {"Color", 0, DXGI_FORMAT_R32G32B32_FLOAT, 0, 8u, D3D11_INPUT_PER_VERTEX_DATA, 0} // Added color input layout
+            {"Position", 0, DXGI_FORMAT_R32G32B32_FLOAT, 0, 0, D3D11_INPUT_PER_VERTEX_DATA, 0},
+            {"Color", 0, DXGI_FORMAT_R32G32B32_FLOAT, 0, D3D11_APPEND_ALIGNED_ELEMENT , D3D11_INPUT_PER_VERTEX_DATA, 0} // Added color input layout
         };
 
         m_pDevice->CreateInputLayout(

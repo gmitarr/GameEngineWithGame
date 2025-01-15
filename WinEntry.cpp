@@ -114,11 +114,11 @@ VOID HexagonWithIndicesExample(GGengine::Graphics *graphics, int *i)
 
 VOID CubeExample(GGengine::Graphics *graphics, int *i, LPPOINT MousePosition)
 {
-    float speed = 0.1f;
-    float amplitude = 0.1f;
+    float speed = 0.01f;
+    float amplitude = 1.0f;
 
     // Calculate a slow offset using a sine wave
-    float slowOffset = sin(*i * speed) * amplitude; // Adjust speed and amplitude
+    float slowOffset = *i * speed * amplitude; // Adjust speed and amplitude
     graphics->ClearBuffer(0.0f, 0.0f, 0.0f);        // Clear to black
     graphics->DrawTestCube(slowOffset, MousePosition);
     graphics->EndFrame();
@@ -126,3 +126,17 @@ VOID CubeExample(GGengine::Graphics *graphics, int *i, LPPOINT MousePosition)
 }
 
 // END EXAMPLE CODE
+
+
+
+
+
+
+
+    // float speed = 0.01f; // Adjust speed for smoother rotation
+    // float angle = *i * speed; // Calculate the rotation angle
+
+    // graphics->ClearBuffer(0.0f, 0.0f, 0.0f); // Clear to black
+    // graphics->DrawTestCube(angle, MousePosition);
+    // graphics->EndFrame();
+    // (*i)++;
