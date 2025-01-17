@@ -616,18 +616,17 @@ namespace GGengine
             {
                 DirectX::XMMatrixTranspose
                 (
-                    DirectX::XMMatrixRotationZ(angle) *
-                    DirectX::XMMatrixRotationX(angle) *
-                    DirectX::XMMatrixScaling(0.5f,0.5f,0.5f) *
-                    //DirectX::XMMatrixTranslation(normX, normY, 4.0f) *
-                    Direct::
+                    DirectX::XMMatrixRotationZ(angle * 3) *
+                    DirectX::XMMatrixRotationX(angle * 3) *
+                    DirectX::XMMatrixTranslation(normX, normY, 3.0f) *
+                    //DirectX::XMMatrixScaling(1.0f, 1.0f, 1.0f) *
+                    //DirectX::XMMatrixPerspectiveFovLH(DirectX::XM_PIDIV4, width / height, 0.1f, 10.0f)
+                    DirectX::XMMatrixPerspectiveLH(1.0f, 3.0f / 4.0f, 0.5f, 10.0f)
                 )
             }
-
-
         };
 
-        
+
         // Constant Buffer
         Microsoft::WRL::ComPtr<ID3D11Buffer> pConstantBuffer;
         D3D11_BUFFER_DESC cbd = {};
