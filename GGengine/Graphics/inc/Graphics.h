@@ -91,7 +91,7 @@ namespace GGengine {
 		VOID DrawTestTriangle(float offset1, float offset2, float offset3);
 		VOID DrawTestHexagonWithoutIndices(float wobble);
 		// WORKS
-		VOID DrawTestHexagonWithIndices(float wobble, LONG x, LONG y);
+		VOID DrawTestHexagonWithIndices(float wobble, LPPOINT MousePosition);
 		VOID DrawTestCube(float angle, LPPOINT MousePosition);
 		// VOID DrawTestCube(float angle);
 

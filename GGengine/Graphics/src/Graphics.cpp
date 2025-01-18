@@ -97,7 +97,7 @@ namespace GGengine
         };
         Vertex vertices[] =
         {
-            {0.0f + offset1, 0.5f, 1.0f, 0.0f, 0.0f},
+            {0.0f, 0.5f + offset1, 1.0f, 0.0f, 0.0f},
             {0.5f, -0.5f, 0.0f, 1.0f, 0.0f},
             {-0.5f, -0.5f, 0.0f, 0.0f, 1.0f},
         };
@@ -253,7 +253,7 @@ namespace GGengine
         // Blob (Binary Large Object) is a data structure that holds compiled shader code
         Microsoft::WRL::ComPtr<ID3DBlob> pBlob;
         // Compile the Pixel Shader file and check for errors
-        HRESULT hr = D3DReadFileToBlob(L"C:/Exercises/CPP/GameEngineWithGame/build/GGengine/Shaders/PixelShader.cso", &pBlob);
+        HRESULT hr = D3DReadFileToBlob(L"C:/Exercises/CPP/GameEngineWithGame/build/Debug/Shaders/PixelShaderTriangle.cso", &pBlob);
         if (FAILED(hr))
         {
             MessageBox(nullptr, L"Failed to load PixelShader.cso", L"Error", MB_OK);
@@ -265,7 +265,7 @@ namespace GGengine
         /* Vertex Shader */
         // Empty Vertex Shader COM object
         Microsoft::WRL::ComPtr<ID3D11VertexShader> pVertexShader;
-        D3DReadFileToBlob(L"C:/Exercises/CPP/GameEngineWithGame/build/GGengine/Shaders/VertexShader.cso", &pBlob);
+        D3DReadFileToBlob(L"C:/Exercises/CPP/GameEngineWithGame/build/Debug/Shaders/VertexShaderTriangle.cso", &pBlob);
         // Create the Vertex Shader
         m_pDevice->CreateVertexShader(pBlob->GetBufferPointer(), pBlob->GetBufferSize(), nullptr, &pVertexShader);
         // Set the Vertex Shader to the Input Assembler stage of the pipeline
@@ -312,7 +312,7 @@ namespace GGengine
         m_pContext->Draw((UINT)std::size(vertices), 0u);
     }
 
-    VOID Graphics::DrawTestHexagonWithIndices(float angle, LONG x, LONG y) // DrawTestHexagon function definition
+    VOID Graphics::DrawTestHexagonWithIndices(float angle, LPPOINT MousePosition) // DrawTestHexagon function definition
     {
         struct Vertex
         {
@@ -340,8 +340,8 @@ namespace GGengine
         viewport.TopLeftY = 0;
         m_pContext->RSSetViewports(1u, &viewport);
 
-        float normX = (static_cast<float>(x) / width) * 2 - 1;
-        float normY = (-static_cast<float>(y) / height) * 2 + 1;
+        float normX = (static_cast<float>(MousePosition->x) / width) * 2 - 1;
+        float normY = (-static_cast<float>(MousePosition->y) / height) * 2 + 1;
 
         // const Vertex vertices[] =
         //     {
@@ -355,7 +355,7 @@ namespace GGengine
 
         const Vertex vertices[] =
         {
-            {normX + 0.0f, normY + 0.5f, 1.0f, 0.0f, 0.0f},   // top of hexagon (red)
+            {normX + 0.0f, normY + 0.5f + angle, 1.0f, 0.0f, 0.0f},   // top of hexagon (red)
             {normX + 0.3f, normY + 0.25f, 0.0f, 0.0f, 0.0f},  // top right of hexagon (green)
             {normX + 0.5f, normY + -0.5f, 0.0f, 1.0f, 0.0f},  // bottom right of hexagon (blue)
             {normX + 0.0f, normY + -0.8f, 1.0f, 1.0f, 1.0f},  // bottom of hexagon (yellow)
@@ -431,7 +431,7 @@ namespace GGengine
         // Blob (Binary Large Object) is a data structure that holds compiled shader code
         Microsoft::WRL::ComPtr<ID3DBlob> pBlob;
         // Compile the Pixel Shader file and check for errors
-        HRESULT hr = D3DReadFileToBlob(L"C:/Exercises/CPP/GameEngineWithGame/build/GGengine/Shaders/PixelShader.cso", &pBlob);
+        HRESULT hr = D3DReadFileToBlob(L"C:/Exercises/CPP/GameEngineWithGame/build/Debug/Shaders/PixelShaderTriangle.cso", &pBlob);
         if (FAILED(hr))
         {
             MessageBox(nullptr, L"Failed to load PixelShader.cso", L"Error", MB_OK);
@@ -443,7 +443,7 @@ namespace GGengine
         /* Vertex Shader */
         // Empty Vertex Shader COM object
         Microsoft::WRL::ComPtr<ID3D11VertexShader> pVertexShader;
-        D3DReadFileToBlob(L"C:/Exercises/CPP/GameEngineWithGame/build/GGengine/Shaders/VertexShader.cso", &pBlob);
+        D3DReadFileToBlob(L"C:/Exercises/CPP/GameEngineWithGame/build/Debug/Shaders/VertexShaderTriangle.cso", &pBlob);
         // Create the Vertex Shader
         m_pDevice->CreateVertexShader(pBlob->GetBufferPointer(), pBlob->GetBufferSize(), nullptr, &pVertexShader);
         // Set the Vertex Shader to the Input Assembler stage of the pipeline
@@ -526,6 +526,9 @@ namespace GGengine
         // Create constant buffer
         m_pContext->VSSetConstantBuffers(0u, 1u, pConstantBuffer.GetAddressOf());
     }
+
+
+
     VOID Graphics::CreateConstantBufferWithDirectXMath(float angle)
     {
         // Create constant buffer for transformation matrix
@@ -534,7 +537,7 @@ namespace GGengine
             DirectX::XMMATRIX transform;
         };
 
-#ifdef SUPPRESS_ROTATION
+#if SUPPRESS_ROTATION == 1
         angle = 0; // Suppress the circular rotation
 #endif
 

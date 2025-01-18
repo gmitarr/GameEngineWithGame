@@ -6,7 +6,7 @@
 // PREDECLERATIONS
 VOID TriangleExample(GGengine::Graphics *graphics, int *i);
 VOID HexagonWithoutIndicesExample(GGengine::Graphics *graphics, int *i);
-VOID HexagonWithIndicesExample(GGengine::Graphics *graphics, int *i);
+VOID HexagonWithIndicesExample(GGengine::Graphics *graphics, int *i, LPPOINT MousePosition);
 VOID CubeExample(GGengine::Graphics *graphics, int *i, LPPOINT MousePosition);
 // PREDECLERATIONS
 
@@ -39,10 +39,10 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLine
         else
         {
 
-             TriangleExample(&graphics, i);
+            // TriangleExample(&graphics, i);
             // HexagonWithoutIndicesExample(&graphics, i);
-            // HexagonWithIndicesExample(&graphics, i);
-            // CubeExample(&graphics, i, window.GetMousePosition());
+            // HexagonWithIndicesExample(&graphics, i, window.GetMousePosition());
+            CubeExample(&graphics, i, window.GetMousePosition());
         }
     }
 
@@ -95,15 +95,17 @@ VOID HexagonWithoutIndicesExample(GGengine::Graphics *graphics, int *i)
     }
 }
 
-VOID HexagonWithIndicesExample(GGengine::Graphics *graphics, int *i)
+VOID HexagonWithIndicesExample(GGengine::Graphics *graphics, int *i, LPPOINT MousePosition)
 {
     if (*i <= 10000)
     {
         float speed = 0.05f;
-        float angle = *i * speed; // Calculate the rotation angle
-        // graphics->ClearBuffer(0.0f, 0.0f, 0.0f);        // Clear to black
-        // graphics->DrawTestHexagonWithIndices(angle);
-        // graphics->EndFrame();
+        float offset = 0.25f;
+        float amplitude = 0.25f;
+        float angle = sin(*i * speed) * amplitude + offset; // Calculate the rotation angle
+        graphics->ClearBuffer(0.0f, 0.0f, 0.0f);        // Clear to black
+        graphics->DrawTestHexagonWithIndices(angle, MousePosition);
+        graphics->EndFrame();
         (*i)++;
     }
     else
