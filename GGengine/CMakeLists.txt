@@ -52,9 +52,9 @@ set(SHADERS
 foreach(SHADER ${SHADERS})
     get_filename_component(SHADER_NAME ${SHADER} NAME_WE)
     # Maybe change MATCHES back to STREQUAL because it's more efficient. But then you need to change the shader names to be exact.
-    if(${SHADER_NAME} STREQUAL "VertexShader")
+    if(${SHADER_NAME} MATCHES "VertexShader")
         set(SHADER_MODEL "vs_5_0")
-    elseif(${SHADER_NAME} STREQUAL "PixelShader")
+    elseif(${SHADER_NAME} MATCHES "PixelShader")
         set(SHADER_MODEL "ps_5_0")
     endif()
     add_custom_command(
