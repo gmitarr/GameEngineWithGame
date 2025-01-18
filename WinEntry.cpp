@@ -39,10 +39,10 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLine
         else
         {
 
-            // TriangleExample(&graphics, i);
+             TriangleExample(&graphics, i);
             // HexagonWithoutIndicesExample(&graphics, i);
             // HexagonWithIndicesExample(&graphics, i);
-            CubeExample(&graphics, i, window.GetMousePosition());
+            // CubeExample(&graphics, i, window.GetMousePosition());
         }
     }
 

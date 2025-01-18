@@ -135,7 +135,7 @@ namespace GGengine
         // Blob (Binary Large Object) is a data structure that holds compiled shader code
         Microsoft::WRL::ComPtr<ID3DBlob> pBlob;
         // Compile the Pixel Shader file and check for errors
-        HRESULT hr = D3DReadFileToBlob(L"C:/Exercises/CPP/GameEngineWithGame/build/GGengine/Shaders/PixelShader.cso", &pBlob);
+        HRESULT hr = D3DReadFileToBlob(L"C:/Exercises/CPP/GameEngineWithGame/build/Debug/Shaders/PixelShaderTriangle.cso", &pBlob);
         if (FAILED(hr))
         {
             MessageBox(nullptr, L"Failed to load PixelShader.cso", L"Error", MB_OK);
@@ -147,7 +147,7 @@ namespace GGengine
         /* Vertex Shader */
         // Empty Vertex Shader COM object
         Microsoft::WRL::ComPtr<ID3D11VertexShader> pVertexShader;
-        D3DReadFileToBlob(L"C:/Exercises/CPP/GameEngineWithGame/build/GGengine/Shaders/VertexShader.cso", &pBlob);
+        D3DReadFileToBlob(L"C:/Exercises/CPP/GameEngineWithGame/build/Debug/Shaders/VertexShaderTriangle.cso", &pBlob);
         // Create the Vertex Shader
         m_pDevice->CreateVertexShader(pBlob->GetBufferPointer(), pBlob->GetBufferSize(), nullptr, &pVertexShader);
         // Set the Vertex Shader to the Input Assembler stage of the pipeline
