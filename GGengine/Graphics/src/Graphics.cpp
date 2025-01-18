@@ -712,17 +712,19 @@ namespace GGengine
 
         const Vertex vertices[] =
         {
+            // Back face
+            {0.5f, -0.5f, -0.5f, 1.0f, 0.0f, 1.0f},   // Bottom Left (Magenta)
+            {0.5f, -0.5f, 0.5f, 0.0f, 1.0f, 1.0f},    // Bottom Right (Cyan)
+            {0.5f, 0.5f, -0.5f, 1.0f, 1.0f, 1.0f},    // Top Left (White)
+            {0.5f, 0.5f, 0.5f, 0.0f, 1.0f, 0.0f},     // Top Right (Black)
+
             // Front face
             {-0.5f, -0.5f, -0.5f, 1.0f, 0.0f, 0.0f},  // Bottom Left (Red)
             {-0.5f, -0.5f, 0.5f, 0.0f, 1.0f, 0.0f},   // Bottom Right (Green)
             {-0.5f, 0.5f, -0.5f, 0.0f, 0.0f, 1.0f},   // Top Left (Blue)
             {-0.5f, 0.5f, 0.5f, 1.0f, 1.0f, 0.0f},    // Top Right (Yellow)
 
-            // Back face
-            {0.5f, -0.5f, -0.5f, 1.0f, 0.0f, 1.0f},   // Bottom Left (Magenta)
-            {0.5f, -0.5f, 0.5f, 0.0f, 1.0f, 1.0f},    // Bottom Right (Cyan)
-            {0.5f, 0.5f, -0.5f, 1.0f, 1.0f, 1.0f},    // Top Left (White)
-            {0.5f, 0.5f, 0.5f, 0.0f, 1.0f, 0.0f},     // Top Right (Black)
+
         };
 
         /***********************************************************/
@@ -871,6 +873,7 @@ namespace GGengine
         m_pContext->IASetInputLayout(pInputLayout.Get());
         m_pContext->OMSetRenderTargets(1u, m_pTarget.GetAddressOf(), nullptr);
         m_pContext->IASetPrimitiveTopology(D3D11_PRIMITIVE_TOPOLOGY_TRIANGLELIST);
+        // m_pContext->IASetPrimitiveTopology(D3D11_PRIMITIVE_TOPOLOGY_LINESTRIP);
 
         m_pContext->DrawIndexed((UINT)std::size(indices), 0u, 0u);
     }
