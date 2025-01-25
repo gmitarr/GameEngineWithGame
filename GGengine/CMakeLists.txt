@@ -8,6 +8,10 @@ add_definitions(-DUNICODE -D_UNICODE)
 add_library(GGengine SHARED
     Window/Window.cpp
     Graphics/src/Graphics.cpp
+    Graphics/src/Exercises/DrawTestCube.cpp
+    Graphics/src/Exercises/DrawTestHexagon.cpp
+    Graphics/src/Exercises/DrawTestTriangle.cpp
+
 )
 
 ## INCLUDE PATHS
@@ -18,6 +22,7 @@ target_include_directories(GGengine PUBLIC
     ${CMAKE_SOURCE_DIR}/GGengine/pch
     ${CMAKE_SOURCE_DIR}/GGengine/Graphics/src
     ${CMAKE_SOURCE_DIR}/GGengine/Graphics/inc
+    ${CMAKE_SOURCE_DIR}/GGengine/Graphics/src/Exercises
 )
 
 

@@ -12,7 +12,8 @@
   Enter detailed description here.
   * @}
   ***************************************************************************************************/
-#pragma once
+#ifndef GRAPHICS_H
+#define GRAPHICS_H
 
   // System libraries
 #include <d3d11.h>
@@ -28,7 +29,17 @@
 // Private libraries
 #include "pch.h"
 #include "Window.h"
+/***************************************************************************************/
 
+#include "Window.h" // Include the Window header file
+
+#pragma comment(lib, "d3d11.lib")
+#pragma comment(lib, "D3DCompiler.lib")
+
+// Define this macro to suppress rotation
+#define SUPPRESS_ROTATION 0
+
+/***************************************************************************************/
 
 /* INCLUDES ***************************************************************************************/
 
@@ -87,14 +98,12 @@ namespace GGengine {
 		VOID ClearBuffer(float red, float green, float blue) noexcept;
 
 		// Exercises
-		// DONT WORK (because of matrix multiplikation for rotation. Buffer is missing)
 		VOID DrawTestTriangle(float offset1, float offset2, float offset3);
 		VOID DrawTestHexagonWithoutIndices(float wobble);
-		// WORKS
 		VOID DrawTestHexagonWithIndices(float wobble, LPPOINT MousePosition);
 		VOID DrawTestCube(float angle, LPPOINT MousePosition);
 		// VOID DrawTestCube(float angle);
-
+		std::wstring FindExePath();
 
 		HWND getWindowHandle() const { return m_hWnd; }
 
@@ -121,6 +130,10 @@ namespace GGengine {
 	};
 
 } //end namespace GGengine 
+
+#endif // GRAPHICS_H
+
+
 
 /* PROTOTYPES *************************************************************************************/
 
