@@ -23,7 +23,7 @@
 #include <string>
 #include <wrl.h>
 #include <cmath>
-#include <DirectXMath.h> // Ensure this line is present
+#include <DirectXMath.h> 
 // Private libraries
 #include "pch.h"
 #include "Window.h"

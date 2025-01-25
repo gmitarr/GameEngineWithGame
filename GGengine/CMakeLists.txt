@@ -11,6 +11,9 @@ add_library(GGengine SHARED
     Graphics/src/Exercises/DrawTestCube.cpp
     Graphics/src/Exercises/DrawTestHexagon.cpp
     Graphics/src/Exercises/DrawTestTriangle.cpp
+    SourceFiles/Bindable/ConstantBuffer.cpp
+    SourceFiles/Bindable/VertexBuffer.cpp
+    SourceFiles/Bindable/IndexBuffer.cpp
 )
 
 ## INCLUDE PATHS
@@ -23,6 +26,7 @@ target_include_directories(GGengine PUBLIC
     Graphics/inc
     Graphics/src/Exercises
     ErrorHandler
+    HeaderFiles/Bindable
 )
 
 # Link Direct3D 11, Direct3D Compiler, and DirectX Error libraries
