@@ -1,10 +1,5 @@
-
-
 #include "Graphics.h"
-
-
-
-
+#include "ErrorHandler.h"
 
 namespace GGengine
 {
@@ -57,10 +52,7 @@ namespace GGengine
         Microsoft::WRL::ComPtr<ID3DBlob> pBlob;
         // Compile the Pixel Shader file and check for errors
         HRESULT hr = D3DReadFileToBlob(L"C:/Exercises/CPP/GameEngineWithGame/build/Debug/Shaders/PixelShaderTriangle.cso", &pBlob);
-        if (FAILED(hr))
-        {
-            MessageBox(nullptr, L"Failed to load PixelShader.cso", L"Error", MB_OK);
-        }
+        CHECK_HRESULT(hr, L"Failed to load PixelShader.cso");
         // Create the Pixel Shader
         m_pDevice->CreatePixelShader(pBlob->GetBufferPointer(), pBlob->GetBufferSize(), nullptr, &pPixelShader);
         m_pContext->PSSetShader(pPixelShader.Get(), nullptr, 0u);
@@ -68,7 +60,8 @@ namespace GGengine
         /* Vertex Shader */
         // Empty Vertex Shader COM object
         Microsoft::WRL::ComPtr<ID3D11VertexShader> pVertexShader;
-        D3DReadFileToBlob(L"C:/Exercises/CPP/GameEngineWithGame/build/Debug/Shaders/VertexShaderTriangle.cso", &pBlob);
+        hr = D3DReadFileToBlob(L"C:/Exercises/CPP/GameEngineWithGame/build/Debug/Shaders/VertexShaderTriangle.cso", &pBlob);
+        CHECK_HRESULT(hr, L"Failed to load VertexShader.cso");
         // Create the Vertex Shader
         m_pDevice->CreateVertexShader(pBlob->GetBufferPointer(), pBlob->GetBufferSize(), nullptr, &pVertexShader);
         // Set the Vertex Shader to the Input Assembler stage of the pipeline

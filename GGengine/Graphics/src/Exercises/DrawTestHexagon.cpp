@@ -1,8 +1,5 @@
-
-
-
 #include "Graphics.h"
-
+#include "ErrorHandler.h"
 namespace GGengine
 {
 
@@ -66,10 +63,7 @@ VOID Graphics::DrawTestHexagonWithoutIndices(float wobble)
         Microsoft::WRL::ComPtr<ID3DBlob> pBlob;
         // Compile the Pixel Shader file and check for errors
         HRESULT hr = D3DReadFileToBlob(L"C:/Exercises/CPP/GameEngineWithGame/build/Debug/Shaders/PixelShaderTriangle.cso", &pBlob);
-        if (FAILED(hr))
-        {
-            MessageBox(nullptr, L"Failed to load PixelShader.cso", L"Error", MB_OK);
-        }
+        CHECK_HRESULT(hr, L"Failed to load PixelShader.cso");
         // Create the Pixel Shader
         m_pDevice->CreatePixelShader(pBlob->GetBufferPointer(), pBlob->GetBufferSize(), nullptr, &pPixelShader);
         m_pContext->PSSetShader(pPixelShader.Get(), nullptr, 0u);
@@ -244,10 +238,7 @@ VOID Graphics::DrawTestHexagonWithoutIndices(float wobble)
         Microsoft::WRL::ComPtr<ID3DBlob> pBlob;
         // Compile the Pixel Shader file and check for errors
         HRESULT hr = D3DReadFileToBlob(L"C:/Exercises/CPP/GameEngineWithGame/build/Debug/Shaders/PixelShaderTriangle.cso", &pBlob);
-        if (FAILED(hr))
-        {
-            MessageBox(nullptr, L"Failed to load PixelShader.cso", L"Error", MB_OK);
-        }
+        CHECK_HRESULT(hr, L"Failed to load PixelShader.cso");
         // Create the Pixel Shader
         m_pDevice->CreatePixelShader(pBlob->GetBufferPointer(), pBlob->GetBufferSize(), nullptr, &pPixelShader);
         m_pContext->PSSetShader(pPixelShader.Get(), nullptr, 0u);
@@ -322,22 +313,7 @@ VOID Graphics::DrawTestHexagonWithoutIndices(float wobble)
         csd.pSysMem = &cb;
 
         HRESULT hr = m_pDevice->CreateBuffer(&cbd, &csd, &pConstantBuffer);
-        if (FAILED(hr))
-        {
-            _com_error err(hr); // Create a _com_error object from the HRESULT
-            std::wstring errorMessage = L"Failed to create constant buffer:\n";
-            errorMessage += err.ErrorMessage(); // Append the error message
-
-            // Display the error message in a message box
-            MessageBoxW(
-                nullptr,              // Owner window handle (nullptr for no owner)
-                errorMessage.c_str(), // Message text
-                L"Error",             // Message box title
-                MB_ICONERROR | MB_OK  // Icon and buttons
-            );
-
-            // Optionally, handle the error further (e.g., log it, throw an exception, etc.)
-        }
+        CHECK_HRESULT(hr, L"Failed to create constant buffer");
         // Create constant buffer
         m_pContext->VSSetConstantBuffers(0u, 1u, pConstantBuffer.GetAddressOf());
     }

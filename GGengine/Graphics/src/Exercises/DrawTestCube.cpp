@@ -41,22 +41,7 @@ namespace GGengine
         csd.pSysMem = &cb;
 
         HRESULT hr = m_pDevice->CreateBuffer(&cbd, &csd, &pConstantBuffer);
-        if (FAILED(hr))
-        {
-            _com_error err(hr); // Create a _com_error object from the HRESULT
-            std::wstring errorMessage = L"Failed to create constant buffer:\n";
-            errorMessage += err.ErrorMessage(); // Append the error message
-
-            // Display the error message in a message box
-            MessageBoxW(
-                nullptr,              // Owner window handle (nullptr for no owner)
-                errorMessage.c_str(), // Message text
-                L"Error",             // Message box title
-                MB_ICONERROR | MB_OK  // Icon and buttons
-            );
-
-            // Optionally, handle the error further (e.g., log it, throw an exception, etc.)
-        }
+        CHECK_HRESULT(hr, L"Failed to create constant buffer");
         // Create constant buffer
         m_pContext->VSSetConstantBuffers(0u, 1u, pConstantBuffer.GetAddressOf());
 
@@ -413,22 +398,7 @@ namespace GGengine
         csd.pSysMem = &cb;
 
         HRESULT hr = m_pDevice->CreateBuffer(&cbd, &csd, &pConstantBuffer);
-        if (FAILED(hr))
-        {
-            _com_error err(hr); // Create a _com_error object from the HRESULT
-            std::wstring errorMessage = L"Failed to create constant buffer:\n";
-            errorMessage += err.ErrorMessage(); // Append the error message
-
-            // Display the error message in a message box
-            MessageBoxW(
-                nullptr,              // Owner window handle (nullptr for no owner)
-                errorMessage.c_str(), // Message text
-                L"Error",             // Message box title
-                MB_ICONERROR | MB_OK  // Icon and buttons
-            );
-
-            // Optionally, handle the error further (e.g., log it, throw an exception, etc.)
-        }
+        CHECK_HRESULT(hr, L"Failed to create constant buffer");
         // bind constant buffer to vertex shader
         m_pContext->VSSetConstantBuffers(0u, 1u, pConstantBuffer.GetAddressOf());
 
@@ -465,20 +435,7 @@ namespace GGengine
         D3D11_SUBRESOURCE_DATA csd2 = {};
         csd2.pSysMem = &cb2;
         hr = m_pDevice->CreateBuffer(&cbd2, &csd2, &pConstantBuffer2);
-        if (FAILED(hr))
-        {
-            _com_error err(hr); // Create a _com_error object from the HRESULT
-            std::wstring errorMessage = L"Failed to create constant buffer2:\n";
-            errorMessage += err.ErrorMessage(); // Append the error message
-
-            // Display the error message in a message box
-            MessageBoxW(
-                nullptr,              // Owner window handle (nullptr for no owner)
-                errorMessage.c_str(), // Message text
-                L"Error",             // Message box title
-                MB_ICONERROR | MB_OK  // Icon and buttons
-            );
-        }
+        CHECK_HRESULT(hr, L"Failed to create constant buffer 2");
         // bind second constant buffer to pixel shader
         m_pContext->PSSetConstantBuffers(0u, 1u, pConstantBuffer2.GetAddressOf());
     }
@@ -654,14 +611,10 @@ namespace GGengine
 
         // Compile the Pixel Shader file and check for errors
         HRESULT hr = D3DReadFileToBlob(pixelShaderPath.c_str(), &pBlob);
-        if (FAILED(hr))
-        {
-            MessageBox(nullptr, (L"Failed to load PixelShader.cso: " + pixelShaderPath).c_str(), L"Error", MB_OK);
-        }
+        CHECK_HRESULT(hr, L"Failed to load PixelShader.cso: " + pixelShaderPath);
         /***********************************************************/
-        // DYNAMIC PATH TESTING
 
-        // Create the Pixel Shader
+        // CREATE PIXEL SHADER
         m_pDevice->CreatePixelShader(pBlob->GetBufferPointer(), pBlob->GetBufferSize(), nullptr, &pPixelShader);
         m_pContext->PSSetShader(pPixelShader.Get(), nullptr, 0u);
 
@@ -670,10 +623,7 @@ namespace GGengine
         Microsoft::WRL::ComPtr<ID3D11VertexShader> pVertexShader;
         // Compile the Vertex Shader file and check for errors
         hr = D3DReadFileToBlob(vertexShaderPath.c_str(), &pBlob);
-        if (FAILED(hr))
-        {
-            MessageBox(nullptr, (L"Failed to load VertexShader.cso: " + vertexShaderPath).c_str(), L"Error", MB_OK);
-        }
+        CHECK_HRESULT(hr, L"Failed to load VertexShader.cso: " + vertexShaderPath);
         // Create the Vertex Shader
         m_pDevice->CreateVertexShader(pBlob->GetBufferPointer(), pBlob->GetBufferSize(), nullptr, &pVertexShader);
         // Set the Vertex Shader to the Input Assembler stage of the pipeline

@@ -24,11 +24,10 @@
 #include <wrl.h>
 #include <cmath>
 #include <DirectXMath.h> // Ensure this line is present
-#include <comdef.h>
-#include <sstream>
 // Private libraries
 #include "pch.h"
 #include "Window.h"
+#include "ErrorHandler.h"
 /***************************************************************************************/
 
 #include "Window.h" // Include the Window header file

@@ -11,24 +11,23 @@ add_library(GGengine SHARED
     Graphics/src/Exercises/DrawTestCube.cpp
     Graphics/src/Exercises/DrawTestHexagon.cpp
     Graphics/src/Exercises/DrawTestTriangle.cpp
-
+    ErrorHandler/ErrorHandler.cpp
 )
 
 ## INCLUDE PATHS
 message(NOTICE "Including directories")
 # Include directories for header files
 target_include_directories(GGengine PUBLIC
-    ${CMAKE_SOURCE_DIR}/GGengine/Window
-    ${CMAKE_SOURCE_DIR}/GGengine/pch
-    ${CMAKE_SOURCE_DIR}/GGengine/Graphics/src
-    ${CMAKE_SOURCE_DIR}/GGengine/Graphics/inc
-    ${CMAKE_SOURCE_DIR}/GGengine/Graphics/src/Exercises
+    Window
+    pch
+    Graphics/src
+    Graphics/inc
+    Graphics/src/Exercises
+    ErrorHandler
 )
-
 
 # Link Direct3D 11, Direct3D Compiler, and DirectX Error libraries
 target_link_libraries(GGengine d3d11 d3dcompiler)
-
 
 # Define DLL-specific macros for Windows in the library
 target_compile_definitions(GGengine PRIVATE BUILD_DLL)
@@ -56,7 +55,6 @@ set(SHADERS
 # Compile each shader
 foreach(SHADER ${SHADERS})
     get_filename_component(SHADER_NAME ${SHADER} NAME_WE)
-    # Maybe change MATCHES back to STREQUAL because it's more efficient. But then you need to change the shader names to be exact.
     if(${SHADER_NAME} MATCHES "VertexShader")
         set(SHADER_MODEL "vs_5_0")
     elseif(${SHADER_NAME} MATCHES "PixelShader")
