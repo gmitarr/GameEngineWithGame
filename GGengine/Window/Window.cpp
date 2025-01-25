@@ -128,6 +128,20 @@ LRESULT CALLBACK WindowProc(HWND hwnd, UINT uMsg, WPARAM wParam, LPARAM lParam)
             delete p;
         }
         return 0;
+
+    case WM_MOUSEWHEEL:
+    {
+        if (pWindow)
+        {
+            // Get the wheel delta value
+            int wheelDelta = GET_WHEEL_DELTA_WPARAM(wParam);
+            // Adjust the zoom level based on the wheel delta
+            float zoomLevel = pWindow->GetZoomLevel();
+            zoomLevel += wheelDelta / 120.0f; // Adjust the zoom level increment as needed
+            pWindow->SetZoomLevel(zoomLevel);
+        }
+        return 0;
+    }
     }
     return DefWindowProc(hwnd, uMsg, wParam, lParam);
 }

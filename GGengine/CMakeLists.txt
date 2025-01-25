@@ -11,7 +11,6 @@ add_library(GGengine SHARED
     Graphics/src/Exercises/DrawTestCube.cpp
     Graphics/src/Exercises/DrawTestHexagon.cpp
     Graphics/src/Exercises/DrawTestTriangle.cpp
-    ErrorHandler/ErrorHandler.cpp
 )
 
 ## INCLUDE PATHS

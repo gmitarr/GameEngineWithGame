@@ -1,5 +1,3 @@
-
-
 #include "Graphics.h"
 
 namespace GGengine
@@ -349,7 +347,7 @@ namespace GGengine
     // m_pContext->DrawIndexed((UINT)std::size(indices), 0u, 0u);
     //}
 
-    VOID Graphics::CreateConstantBufferWithDirectXMathandMousePosition(float angle, LPPOINT MousePosition)
+    VOID Graphics::CreateConstantBufferWithDirectXMathandMousePosition(float angle, LPPOINT MousePosition, float zoomLevel)
     {
 
         std::cout << "PRINTING SAME COORDS?" << " (" << m_MainWindow->GetMousePosition()->x << " |" << m_MainWindow->GetMousePosition()->y << " )" << std::endl;
@@ -363,6 +361,7 @@ namespace GGengine
         float normY = (-static_cast<float>(MousePosition->y) / height) * 2 + 1;
         // WINDOW SIZE MOUSE FOLLOWING FEATURE
         std::cout << "normX: " << normX << "    " << "normY: " << normY << std::endl;
+
 
         // Create constant buffer for transformation matrix
         struct ConstantBuffer
@@ -380,7 +379,7 @@ namespace GGengine
                 {DirectX::XMMatrixTranspose(
                     DirectX::XMMatrixRotationZ(angle * 3) *
                     DirectX::XMMatrixRotationX(angle * 3) *
-                    DirectX::XMMatrixTranslation(normX, normY, 3.0f) *
+                    DirectX::XMMatrixTranslation(normX, normY, zoomLevel) *
                     // DirectX::XMMatrixScaling(1.0f, 1.0f, 1.0f) *
                     // DirectX::XMMatrixPerspectiveFovLH(DirectX::XM_PIDIV4, width / height, 0.1f, 10.0f)
                     DirectX::XMMatrixPerspectiveLH(1.0f, 3.0f / 4.0f, 0.5f, 10.0f))}};
@@ -440,7 +439,7 @@ namespace GGengine
         m_pContext->PSSetConstantBuffers(0u, 1u, pConstantBuffer2.GetAddressOf());
     }
 
-    VOID Graphics::DrawTestCube(float angle, LPPOINT MousePosition) // DrawTestHexagon function definition
+    VOID Graphics::DrawTestCube(float angle, LPPOINT MousePosition, float zoomLevel) // DrawTestHexagon function definition
     {
         struct Vertex
         {
@@ -449,23 +448,7 @@ namespace GGengine
                 float x, y, z; // Position
             } pos;
         };
-        /** Setting viewport ***********************************************************/
-        RECT rect;
-        GetClientRect(m_hWnd, &rect);
-        float width = static_cast<float>(rect.right - rect.left);
-        float height = static_cast<float>(rect.bottom - rect.top);
 
-        // float normX = (static_cast<float>(MousePosition->x) / width) * 2 - 1;
-        // float normY = (-static_cast<float>(MousePosition->y) / height) * 2 + 1;
-
-        D3D11_VIEWPORT viewport;
-        viewport.Width = width;
-        viewport.Height = height;
-        viewport.MinDepth = 0.0f;
-        viewport.MaxDepth = 1.0f;
-        viewport.TopLeftX = 0;
-        viewport.TopLeftY = 0;
-        m_pContext->RSSetViewports(1u, &viewport);
         /***********************************************************/
         // const Vertex vertices[] =
         // {
@@ -590,7 +573,7 @@ namespace GGengine
         m_pContext->IASetIndexBuffer(pIndexBuffer.Get(), DXGI_FORMAT_R16_UINT, 0u);
 
         // CreateConstantBuffer(angle);
-        CreateConstantBufferWithDirectXMathandMousePosition(angle, MousePosition);
+        CreateConstantBufferWithDirectXMathandMousePosition(angle, MousePosition, zoomLevel);
         /***********************************************************/
 
         /***********************************************************/
@@ -649,7 +632,8 @@ namespace GGengine
             &pInputLayout);
 
         m_pContext->IASetInputLayout(pInputLayout.Get());
-        m_pContext->OMSetRenderTargets(1u, m_pTarget.GetAddressOf(), nullptr);
+        // WE ARE USING DEPTH STENCIL VIEW AND BIND IT THERE WITHOUT NULLPTR
+        //m_pContext->OMSetRenderTargets(1u, m_pTarget.GetAddressOf(), nullptr);
         m_pContext->IASetPrimitiveTopology(D3D11_PRIMITIVE_TOPOLOGY_TRIANGLELIST);
         // m_pContext->IASetPrimitiveTopology(D3D11_PRIMITIVE_TOPOLOGY_LINESTRIP);
 

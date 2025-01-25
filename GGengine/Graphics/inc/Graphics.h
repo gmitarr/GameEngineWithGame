@@ -89,7 +89,7 @@ namespace GGengine {
 		 * @param angle The rotation angle for the transformation matrix.
 		 */
 		VOID CreateConstantBufferWithDirectXMath(float angle);
-		VOID CreateConstantBufferWithDirectXMathandMousePosition(float angle, LPPOINT MousePosition);
+		VOID CreateConstantBufferWithDirectXMathandMousePosition(float angle, LPPOINT MousePosition, float zoomLevel);
 
 
 		// Important methods
@@ -100,7 +100,7 @@ namespace GGengine {
 		VOID DrawTestTriangle(float offset1, float offset2, float offset3);
 		VOID DrawTestHexagonWithoutIndices(float wobble);
 		VOID DrawTestHexagonWithIndices(float wobble, LPPOINT MousePosition);
-		VOID DrawTestCube(float angle, LPPOINT MousePosition);
+		VOID DrawTestCube(float angle, LPPOINT MousePosition, float zoomLevel);
 		// VOID DrawTestCube(float angle);
 		std::wstring FindExePath();
 
@@ -121,7 +121,7 @@ namespace GGengine {
 		Microsoft::WRL::ComPtr<IDXGISwapChain>				m_pSwap;
 		Microsoft::WRL::ComPtr<ID3D11RenderTargetView>		m_pTarget;
 		Microsoft::WRL::ComPtr<ID3D11Buffer>				m_pConstantBuffer;
-
+		Microsoft::WRL::ComPtr<ID3D11DepthStencilView>		m_pDepthStencilView;
 		HWND m_hWnd;
 		Window* m_MainWindow;
 

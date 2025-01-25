@@ -7,7 +7,7 @@
 VOID TriangleExample(GGengine::Graphics *graphics, int *i);
 VOID HexagonWithoutIndicesExample(GGengine::Graphics *graphics, int *i);
 VOID HexagonWithIndicesExample(GGengine::Graphics *graphics, int *i, LPPOINT MousePosition);
-VOID CubeExample(GGengine::Graphics *graphics, int *i, LPPOINT MousePosition);
+VOID CubeExample(GGengine::Graphics *graphics, int *i, LPPOINT MousePosition, Window *window);
 // PREDECLERATIONS
 
 int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLine, INT nCmdShow)
@@ -42,7 +42,7 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLine
             //TriangleExample(&graphics, i);
             // HexagonWithoutIndicesExample(&graphics, i);
             // HexagonWithIndicesExample(&graphics, i, window.GetMousePosition());
-            CubeExample(&graphics, i, window.GetMousePosition());
+            CubeExample(&graphics, i, window.GetMousePosition(), &window);
         }
     }
 
@@ -114,21 +114,24 @@ VOID HexagonWithIndicesExample(GGengine::Graphics *graphics, int *i, LPPOINT Mou
     }
 }
 
-VOID CubeExample(GGengine::Graphics *graphics, int *i, LPPOINT MousePosition)
+VOID CubeExample(GGengine::Graphics *graphics, int *i, LPPOINT MousePosition, Window *window)
 {
     float speed = 0.01f;
     float amplitude = 1.0f;
 
     LPPOINT SecondCubePosition = new POINT;
-    SecondCubePosition->x = 0.0f;
-    SecondCubePosition->y = 0.0f;
+    // Es müssen die Maus Koordinaten übergeben werden (die Daten unten sind die Mitte des Rects)
+    // Die koordinaten werden normiert 
+    SecondCubePosition->x = 725; // Use LONG values
+    SecondCubePosition->y = 400; // Use LONG values
     // Calculate a slow offset using a sine wave
     float slowOffset = *i * speed * amplitude; // Adjust speed and amplitude
     graphics->ClearBuffer(0.0f, 0.0f, 0.0f);        // Clear to black
-    graphics->DrawTestCube(slowOffset, MousePosition);
-    graphics->DrawTestCube(slowOffset, SecondCubePosition);
+    graphics->DrawTestCube(slowOffset, MousePosition, window->GetZoomLevel());
+    graphics->DrawTestCube(slowOffset, SecondCubePosition, 5.0f);
     graphics->EndFrame();
     (*i)++;
+    delete SecondCubePosition;
 }
 
 // END EXAMPLE CODE
