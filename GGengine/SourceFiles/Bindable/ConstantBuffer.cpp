@@ -43,12 +43,20 @@ ConstantBuffer<C>::ConstantBuffer(Graphics &graphics, const C &data) : dataSize(
     cbd.ByteWidth = dataSize;
     cbd.StructureByteStride = 0u;
     D3D11_SUBRESOURCE_DATA csd = {};
-    csd.pSysMem = &cb;
-
-    HRESULT hr = m_pDevice->CreateBuffer(&cbd, &csd, &pConstantBuffer);
+    csd.pSysMem = data;
+    
+    HRESULT hr = GetDevice(graphics)->CreateBuffer(&cbd, &csd, &pConstantBuffer);
     CHECK_HRESULT(hr, L"Failed to create constant buffer");
     // Create constant buffer
-    m_pContext->VSSetConstantBuffers(0u, 1u, pConstantBuffer.GetAddressOf());
+}
+template <typename C>
+VOID ConstantBuffer<C>::Update(Graphics &graphics, const C &consts) 
+{
+    D3D11_MAPPED_SUBRESOURCE msr;
+    HRESULT hr = graphics.GetContext()->Map(m_pConstantBuffer.Get(), 0u, D3D11_MAP_WRITE_DISCARD, 0u, &msr);
+    CHECK_HRESULT(hr, L"Failed to map constant buffer");
+    memcpy(msr.pData, &consts, dataSize);
+    graphics.GetContext()->Unmap(m_pConstantBuffer.Get(), 0u);
 }
 
 /**************************************************************************************************/

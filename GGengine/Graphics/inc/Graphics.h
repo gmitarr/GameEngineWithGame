@@ -1,21 +1,21 @@
 /***************************************************************************************************
  * (c) ChillyTomatoNoodle Youtube
  **************************************************************************************************/
- /**
-  @addtogroup GGengine
-  @{
-  @file       Graphics.h
+/**
+ @addtogroup GGengine
+ @{
+ @file       Graphics.h
 
-  This is an attempt to code Graphics and print it to the Window.
-  I think we still dont really have input handling of mouse and keyboard.
+ This is an attempt to code Graphics and print it to the Window.
+ I think we still dont really have input handling of mouse and keyboard.
 
-  Enter detailed description here.
-  * @}
-  ***************************************************************************************************/
+ Enter detailed description here.
+ * @}
+ ***************************************************************************************************/
 #ifndef GRAPHICS_H
 #define GRAPHICS_H
 
-  // System libraries
+// System libraries
 #include <d3d11.h>
 #include <d3dcompiler.h>
 #include <iostream>
@@ -23,7 +23,7 @@
 #include <string>
 #include <wrl.h>
 #include <cmath>
-#include <DirectXMath.h> 
+#include <DirectXMath.h>
 // Private libraries
 #include "pch.h"
 #include "Window.h"
@@ -42,7 +42,6 @@
 
 /* INCLUDES ***************************************************************************************/
 
-
 /* NAMESPACES *************************************************************************************/
 
 /* CONSTANTS **************************************************************************************/
@@ -53,20 +52,22 @@
 
 /* CLASSES ****************************************************************************************/
 
+//class IBindable;
+namespace GGengine
+{
 
-
-namespace GGengine {
-
-	class  GGENGINE_API Graphics
+	class GGENGINE_API Graphics
 	{
+		friend class IBindable;
+
 	public:
-		Graphics(HWND hWnd, Window* window);
+		Graphics(HWND hWnd, Window *window);
 		~Graphics();
 
 		/** What we are  doing here is we ensure that Copy Constructors
-		* can't be called on objects of Graphics type. */
-		Graphics(const Graphics&) = delete;
-		Graphics& operator=(const Graphics&) = delete;
+		 * can't be called on objects of Graphics type. */
+		Graphics(const Graphics &) = delete;
+		Graphics &operator=(const Graphics &) = delete;
 
 		/**
 		 * @brief Creates a constant buffer for the transformation matrix.
@@ -91,7 +92,6 @@ namespace GGengine {
 		VOID CreateConstantBufferWithDirectXMath(float angle);
 		VOID CreateConstantBufferWithDirectXMathandMousePosition(float angle, LPPOINT MousePosition, float zoomLevel);
 
-
 		// Important methods
 		VOID EndFrame();
 		VOID ClearBuffer(float red, float green, float blue) noexcept;
@@ -106,33 +106,27 @@ namespace GGengine {
 
 		HWND getWindowHandle() const { return m_hWnd; }
 
-
 	private:
 		// Using com ptr like in chilly youtube tutorial part 16
 		// 1st Reason is it calls release on its own when it leaves scope
 		// 2nd Reason it overloads the adress of "&" operator and returns the adress of the Object it points to not the adress of the pointer
 		// also it releases the underlying pointer
-		// 3rd Reason is 
+		// 3rd Reason is
 
-		//We use pDevice to create stuff and pContext issues commands
-		Microsoft::WRL::ComPtr<ID3D11Device>				m_pDevice;
-		Microsoft::WRL::ComPtr<ID3D11DeviceContext>			m_pContext;
+		// We use pDevice to create stuff and pContext issues commands
+		Microsoft::WRL::ComPtr<ID3D11Device> m_pDevice;
+		Microsoft::WRL::ComPtr<ID3D11DeviceContext> m_pContext;
 
-		Microsoft::WRL::ComPtr<IDXGISwapChain>				m_pSwap;
-		Microsoft::WRL::ComPtr<ID3D11RenderTargetView>		m_pTarget;
-		Microsoft::WRL::ComPtr<ID3D11Buffer>				m_pConstantBuffer;
-		Microsoft::WRL::ComPtr<ID3D11DepthStencilView>		m_pDepthStencilView;
+		Microsoft::WRL::ComPtr<IDXGISwapChain> m_pSwap;
+		Microsoft::WRL::ComPtr<ID3D11RenderTargetView> m_pTarget;
+		Microsoft::WRL::ComPtr<ID3D11Buffer> m_pConstantBuffer;
+		Microsoft::WRL::ComPtr<ID3D11DepthStencilView> m_pDepthStencilView;
 		HWND m_hWnd;
-		Window* m_MainWindow;
-
-
+		Window *m_MainWindow;
 	};
 
-} //end namespace GGengine 
+} // end namespace GGengine
 
 #endif // GRAPHICS_H
 
-
-
 /* PROTOTYPES *************************************************************************************/
-

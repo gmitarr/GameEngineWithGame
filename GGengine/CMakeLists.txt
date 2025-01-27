@@ -22,9 +22,7 @@ message(NOTICE "Including directories")
 target_include_directories(GGengine PUBLIC
     Window
     pch
-    Graphics/src
     Graphics/inc
-    Graphics/src/Exercises
     ErrorHandler
     HeaderFiles/Bindable
 )

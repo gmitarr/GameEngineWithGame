@@ -31,9 +31,10 @@ class ConstantBuffer : public IBindable
 {
     public:
         ConstantBuffer(Graphics &graphics, const C &data);
-        void Bind(Graphics &graphics) noexcept override;
+        VOID Update(Graphics &graphics, const C &consts);
 
-    private:
+
+    protected:
         Microsoft::WRL::ComPtr<ID3D11Buffer> m_pConstantBuffer;
         UINT dataSize;
 };
