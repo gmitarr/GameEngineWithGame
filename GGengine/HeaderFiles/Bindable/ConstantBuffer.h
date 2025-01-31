@@ -1,18 +1,18 @@
 /***************************************************************************************************
  * (c) Gmitar / Chilly Youtube / Olympus Youtube
  **************************************************************************************************/
- /**
- @addtogroup GGengine
- @{
- @file       .h
+/**
+@addtogroup GGengine
+@{
+@file       .h
 
- Enter short description here.
+Enter short description here.
 
- Enter detailed description here.
- * @}
- ***************************************************************************************************/
+Enter detailed description here.
+* @}
+***************************************************************************************************/
 
- /* INCLUDES ***************************************************************************************/
+/* INCLUDES ***************************************************************************************/
 #include "IBindable.h"
 /* NAMESPACES *************************************************************************************/
 
@@ -24,21 +24,89 @@
 
 /* CLASSES ****************************************************************************************/
 
-using namespace GGengine;
-
-template <typename C>
-class ConstantBuffer : public IBindable
+namespace GGengine
 {
+    template <typename C>
+    class ConstantBuffer : public IBindable
+    {
+        // Wir müssen dem Compiler sagen dass diese Variablen und Methoden Teil der Klasse sind, von welcher geerbt wird.
+        // Oder wir nutzen this->
     public:
-        ConstantBuffer(Graphics &graphics, const C &data);
-        VOID Update(Graphics &graphics, const C &consts);
+        ConstantBuffer(Graphics &graphics, const C &data)
+        {
+            // Constant Buffer
+            // Wir haben eine member variable und brauchen keine neue erzeugen
+            // Microsoft::WRL::ComPtr<ID3D11Buffer> pConstantBuffer;
+            D3D11_BUFFER_DESC cbd = {};
+            cbd.BindFlags = D3D11_BIND_CONSTANT_BUFFER;
+            cbd.Usage = D3D11_USAGE_DYNAMIC;
+            cbd.CPUAccessFlags = D3D11_CPU_ACCESS_WRITE;
+            cbd.MiscFlags = 0u;
+            cbd.ByteWidth = dataSize;
+            cbd.StructureByteStride = 0u;
+            D3D11_SUBRESOURCE_DATA csd = {};
+            csd.pSysMem = &data;
 
+            HRESULT hr = GetDevice(graphics)->CreateBuffer(&cbd, &csd, &m_pConstantBuffer);
+            CHECK_HRESULT(hr, L"Failed to create constant buffer");
+        }
+        VOID Update(Graphics &graphics, const C &consts)
+        {
+            D3D11_MAPPED_SUBRESOURCE msr;
+            HRESULT hr = this->GetContext(graphics)->Map(m_pConstantBuffer.Get(), 0u, D3D11_MAP_WRITE_DISCARD, 0u, &msr);
+            CHECK_HRESULT(hr, L"Failed to map constant buffer");
+            memcpy(msr.pData, &consts, dataSize);
+            this->GetContext(graphics)->Unmap(m_pConstantBuffer.Get(), 0u);
+        }
+        
+        ConstantBuffer(Graphics &graphics)
+        {
+            D3D11_BUFFER_DESC cbd = {};
+            cbd.BindFlags = D3D11_BIND_CONSTANT_BUFFER;
+            cbd.Usage = D3D11_USAGE_DYNAMIC;
+            cbd.CPUAccessFlags = D3D11_CPU_ACCESS_WRITE;
+            cbd.MiscFlags = 0u;
+            cbd.ByteWidth = dataSize;
+            cbd.StructureByteStride = 0u;
+
+            HRESULT hr = GetDevice(graphics)->CreateBuffer(&cbd, nullptr, &m_pConstantBuffer);
+        }
 
     protected:
         Microsoft::WRL::ComPtr<ID3D11Buffer> m_pConstantBuffer;
         UINT dataSize;
-};
+    };
+
+    /* PROTOTYPES *************************************************************************************/
+
+    template <typename C>
+    class VertexConstantBuffer : public ConstantBuffer<C>
+    {
+        // Wir müssen dem Compiler sagen dass diese Variablen und Methoden Teil der Klasse sind, von welcher geerbt wird.
+        // Oder wir nutzen this->   Dies liegt am template
+        // using IBindable::GetContext;
+        // using ConstantBuffer<C>::m_pConstantBuffer;
+    public:
+        // So würde der Konstruktor aussehen wenn wir zusätzliche Parameter für die abgeleitete Klasse verarbeiten müssten.
+        // VertexConstantBuffer(Graphics &graphics, const C &data, Datentyp ZusätzlicherParameter) : ConstantBuffer::ConstantBuffer(Graphics &graphics, const C &data), zusätzlicheVariable(ZusätzlicherParameter)
+        using ConstantBuffer<C>::ConstantBuffer;
+        // using ConstantBuffer<C>::Update;
+
+        VOID Bind(Graphics &graphics) noexcept override { return this->GetContext(graphics)->VSSetConstantBuffers(0u, 1u, this->m_pConstantBuffer.GetAddressOf()); }
+    };
+
+    template <typename C>
+    class PixelConstantBuffer : public ConstantBuffer<C>
+    {
+        
+    public:
+        using ConstantBuffer<C>::ConstantBuffer;
+
+        VOID Bind(Graphics &graphics) noexcept override { return this->GetContext(graphics)->PSSetConstantBuffers(0u, 1u, this->m_pConstantBuffer.GetAddressOf()); }
+
+    private:
 
 
-/* PROTOTYPES *************************************************************************************/
+    };
 
+} // end namespace GGengine

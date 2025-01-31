@@ -362,7 +362,7 @@ namespace GGengine
         // WINDOW SIZE MOUSE FOLLOWING FEATURE
         std::cout << "normX: " << normX << "    " << "normY: " << normY << std::endl;
 
-
+        // THIS IS THE CONSTANT BUFFER: VERTEX
         // Create constant buffer for transformation matrix
         struct ConstantBuffer
         {
@@ -398,9 +398,12 @@ namespace GGengine
 
         HRESULT hr = m_pDevice->CreateBuffer(&cbd, &csd, &pConstantBuffer);
         CHECK_HRESULT(hr, L"Failed to create constant buffer");
+
         // bind constant buffer to vertex shader
         m_pContext->VSSetConstantBuffers(0u, 1u, pConstantBuffer.GetAddressOf());
 
+
+        // CONSTANT BUFFER: PIXEL
         struct ConstantBuffer2
         {
             struct
@@ -411,7 +414,7 @@ namespace GGengine
                 float a;
             } face_colors[6];
         };
-
+        
         const ConstantBuffer2 cb2 =
             {
                 {
@@ -435,6 +438,7 @@ namespace GGengine
         csd2.pSysMem = &cb2;
         hr = m_pDevice->CreateBuffer(&cbd2, &csd2, &pConstantBuffer2);
         CHECK_HRESULT(hr, L"Failed to create constant buffer 2");
+
         // bind second constant buffer to pixel shader
         m_pContext->PSSetConstantBuffers(0u, 1u, pConstantBuffer2.GetAddressOf());
     }
@@ -483,6 +487,7 @@ namespace GGengine
 
         /***********************************************************/
 
+        // VERTEX BUFFER
         // Empty Vertex Buffer COM object
         Microsoft::WRL::ComPtr<ID3D11Buffer> pVertexBuffer;
         // Buffer Descriptor
@@ -512,6 +517,8 @@ namespace GGengine
         const UINT offset = 0u;
         m_pContext->IASetVertexBuffers(0u, 1u, pVertexBuffer.GetAddressOf(), &stride, &offset);
 
+
+        // INDEX BUFFER
         // Indices for the cube vertices in the vertex buffer
         const unsigned short indices[] =
             {
@@ -570,6 +577,7 @@ namespace GGengine
         isd.pSysMem = indices;
         m_pDevice->CreateBuffer(&ibd, &isd, &pIndexBuffer);
 
+        // bind index buffer
         m_pContext->IASetIndexBuffer(pIndexBuffer.Get(), DXGI_FORMAT_R16_UINT, 0u);
 
         // CreateConstantBuffer(angle);

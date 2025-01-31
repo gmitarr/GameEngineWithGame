@@ -2,6 +2,7 @@
 #include "Graphics.h"
 #include <math.h>
 #include <iostream> // Include iostream for printing
+#include "ConstantBuffer.h"
 
 // PREDECLERATIONS
 VOID TriangleExample(GGengine::Graphics *graphics, int *i);
@@ -18,6 +19,23 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLine
     window.CallWindow(nCmdShow);
 
     GGengine::Graphics graphics(window.GetHWND(), &window);
+
+    // testing start
+            struct ConstantBuffer
+        {
+            DirectX::XMMATRIX transform;
+        };
+            const ConstantBuffer cb =
+            {
+                {DirectX::XMMatrixTranspose(
+                    // DirectX::XMMatrixScaling(1.0f, 1.0f, 1.0f) *
+                    // DirectX::XMMatrixPerspectiveFovLH(DirectX::XM_PIDIV4, width / height, 0.1f, 10.0f)
+                    DirectX::XMMatrixPerspectiveLH(1.0f, 3.0f / 4.0f, 0.5f, 10.0f))}};
+
+    GGengine::VertexConstantBuffer<ConstantBuffer> vertexConstantBuffer(graphics, cb);
+    vertexConstantBuffer.Bind(graphics);
+    vertexConstantBuffer.Update(graphics,cb );
+    // testing end
 
     // Run the message loop.
 
@@ -39,9 +57,9 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLine
         else
         {
 
-            //TriangleExample(&graphics, i);
-            // HexagonWithoutIndicesExample(&graphics, i);
-            // HexagonWithIndicesExample(&graphics, i, window.GetMousePosition());
+            // TriangleExample(&graphics, i);
+            //  HexagonWithoutIndicesExample(&graphics, i);
+            //  HexagonWithIndicesExample(&graphics, i, window.GetMousePosition());
             CubeExample(&graphics, i, window.GetMousePosition(), &window);
         }
     }
@@ -103,7 +121,7 @@ VOID HexagonWithIndicesExample(GGengine::Graphics *graphics, int *i, LPPOINT Mou
         float offset = 0.25f;
         float amplitude = 0.25f;
         float angle = sin(*i * speed) * amplitude + offset; // Calculate the rotation angle
-        graphics->ClearBuffer(0.0f, 0.0f, 0.0f);        // Clear to black
+        graphics->ClearBuffer(0.0f, 0.0f, 0.0f);            // Clear to black
         graphics->DrawTestHexagonWithIndices(angle, MousePosition);
         graphics->EndFrame();
         (*i)++;
@@ -121,12 +139,12 @@ VOID CubeExample(GGengine::Graphics *graphics, int *i, LPPOINT MousePosition, Wi
 
     LPPOINT SecondCubePosition = new POINT;
     // Es müssen die Maus Koordinaten übergeben werden (die Daten unten sind die Mitte des Rects)
-    // Die koordinaten werden normiert 
+    // Die koordinaten werden normiert
     SecondCubePosition->x = 725; // Use LONG values
     SecondCubePosition->y = 400; // Use LONG values
     // Calculate a slow offset using a sine wave
     float slowOffset = *i * speed * amplitude; // Adjust speed and amplitude
-    graphics->ClearBuffer(0.0f, 0.0f, 0.0f);        // Clear to black
+    graphics->ClearBuffer(0.0f, 0.0f, 0.0f);   // Clear to black
     graphics->DrawTestCube(slowOffset, MousePosition, window->GetZoomLevel());
     graphics->DrawTestCube(slowOffset, SecondCubePosition, 5.0f);
     graphics->EndFrame();
@@ -134,18 +152,3 @@ VOID CubeExample(GGengine::Graphics *graphics, int *i, LPPOINT MousePosition, Wi
     delete SecondCubePosition;
 }
 
-// END EXAMPLE CODE
-
-
-
-
-
-
-
-    // float speed = 0.01f; // Adjust speed for smoother rotation
-    // float angle = *i * speed; // Calculate the rotation angle
-
-    // graphics->ClearBuffer(0.0f, 0.0f, 0.0f); // Clear to black
-    // graphics->DrawTestCube(angle, MousePosition);
-    // graphics->EndFrame();
-    // (*i)++;
