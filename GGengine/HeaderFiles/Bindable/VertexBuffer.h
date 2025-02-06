@@ -30,16 +30,16 @@ Enter detailed description here.
 class VertexBuffer : public IBindable
 {
     public:
-    template <typename Vertex>
-    VertexBuffer(Graphics &graphics, const std::vector<Vertex> &vertices) : dataSize(sizeof(Vertex))
+    template <typename V>
+    VertexBuffer(Graphics &graphics, const std::vector<V> &vertices) : dataSize(sizeof(V))
     {
         D3D11_BUFFER_DESC bd = {};
         bd.BindFlags = D3D11_BIND_VERTEX_BUFFER;
         bd.Usage = D3D11_USAGE_DEFAULT;
         bd.CPUAccessFlags = 0u;
         bd.MiscFlags = 0u;
-        bd.ByteWidth = UINT (sizeof(Vertex) * vertices.size() );
-        bd.StructureByteStride = sizeof(Vertex);
+        bd.ByteWidth = UINT (dataSize * vertices.size() );
+        bd.StructureByteStride = dataSize;
         // Subresource Data
         D3D11_SUBRESOURCE_DATA sd = {};
         sd.pSysMem = vertices.data();
@@ -48,8 +48,8 @@ class VertexBuffer : public IBindable
 
         // we are setting the vertex buffer to the input assembler stage of the pipeline
         // the GPU can access it during the draw call
-        const UINT stride = sizeof(Vertex);
-        const UINT offset = 0u;
+        // const UINT stride = dataSize;
+        // const UINT offset = 0u;
     }
     private:
 
