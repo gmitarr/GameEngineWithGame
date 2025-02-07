@@ -32,11 +32,9 @@ namespace GGengine
         // Wir müssen dem Compiler sagen dass diese Variablen und Methoden Teil der Klasse sind, von welcher geerbt wird.
         // Oder wir nutzen this->
     public:
-        ConstantBuffer(Graphics &graphics, const C &data) : dataSize(sizeof(data))
+        ConstantBuffer(Graphics &graphics, const C &data) : dataSize(sizeof(C))
         {
             // Constant Buffer
-            // Wir haben eine member variable und brauchen keine neue erzeugen
-            // Microsoft::WRL::ComPtr<ID3D11Buffer> pConstantBuffer;
             D3D11_BUFFER_DESC cbd = {};
             cbd.BindFlags = D3D11_BIND_CONSTANT_BUFFER;
             cbd.Usage = D3D11_USAGE_DYNAMIC;
@@ -44,10 +42,11 @@ namespace GGengine
             cbd.MiscFlags = 0u;
             cbd.ByteWidth = dataSize;
             cbd.StructureByteStride = 0u;
+
             D3D11_SUBRESOURCE_DATA csd = {};
             csd.pSysMem = &data;
 
-            HRESULT hr = GetDevice(graphics)->CreateBuffer(&cbd, &csd, &m_pConstantBuffer);
+            HRESULT hr = this->GetDevice(graphics)->CreateBuffer(&cbd, &csd, &m_pConstantBuffer);
             CHECK_HRESULT(hr, L"Failed to create constant buffer");
         }
         VOID Update(Graphics &graphics, const C &consts)
@@ -59,7 +58,7 @@ namespace GGengine
             this->GetContext(graphics)->Unmap(m_pConstantBuffer.Get(), 0u);
         }
         
-        ConstantBuffer(Graphics &graphics)
+        ConstantBuffer(Graphics &graphics) : dataSize(sizeof(C))
         {
             D3D11_BUFFER_DESC cbd = {};
             cbd.BindFlags = D3D11_BIND_CONSTANT_BUFFER;
@@ -69,7 +68,7 @@ namespace GGengine
             cbd.ByteWidth = dataSize;
             cbd.StructureByteStride = 0u;
 
-            HRESULT hr = GetDevice(graphics)->CreateBuffer(&cbd, nullptr, &m_pConstantBuffer);
+            HRESULT hr = this->GetDevice(graphics)->CreateBuffer(&cbd, nullptr, &m_pConstantBuffer);
         }
 
     protected:
