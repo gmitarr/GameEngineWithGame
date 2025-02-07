@@ -32,7 +32,7 @@ namespace GGengine
         // Wir müssen dem Compiler sagen dass diese Variablen und Methoden Teil der Klasse sind, von welcher geerbt wird.
         // Oder wir nutzen this->
     public:
-        ConstantBuffer(Graphics &graphics, const C &data)
+        ConstantBuffer(Graphics &graphics, const C &data) : dataSize(sizeof(data))
         {
             // Constant Buffer
             // Wir haben eine member variable und brauchen keine neue erzeugen
