@@ -14,7 +14,6 @@ Enter detailed description here.
 
 /* INCLUDES ***************************************************************************************/
 #include "IBindable.h"
-#include <vector>
 
 /* NAMESPACES *************************************************************************************/
 
@@ -26,7 +25,8 @@ Enter detailed description here.
 
 /* CLASSES ****************************************************************************************/
 
-
+namespace GGengine 
+{
 class VertexBuffer : public IBindable
 {
     public:
@@ -57,3 +57,4 @@ class VertexBuffer : public IBindable
     UINT dataSize;
 
 };
+}
