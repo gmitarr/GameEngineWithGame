@@ -16,6 +16,28 @@
  /* INCLUDES ***************************************************************************************/
 #include "Graphics.h"
 #include <vector>
+#include "ErrorHandler.h"
+// #include <memory>
+// #include <string>
+
+
+/** includes from Graphics */
+#include <d3d11.h>
+#include <d3dcompiler.h>
+#include <stdexcept>
+#include <wrl.h>
+#include <cmath>
+#include <DirectXMath.h>
+// Private libraries
+#include "pch.h"
+#include "Window.h"
+#include "ErrorHandler.h"
+/***************************************************************************************/
+
+#include "Window.h" // Include the Window header file
+
+#pragma comment(lib, "d3d11.lib")
+#pragma comment(lib, "D3DCompiler.lib")
 
 /* NAMESPACES *************************************************************************************/
 
@@ -41,20 +63,6 @@ class IBindable
             static ID3D11Device *GetDevice(Graphics &graphics) noexcept { return graphics.m_pDevice.Get(); }
 };
 
-// global variable for finding the executable path
-// std::wstring FindExePath()
-// {
-//     // DYNAMIC PATH TESTING
-//     // Get the path to the executable
-//     wchar_t exePath[MAX_PATH];
-//     GetModuleFileName(NULL, exePath, MAX_PATH);
-
-//     // Remove the executable name to get the directory
-//     std::wstring exeDir(exePath);
-//     exeDir = exeDir.substr(0, exeDir.find_last_of(L"\\"));
-
-//     return exeDir;
-// }
 }
 /* PROTOTYPES *************************************************************************************/
 

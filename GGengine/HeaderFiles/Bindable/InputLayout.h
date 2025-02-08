@@ -32,7 +32,7 @@ namespace GGengine
     {
         public:
         InputLayout(Graphics &graphics, const std::vector<D3D11_INPUT_ELEMENT_DESC> &ied, ID3DBlob  *VertexShaderByteCode);
-        VOID Bind(Graphics &graphics) noexcept ;
+        VOID Bind(Graphics &graphics) noexcept override ;
 
         private:
         Microsoft::WRL::ComPtr<ID3D11InputLayout> m_pInputLayout;

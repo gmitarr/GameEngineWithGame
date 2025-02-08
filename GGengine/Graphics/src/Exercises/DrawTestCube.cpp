@@ -1,4 +1,27 @@
 #include "Graphics.h"
+#include "IBindable.h"
+#include "VertexBuffer.h"
+#include "ConstantBuffer.h"
+#include "VertexShader.h"
+#include "PixelShader.h"
+#include "InputLayout.h"
+#include "IndexBuffer.h"
+
+// global function for finding the executable path
+std::wstring FindExePath()
+{
+    // DYNAMIC PATH TESTING
+    // Get the path to the executable
+    wchar_t exePath[MAX_PATH];
+    GetModuleFileName(NULL, exePath, MAX_PATH);
+
+    // Remove the executable name to get the directory
+    std::wstring exeDir(exePath);
+    exeDir = exeDir.substr(0, exeDir.find_last_of(L"\\"));
+
+    return exeDir;
+}
+
 
 namespace GGengine
 {
@@ -646,6 +669,18 @@ namespace GGengine
         // m_pContext->IASetPrimitiveTopology(D3D11_PRIMITIVE_TOPOLOGY_LINESTRIP);
 
         m_pContext->DrawIndexed((UINT)std::size(indices), 0u, 0u);
+        
     }
 
+
+    VOID Graphics::DrawTestCube_withAbstractions(float angle, LPPOINT MousePosition, float zoomLevel)
+    {
+        
+    }
+
+
+
+
 } // end namespace GGengine
+
+

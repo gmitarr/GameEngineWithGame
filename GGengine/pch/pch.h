@@ -1,7 +1,6 @@
 #pragma once 
 
 #include <windows.h>
-#include <string>
 
 
 #ifdef WIN32 //if macro is given by windows represents that we are running on a Windows architecture include all files below (or do other shenanigans)

@@ -137,17 +137,17 @@ namespace GGengine
         m_pContext->ClearDepthStencilView(m_pDepthStencilView.Get(), D3D11_CLEAR_DEPTH, 1.0f, 0u);
     }
 
-    std::wstring Graphics::FindExePath()
-    {
-        // DYNAMIC PATH TESTING
-        // Get the path to the executable
-        wchar_t exePath[MAX_PATH];
-        GetModuleFileName(NULL, exePath, MAX_PATH);
+    // std::wstring Graphics::FindExePath()
+    // {
+    //     // DYNAMIC PATH TESTING
+    //     // Get the path to the executable
+    //     wchar_t exePath[MAX_PATH];
+    //     GetModuleFileName(NULL, exePath, MAX_PATH);
 
-        // Remove the executable name to get the directory
-        std::wstring exeDir(exePath);
-        exeDir = exeDir.substr(0, exeDir.find_last_of(L"\\"));
+    //     // Remove the executable name to get the directory
+    //     std::wstring exeDir(exePath);
+    //     exeDir = exeDir.substr(0, exeDir.find_last_of(L"\\"));
 
-        return exeDir;
-    }
+    //     return exeDir;
+    // }
 }
