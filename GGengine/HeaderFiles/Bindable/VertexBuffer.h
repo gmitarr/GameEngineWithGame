@@ -43,7 +43,7 @@ class VertexBuffer : public IBindable
         // Subresource Data
         D3D11_SUBRESOURCE_DATA sd = {};
         sd.pSysMem = vertices.data();
-        this->GetDevice(graphics)->CreateBuffer(&bd, &sd, &m_pVertexBuffer);
+        GetDevice(graphics)->CreateBuffer(&bd, &sd, &m_pVertexBuffer);
         // GGengine::IBindable::GetDevice(graphics)->CreateBuffer(&bd, &sd, &m_pVertexBuffer)
 
         // we are setting the vertex buffer to the input assembler stage of the pipeline

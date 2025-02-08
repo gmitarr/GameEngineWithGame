@@ -41,6 +41,20 @@ class IBindable
             static ID3D11Device *GetDevice(Graphics &graphics) noexcept { return graphics.m_pDevice.Get(); }
 };
 
+// global variable for finding the executable path
+// std::wstring FindExePath()
+// {
+//     // DYNAMIC PATH TESTING
+//     // Get the path to the executable
+//     wchar_t exePath[MAX_PATH];
+//     GetModuleFileName(NULL, exePath, MAX_PATH);
+
+//     // Remove the executable name to get the directory
+//     std::wstring exeDir(exePath);
+//     exeDir = exeDir.substr(0, exeDir.find_last_of(L"\\"));
+
+//     return exeDir;
+// }
 }
 /* PROTOTYPES *************************************************************************************/
 
