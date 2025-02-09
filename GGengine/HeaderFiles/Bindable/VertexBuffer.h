@@ -48,13 +48,20 @@ class VertexBuffer : public IBindable
 
         // we are setting the vertex buffer to the input assembler stage of the pipeline
         // the GPU can access it during the draw call
-        // const UINT stride = dataSize;
-        // const UINT offset = 0u;
+        m_stride = dataSize;
+        m_offset = 0u;
+    }
+
+    VOID Bind(Graphics &graphics) noexcept
+    {
+        GetContext(graphics)->IASetVertexBuffers(0u, 1u, m_pVertexBuffer.GetAddressOf(), &m_stride, &m_offset);
     }
     private:
 
     Microsoft::WRL::ComPtr<ID3D11Buffer> m_pVertexBuffer;
     UINT dataSize;
+    const UINT m_stride;
+    const UINT m_offset;
 
 };
 }
