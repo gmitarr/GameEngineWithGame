@@ -33,6 +33,8 @@ namespace GGengine
     {
         public:
         IndexBuffer(Graphics &graphics, const std::vector<unsigned short> &indices);
+        VOID Bind(Graphics &graphics) noexcept;
+
 
         private:
         

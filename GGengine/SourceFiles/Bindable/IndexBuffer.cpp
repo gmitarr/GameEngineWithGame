@@ -47,6 +47,12 @@ namespace GGengine
 
         
     }
+
+    VOID IndexBuffer::Bind(Graphics &graphics) noexcept
+    {
+        GetContext(graphics)->IASetIndexBuffer(m_pIndexBuffer.Get(), DXGI_FORMAT_R16_UINT, 0u);
+
+    }
 }
 
 /* PROTECTED METHODES *****************************************************************************/

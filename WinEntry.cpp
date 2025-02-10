@@ -10,81 +10,6 @@
 #include "PixelShader.h"
 // #include ""
 
-        struct Vertex
-        {
-            struct
-            {
-                float x, y, z; // Position
-            } pos;
-        };
-
-
-        const Vertex vertices[] =
-            {
-                // Back face
-                {0.5f, -0.5f, -0.5f}, // Bottom right (Magenta)
-                {0.5f, -0.5f, 0.5f},  // Top Right (Cyan)
-                {0.5f, 0.5f, -0.5f},  // Top Left (White)
-                {0.5f, 0.5f, 0.5f},   // Top Right (Black)
-
-                // Front face
-                {-0.5f, -0.5f, -0.5f}, // Bottom Left (Red)
-                {-0.5f, -0.5f, 0.5f},  // Bottom Right (Green)
-                {-0.5f, 0.5f, -0.5f},  // Top Left (Blue)
-                {-0.5f, 0.5f, 0.5f},   // Top Right (Yellow)
-
-            };
-
-        /***********************************************************/
-
-
-
-        // INDEX BUFFER
-        // Indices for the cube vertices in the vertex buffer
-        const unsigned short indices[] =
-            {
-                0,
-                2,
-                1, // -x
-                1,
-                2,
-                3,
-
-                4,
-                5,
-                6, // +x
-                5,
-                7,
-                6,
-
-                0,
-                1,
-                5, // -y
-                0,
-                5,
-                4,
-
-                2,
-                6,
-                7, // +y
-                2,
-                7,
-                3,
-
-                0,
-                4,
-                6, // -z
-                0,
-                6,
-                2,
-
-                1,
-                3,
-                7, // +z
-                1,
-                7,
-                5,
-            };
 
 // PREDECLERATIONS
 VOID TriangleExample(GGengine::Graphics *graphics, int *i);
@@ -170,13 +95,17 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLine
         };
 
         
+    std::vector<Vertex> vertexVector(std::begin(vertices), std::end(vertices));
     std::vector<unsigned short> indexVector(std::begin(indices), std::end(indices));
+
+
     Window window(L"First VSCode Window", hInstance);
     window.RegisterNewClass();
     window.CallWindow(nCmdShow);
 
     GGengine::Graphics graphics(window.GetHWND(), &window);
-    GGengine::VertexBuffer vb(graphics, indexVector);
+    GGengine::VertexBuffer vb(graphics, vertexVector);
+    GGengine::IndexBuffer ib(graphics, indexVector);
 
 
     // testing start

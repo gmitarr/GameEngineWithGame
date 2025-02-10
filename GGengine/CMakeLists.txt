@@ -25,6 +25,7 @@ target_include_directories(GGengine PUBLIC
     Graphics/inc
     ErrorHandler
     HeaderFiles/Bindable
+    HeaderFiles/Drawable
 )
 
 # Link Direct3D 11, Direct3D Compiler, and DirectX Error libraries
