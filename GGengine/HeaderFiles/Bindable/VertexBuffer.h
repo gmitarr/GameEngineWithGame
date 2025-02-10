@@ -60,8 +60,8 @@ class VertexBuffer : public IBindable
 
     Microsoft::WRL::ComPtr<ID3D11Buffer> m_pVertexBuffer;
     UINT dataSize;
-    const UINT m_stride;
-    const UINT m_offset;
+    UINT m_stride;
+    UINT m_offset;
 
 };
 }

@@ -121,38 +121,6 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLine
 
         };
 
-    /***********************************************************/
-
-    // VERTEX BUFFER
-    // Empty Vertex Buffer COM object
-    Microsoft::WRL::ComPtr<ID3D11Buffer> pVertexBuffer;
-    // Buffer Descriptor
-    D3D11_BUFFER_DESC bd = {};
-    bd.BindFlags = D3D11_BIND_VERTEX_BUFFER;
-    bd.Usage = D3D11_USAGE_DEFAULT;
-    bd.CPUAccessFlags = 0u;
-    bd.MiscFlags = 0u;
-    bd.ByteWidth = sizeof(vertices);
-    bd.StructureByteStride = sizeof(Vertex);
-    // Subresource Data
-    D3D11_SUBRESOURCE_DATA sd = {};
-    sd.pSysMem = vertices;
-
-    /***********************************************************/
-
-    /* Creating the Vertex Buffer with this function by passing:
-     * the vertex buffer COM object
-     * the buffer descriptor
-     * and the subresource data
-     */
-    m_pDevice->CreateBuffer(&bd, &sd, &pVertexBuffer);
-
-    // we are setting the vertex buffer to the input assembler stage of the pipeline
-    // the GPU can access it during the draw call
-    const UINT stride = sizeof(Vertex);
-    const UINT offset = 0u;
-    m_pContext->IASetVertexBuffers(0u, 1u, pVertexBuffer.GetAddressOf(), &stride, &offset);
-
 
     // INDEX BUFFER
     // Indices for the cube vertices in the vertex buffer
@@ -201,12 +169,14 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLine
             5,
         };
 
+        
+    std::vector<unsigned short> indexVector(std::begin(indices), std::end(indices));
     Window window(L"First VSCode Window", hInstance);
     window.RegisterNewClass();
     window.CallWindow(nCmdShow);
 
     GGengine::Graphics graphics(window.GetHWND(), &window);
-    GGengine::VertexBuffer vb(graphics, indices);
+    GGengine::VertexBuffer vb(graphics, indexVector);
 
 
     // testing start
