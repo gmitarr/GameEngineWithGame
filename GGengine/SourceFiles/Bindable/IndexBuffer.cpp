@@ -31,7 +31,7 @@ For a detailed description see the detailed description in @ref Xxxxx.h
 /**************************************************************************************************/
 namespace GGengine
 {
-    IndexBuffer::IndexBuffer(Graphics &graphics, const std::vector<unsigned short> &indices) : m_indexCount(UINT(indices.size()))
+    IndexBuffer::IndexBuffer(Graphics &graphics, const std::vector<unsigned short> &indices) : m_indexCount( (UINT)indices.size() )
     {
         D3D11_BUFFER_DESC ibd = {};
         ibd.BindFlags = D3D11_BIND_INDEX_BUFFER;

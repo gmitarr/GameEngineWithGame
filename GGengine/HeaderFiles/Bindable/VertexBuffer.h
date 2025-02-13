@@ -11,7 +11,7 @@ Enter short description here.
 Enter detailed description here.
 * @}
 ***************************************************************************************************/
-
+#pragma once
 /* INCLUDES ***************************************************************************************/
 #include "IBindable.h"
 
@@ -27,7 +27,7 @@ Enter detailed description here.
 
 namespace GGengine 
 {
-class VertexBuffer : public IBindable
+class GGENGINE_API VertexBuffer : public IBindable
 {
     public:
     template <typename V>

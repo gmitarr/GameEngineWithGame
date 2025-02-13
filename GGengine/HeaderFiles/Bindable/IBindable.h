@@ -1,7 +1,7 @@
 /***************************************************************************************************
  * (c) Gmitar / Chilly Youtube / Olympus Youtube
  **************************************************************************************************/
- /**
+/**
  @addtogroup GGengine
  @{
  @file       .h
@@ -52,7 +52,7 @@
 // using namespace GGengine;
 namespace GGengine {
 
-class IBindable 
+class GGENGINE_API IBindable 
 {
     public:
         virtual VOID Bind(Graphics &graphics) noexcept = 0;

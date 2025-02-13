@@ -11,9 +11,10 @@ Enter short description here.
 Enter detailed description here.
 * @}
 ***************************************************************************************************/
-
+#pragma once
 /* INCLUDES ***************************************************************************************/
 #include "IBindable.h"
+#include <vector>
 
 /* NAMESPACES *************************************************************************************/
 
@@ -29,15 +30,15 @@ namespace GGengine
 {
 
 
-    class IndexBuffer : public IBindable 
+    class GGENGINE_API IndexBuffer : public IBindable 
     {
         public:
         IndexBuffer(Graphics &graphics, const std::vector<unsigned short> &indices);
-        VOID Bind(Graphics &graphics) noexcept;
+        void Bind(Graphics &graphics) noexcept override;
 
 
         private:
-        
+
         protected:
 
         UINT m_indexCount;
