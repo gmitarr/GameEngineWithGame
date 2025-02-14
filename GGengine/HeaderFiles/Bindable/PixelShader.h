@@ -14,7 +14,7 @@
 #pragma once
 
  /* INCLUDES ***************************************************************************************/
-#include <IBindable.h>
+#include "IBindable.h"
 
 /* NAMESPACES *************************************************************************************/
 
@@ -31,8 +31,14 @@ namespace GGengine
     class PixelShader : public IBindable
     {
         public:
+        PixelShader(Graphics &graphics, std::string &path);
+        VOID Bind(Graphics &graphics) noexcept override;
 
         protected:
+
+        std::wstring m_path;
+        Microsoft::WRL::ComPtr<ID3DBlob> m_pBlob;
+        Microsoft::WRL::ComPtr<ID3D11PixelShader> m_pPixelShader;
     };
 
 }
