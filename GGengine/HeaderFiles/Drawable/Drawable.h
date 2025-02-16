@@ -41,6 +41,7 @@
 
  /* INCLUDES ***************************************************************************************/
  #include "IBindable.h"
+ #include "IndexBuffer.h"
 /* NAMESPACES *************************************************************************************/
 
 /* CONSTANTS **************************************************************************************/
@@ -58,27 +59,24 @@
 
 
 /* PROTOTYPES *************************************************************************************/
-
+class Bindable;
 namespace GGengine
 {
     
 class GGENGINE_API Drawable
 {
     private:
-        ID3D11DeviceContext* m_pContext;
+       const IndexBuffer *m_pIndexBuffer;
+       std::vector<std::unique_ptr<Bindable>> binds;
 
     public:
-        Drawable(ID3D11DeviceContext* context) : m_pContext(context) {}
 
-        void SetPrimitiveTopology(D3D11_PRIMITIVE_TOPOLOGY topology)
-        {
-            m_pContext->IASetPrimitiveTopology(topology);
-        }
+    Drawable() = default;
 
-        void DrawIndexed(UINT indexCount)
-        {
-            m_pContext->DrawIndexed(indexCount, 0u, 0u);
-        }
+    VOID Draw(Graphics graphics)
+    {
+        graphics.DrawIndexed(m_pIndexBuffer->GetCount());
+    }
 };
 
 } // namespace GGengine

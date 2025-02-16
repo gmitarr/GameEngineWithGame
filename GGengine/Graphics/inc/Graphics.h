@@ -103,8 +103,14 @@ namespace GGengine
 		VOID DrawTestCube(float angle, LPPOINT MousePosition, float zoomLevel);
 		// VOID DrawTestCube(float angle);
 		// std::wstring FindExePath();
-		// VOID DrawTestCube_withAbstractions(float angle, LPPOINT MousePosition, float zoomLevel);
-
+		VOID DrawIndexed(UINT count)
+		{
+			m_pContext->IASetPrimitiveTopology(D3D11_PRIMITIVE_TOPOLOGY_TRIANGLELIST);
+			// m_pContext->IASetPrimitiveTopology(D3D11_PRIMITIVE_TOPOLOGY_LINESTRIP);
+	
+			m_pContext->DrawIndexed(count, 0u, 0u);
+		}
+		
 		HWND getWindowHandle() const { return m_hWnd; }
 
 	private:
