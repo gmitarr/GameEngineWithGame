@@ -31,7 +31,7 @@ namespace GGengine
     class PixelShader : public IBindable
     {
         public:
-        PixelShader(Graphics &graphics, std::string &path);
+        PixelShader(Graphics &graphics, std::wstring path);
         VOID Bind(Graphics &graphics) noexcept override;
 
         protected:

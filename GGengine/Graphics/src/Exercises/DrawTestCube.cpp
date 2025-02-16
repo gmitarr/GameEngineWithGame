@@ -673,10 +673,10 @@ namespace GGengine
     }
 
 
-    VOID Graphics::DrawTestCube_withAbstractions(float angle, LPPOINT MousePosition, float zoomLevel)
-    {
+    // VOID Graphics::DrawTestCube_withAbstractions(float angle, LPPOINT MousePosition, float zoomLevel)
+    // {
         
-    }
+    // }
 
 
 

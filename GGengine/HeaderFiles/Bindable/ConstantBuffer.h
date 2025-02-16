@@ -76,7 +76,7 @@ namespace GGengine
         UINT dataSize;
     };
 
-    /* PROTOTYPES *************************************************************************************/
+    /* VertexConstantBuffer *************************************************************************************/
 
     template <typename C>
     class VertexConstantBuffer : public ConstantBuffer<C>
@@ -91,8 +91,10 @@ namespace GGengine
         using ConstantBuffer<C>::ConstantBuffer;
         // using ConstantBuffer<C>::Update;
 
-        VOID Bind(Graphics &graphics) noexcept override { return this->GetContext(graphics)->VSSetConstantBuffers(0u, 1u, this->m_pConstantBuffer.GetAddressOf()); }
+        VOID Bind(Graphics &graphics) noexcept override { this->GetContext(graphics)->VSSetConstantBuffers(0u, 1u, this->m_pConstantBuffer.GetAddressOf()); }
     };
+
+    /* PixelConstantBuffer *************************************************************************************/
 
     template <typename C>
     class PixelConstantBuffer : public ConstantBuffer<C>
@@ -101,7 +103,7 @@ namespace GGengine
     public:
         using ConstantBuffer<C>::ConstantBuffer;
 
-        VOID Bind(Graphics &graphics) noexcept override { return this->GetContext(graphics)->PSSetConstantBuffers(0u, 1u, this->m_pConstantBuffer.GetAddressOf()); }
+        VOID Bind(Graphics &graphics) noexcept override { this->GetContext(graphics)->PSSetConstantBuffers(0u, 1u, this->m_pConstantBuffer.GetAddressOf()); }
 
     private:
 
@@ -109,3 +111,5 @@ namespace GGengine
     };
 
 } // end namespace GGengine
+
+    /* PROTOTYPES *************************************************************************************/

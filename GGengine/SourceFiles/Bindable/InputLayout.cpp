@@ -46,7 +46,7 @@ namespace GGengine
 
     }
 
-    VOID InputLayout::Bind(Graphics &graphics)
+    VOID InputLayout::Bind(Graphics &graphics) noexcept
     {
         GetContext(graphics)->IASetInputLayout(m_pInputLayout.Get());
     }

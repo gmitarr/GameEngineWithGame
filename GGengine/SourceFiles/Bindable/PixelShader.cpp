@@ -30,17 +30,20 @@ For a detailed description see the detailed description in @ref Xxxxx.h
 
 std::string FindExePath();
 
+
+// m_path = FindExePath();
+// m_path = m_path + L"\\Shaders\\VertexShader.cso";
 namespace GGengine
 {
-    PixelShader::PixelShader(Graphics &graphics, std::string &path)
+    PixelShader::PixelShader(Graphics &graphics, std::wstring path)
     {
         m_path = FindExePath();
-        m_path = m_path + L"\\Shaders\\VertexShader.cso";
+        m_path = m_path + path;
 
         HRESULT hr = D3DReadFileToBlob(m_path.c_str(), &m_pBlob);
         CHECK_HRESULT(hr, L"Failed to load PixelShader.cso: " + m_path);
 
-        GetDevice(graphics)->CreateVertexShader
+        GetDevice(graphics)->CreatePixelShader
         (
         m_pBlob->GetBufferPointer(),
         m_pBlob->GetBufferSize(), 
@@ -50,9 +53,9 @@ namespace GGengine
 
     }
 
-    VOID PixelShader::Bind(Graphics &graphics)
+    VOID PixelShader::Bind(Graphics &graphics) noexcept 
     {
-        GetContext(graphics)->VSSetShader(m_pVertexShader.Get(), 0, 0);
+        GetContext(graphics)->PSSetShader(m_pPixelShader.Get(), 0, 0);
     }
 }
 

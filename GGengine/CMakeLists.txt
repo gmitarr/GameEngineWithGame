@@ -14,6 +14,9 @@ add_library(GGengine SHARED
     SourceFiles/Bindable/ConstantBuffer.cpp
     SourceFiles/Bindable/VertexBuffer.cpp
     SourceFiles/Bindable/IndexBuffer.cpp
+    SourceFiles/Bindable/InputLayout.cpp
+    SourceFiles/Bindable/PixelShader.cpp
+    SourceFiles/Bindable/VertexShader.cpp
 )
 
 ## INCLUDE PATHS

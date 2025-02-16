@@ -32,13 +32,6 @@ For a detailed description see the detailed description in @ref Xxxxx.h
 
 namespace GGengine
 {
-    VOID Drawable::Draw(Graphics &graphics)
-    {
-        
-        m_pContext->DrawIndexed((UINT)std::size(indices), 0u, 0u); // ????????
-    }
-
-
 
 }
 

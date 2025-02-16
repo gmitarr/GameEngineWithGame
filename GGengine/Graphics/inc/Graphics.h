@@ -103,7 +103,7 @@ namespace GGengine
 		VOID DrawTestCube(float angle, LPPOINT MousePosition, float zoomLevel);
 		// VOID DrawTestCube(float angle);
 		// std::wstring FindExePath();
-		VOID DrawTestCube_withAbstractions(float angle, LPPOINT MousePosition, float zoomLevel);
+		// VOID DrawTestCube_withAbstractions(float angle, LPPOINT MousePosition, float zoomLevel);
 
 		HWND getWindowHandle() const { return m_hWnd; }
 

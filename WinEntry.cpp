@@ -8,6 +8,7 @@
 #include "IndexBuffer.h"
 #include "VertexShader.h"
 #include "PixelShader.h"
+#include "Drawable.h"
 // #include ""
 
 
@@ -94,9 +95,58 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLine
             5,
         };
 
+        struct ConstantBuffer
+        {
+            DirectX::XMMATRIX transform;
+        };
+                const ConstantBuffer cb =
+        {
+            {DirectX::XMMatrixTranspose(
+                // DirectX::XMMatrixRotationZ(angle * 3) *
+                // DirectX::XMMatrixRotationX(angle * 3) *
+                // DirectX::XMMatrixTranslation(normX, normY, zoomLevel) *
+                // DirectX::XMMatrixScaling(1.0f, 1.0f, 1.0f) *
+                // DirectX::XMMatrixPerspectiveFovLH(DirectX::XM_PIDIV4, width / height, 0.1f, 10.0f)
+                DirectX::XMMatrixPerspectiveLH(1.0f, 3.0f / 4.0f, 0.5f, 10.0f))}};
+
+
+        // CONSTANT BUFFER: PIXEL
+        struct ConstantBuffer2
+        {
+            struct
+            {
+                float r;
+                float g;
+                float b;
+                float a;
+            } face_colors[6];
+        };
+        
+        const ConstantBuffer2 cb2 =
+            {
+                {
+                    {1.0f, 0.0f, 0.0f}, // Front face (Red)
+                    {0.0f, 1.0f, 0.0f}, // Back face (Green)
+                    {0.0f, 0.0f, 1.0f}, // Top face (Blue)
+                    {1.0f, 1.0f, 0.0f}, // Bottom face (Yellow)
+                    {1.0f, 0.0f, 1.0f}, // Left face (Magenta)
+                    {0.0f, 1.0f, 1.0f}  // Right face (Cyan)
+                }};
+
+
+                const D3D11_INPUT_ELEMENT_DESC ied[] =
+                {
+                    // THE NAMES HAVE TO BE USED IN THE SHADER AS VARIABLES
+                    {"Position", 0, DXGI_FORMAT_R32G32B32_FLOAT, 0, 0, D3D11_INPUT_PER_VERTEX_DATA, 0}
+                };
+        
+        
+    Microsoft::WRL::ComPtr<ID3DBlob> pBlob;
+
         
     std::vector<Vertex> vertexVector(std::begin(vertices), std::end(vertices));
     std::vector<unsigned short> indexVector(std::begin(indices), std::end(indices));
+    std::vector<D3D11_INPUT_ELEMENT_DESC> inputLayoutVector(std::begin(ied),std::end(ied));
 
 
     Window window(L"First VSCode Window", hInstance);
@@ -104,25 +154,30 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLine
     window.CallWindow(nCmdShow);
 
     GGengine::Graphics graphics(window.GetHWND(), &window);
-    GGengine::VertexBuffer vb(graphics, vertexVector);
-    GGengine::IndexBuffer ib(graphics, indexVector);
-
+    GGengine::VertexBuffer vertexbuffer(graphics, vertexVector);
+    GGengine::IndexBuffer indexbuffer(graphics, indexVector);
+    GGengine::VertexConstantBuffer<ConstantBuffer> VertexConstantBuffer(graphics, cb);
+    GGengine::PixelConstantBuffer<ConstantBuffer2> PixelConstantBuffer(graphics, cb2);
+    GGengine::VertexShader VertexShader(graphics, L"\\Shaders\\VertexShader.cso");
+    GGengine::PixelShader PixelShader(graphics, L"\\Shaders\\PixelShader.cso");
+    GGengine::InputLayout inputLayout(graphics, inputLayoutVector, pBlob.Get());
+    // GGengine::Drawable Drawable(graphics)
 
     // testing start
-            struct ConstantBuffer
-        {
-            DirectX::XMMATRIX transform;
-        };
-            const ConstantBuffer cb =
-            {
-                {DirectX::XMMatrixTranspose(
-                    // DirectX::XMMatrixScaling(1.0f, 1.0f, 1.0f) *
-                    // DirectX::XMMatrixPerspectiveFovLH(DirectX::XM_PIDIV4, width / height, 0.1f, 10.0f)
-                    DirectX::XMMatrixPerspectiveLH(1.0f, 3.0f / 4.0f, 0.5f, 10.0f))}};
+    //         struct ConstantBuffer
+    //     {
+    //         DirectX::XMMATRIX transform;
+    //     };
+    //         const ConstantBuffer cb =
+    //         {
+    //             {DirectX::XMMatrixTranspose(
+    //                 // DirectX::XMMatrixScaling(1.0f, 1.0f, 1.0f) *
+    //                 // DirectX::XMMatrixPerspectiveFovLH(DirectX::XM_PIDIV4, width / height, 0.1f, 10.0f)
+    //                 DirectX::XMMatrixPerspectiveLH(1.0f, 3.0f / 4.0f, 0.5f, 10.0f))}};
 
-    GGengine::VertexConstantBuffer<ConstantBuffer> vertexConstantBuffer(graphics, cb);
-    vertexConstantBuffer.Bind(graphics);
-    vertexConstantBuffer.Update(graphics,cb );
+    // GGengine::VertexConstantBuffer<ConstantBuffer> vertexConstantBuffer(graphics, cb);
+    // vertexConstantBuffer.Bind(graphics);
+    // vertexConstantBuffer.Update(graphics,cb );
     // testing end
 
     // Run the message loop.
