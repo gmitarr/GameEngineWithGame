@@ -28,7 +28,7 @@ For a detailed description see the detailed description in @ref Xxxxx.h
 
 /* PUBLIC METHODES ********************************************************************************/
 
-std::string FindExePath();
+std::wstring FindExePath();
 
 
 // m_path = FindExePath();
@@ -37,6 +37,7 @@ namespace GGengine
 {
     PixelShader::PixelShader(Graphics &graphics, std::wstring path)
     {
+        // std::wstring temp = FindExePath();
         m_path = FindExePath();
         m_path = m_path + path;
 

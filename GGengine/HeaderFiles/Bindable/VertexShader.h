@@ -54,7 +54,7 @@
 
 namespace GGengine 
 {
-    class VertexShader : public IBindable 
+    class GGENGINE_API VertexShader : public IBindable 
     {
         public:
         VertexShader(Graphics &graphics, std::wstring path);

@@ -28,7 +28,7 @@ Enter detailed description here.
 namespace GGengine
 {
 
-    class InputLayout : public IBindable
+    class GGENGINE_API InputLayout : public IBindable
     {
         public:
         InputLayout(Graphics &graphics, const std::vector<D3D11_INPUT_ELEMENT_DESC> &ied, ID3DBlob  *VertexShaderByteCode);

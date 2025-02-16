@@ -27,11 +27,11 @@
 /* CLASSES ****************************************************************************************/
 
 namespace GGengine 
-{
-    class PixelShader : public IBindable
+{ 
+    class GGENGINE_API PixelShader : public IBindable
     {
         public:
-        PixelShader(Graphics &graphics, std::wstring path);
+        PixelShader(Graphics &graphics, const std::wstring path);
         VOID Bind(Graphics &graphics) noexcept override;
 
         protected:
