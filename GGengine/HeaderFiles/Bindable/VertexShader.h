@@ -57,7 +57,7 @@ namespace GGengine
     class VertexShader : public IBindable 
     {
         public:
-        VertexShader(Graphics &graphics, std::string path);
+        VertexShader(Graphics &graphics, std::wstring path);
         VOID Bind(Graphics &graphics) noexcept override;
 
         protected:
