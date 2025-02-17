@@ -161,7 +161,7 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLine
     GGengine::VertexShader VertexShader(graphics, L"\\Shaders\\VertexShader.cso");
     GGengine::PixelShader PixelShader(graphics, L"\\Shaders\\PixelShader.cso");
     GGengine::InputLayout inputLayout(graphics, inputLayoutVector, pBlob.Get());
-    GGengine::Drawable 
+    //GGengine::Drawable 
 
     // testing start
     //         struct ConstantBuffer

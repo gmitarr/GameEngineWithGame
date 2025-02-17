@@ -41,7 +41,10 @@
 
  /* INCLUDES ***************************************************************************************/
  #include "IBindable.h"
+ #include "Graphics.h"
+ #include <DirectXMath.h>
  #include "IndexBuffer.h"
+
 /* NAMESPACES *************************************************************************************/
 
 /* CONSTANTS **************************************************************************************/
@@ -51,32 +54,36 @@
 /* TYPES ******************************************************************************************/
 
 /* CLASSES ****************************************************************************************/
-
-
-/* PROTOTYPES *************************************************************************************/
-
-
-
-
-/* PROTOTYPES *************************************************************************************/
-class Bindable;
 namespace GGengine
 {
+
+class GGENGINE_API IBindable;
+
     
 class GGENGINE_API Drawable
 {
     private:
-       const IndexBuffer *m_pIndexBuffer;
-       std::vector<std::unique_ptr<Bindable>> binds;
+    const IndexBuffer *m_pIndexBuffer = nullptr;
+    std::vector<std::unique_ptr<IBindable>> m_binds;
 
     public:
 
     Drawable() = default;
+    Drawable(const Drawable&) = delete;
+    Drawable& operator=(const Drawable&) = delete;  // Prevent copy assignment
 
-    VOID Draw(Graphics graphics)
-    {
-        graphics.DrawIndexed(m_pIndexBuffer->GetCount());
-    }
+    virtual DirectX::XMMATRIX GetTransformXM() const noexcept = 0;
+    VOID Draw(Graphics &graphics) const noexcept;
+    VOID AddBind(std::unique_ptr<IBindable> bind) noexcept;
+    VOID AddIndexBuffer(std::unique_ptr<class IndexBuffer> ibuf) noexcept;
+    virtual ~Drawable() = default;
 };
 
 } // namespace GGengine
+
+/* PROTOTYPES *************************************************************************************/
+
+
+
+
+/* PROTOTYPES *************************************************************************************/

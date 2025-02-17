@@ -35,7 +35,7 @@ namespace GGengine
         public:
         IndexBuffer(Graphics &graphics, const std::vector<unsigned short> &indices);
         void Bind(Graphics &graphics) noexcept override;
-        UINT GetCount() {return m_indexCount;};
+        UINT GetCount() const noexcept { return m_indexCount; };
 
 
         private:

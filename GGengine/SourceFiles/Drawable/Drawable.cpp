@@ -15,7 +15,9 @@ For a detailed description see the detailed description in @ref Xxxxx.h
 
 /* INCLUDES ***************************************************************************************/
 #include "Drawable.h"
-
+#include "IndexBuffer.h"
+#include <cassert>
+#include <typeinfo>
 /* CONSTANTS **************************************************************************************/
 
 /* MACROS *****************************************************************************************/
@@ -32,8 +34,15 @@ For a detailed description see the detailed description in @ref Xxxxx.h
 
 namespace GGengine
 {
-
-}
+    VOID Drawable::Draw(Graphics &graphics) const noexcept
+    {
+        for (auto &b : m_binds )
+        {
+            b->Bind(graphics);
+        }
+        graphics.DrawIndexed(m_pIndexBuffer->GetCount());
+    }
+} // GGengine
 
 
 /* PROTECTED METHODES *****************************************************************************/
