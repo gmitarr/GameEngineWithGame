@@ -1,0 +1,9 @@
+C:/Exercises/CPP/GameEngineWithGame/out/build/Configure preset using toolchain file/CMakeFiles/GameEngine.dir
+C:/Exercises/CPP/GameEngineWithGame/out/build/Configure preset using toolchain file/CMakeFiles/edit_cache.dir
+C:/Exercises/CPP/GameEngineWithGame/out/build/Configure preset using toolchain file/CMakeFiles/rebuild_cache.dir
+C:/Exercises/CPP/GameEngineWithGame/out/build/Configure preset using toolchain file/GGengine/CMakeFiles/GGengine.dir
+C:/Exercises/CPP/GameEngineWithGame/out/build/Configure preset using toolchain file/GGengine/CMakeFiles/Shaders.dir
+C:/Exercises/CPP/GameEngineWithGame/out/build/Configure preset using toolchain file/GGengine/CMakeFiles/edit_cache.dir
+C:/Exercises/CPP/GameEngineWithGame/out/build/Configure preset using toolchain file/GGengine/CMakeFiles/rebuild_cache.dir
+C:/Exercises/CPP/GameEngineWithGame/out/build/Configure preset using toolchain file/game/CMakeFiles/edit_cache.dir
+C:/Exercises/CPP/GameEngineWithGame/out/build/Configure preset using toolchain file/game/CMakeFiles/rebuild_cache.dir

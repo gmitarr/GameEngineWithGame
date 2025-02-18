@@ -42,6 +42,18 @@ namespace GGengine
         }
         graphics.DrawIndexed(m_pIndexBuffer->GetCount());
     }
+
+
+    VOID Drawable::AddBind(std::unique_ptr<IBindable> bind) noexcept
+    {
+        m_binds.push_back(std::move(bind));
+    }
+
+    VOID Drawable::AddIndexBuffer(std::unique_ptr<class IndexBuffer> ibuf) noexcept
+    {
+        m_pIndexBuffer = ibuf.get();
+        m_binds.push_back(std::move(ibuf));
+    }
 } // GGengine
 
 
