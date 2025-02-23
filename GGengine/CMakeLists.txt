@@ -18,6 +18,7 @@ add_library(GGengine SHARED
     SourceFiles/Bindable/PixelShader.cpp
     SourceFiles/Bindable/VertexShader.cpp
     SourceFiles/Drawable/Drawable.cpp
+    SourceFiles/Drawable/Box/Box.cpp
 )
 
 ## INCLUDE PATHS
@@ -30,6 +31,7 @@ target_include_directories(GGengine PUBLIC
     ErrorHandler
     HeaderFiles/Bindable
     HeaderFiles/Drawable
+    HeaderFiles/Drawable/Box
 )
 
 # Link Direct3D 11, Direct3D Compiler, and DirectX Error libraries
