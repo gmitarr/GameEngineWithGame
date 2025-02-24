@@ -3,10 +3,34 @@
 
 
 
+#include "Drawable.h"
+#include "IndexBuffer.h"
+#include "VertexBuffer.h"
+
+
+class GGENGINE_API Box : public IDrawable 
+{
+    private:
+
+    public:
+
+    DirectX::XMMATRIX GetTransformXM() const noexcept;
+}
 
 
 
-// your code here
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 

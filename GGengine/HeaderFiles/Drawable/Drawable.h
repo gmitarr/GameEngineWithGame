@@ -60,7 +60,7 @@ namespace GGengine
 class GGENGINE_API IBindable;
 
     
-class GGENGINE_API Drawable
+class GGENGINE_API IDrawable
 {
     private:
     const IndexBuffer *m_pIndexBuffer = nullptr;
@@ -68,15 +68,15 @@ class GGENGINE_API Drawable
 
     public:
 
-    Drawable() = default;
-    Drawable(const Drawable&) = delete;
-    Drawable& operator=(const Drawable&) = delete;  // Prevent copy assignment
+    IDrawable() = default;
+    IDrawable(const IDrawable&) = delete;
+    IDrawable& operator=(const IDrawable&) = delete;  // Prevent copy assignment
 
     virtual DirectX::XMMATRIX GetTransformXM() const noexcept = 0;
     VOID Draw(Graphics &graphics) const noexcept;
     VOID AddBind(std::unique_ptr<IBindable> bind) noexcept;
     VOID AddIndexBuffer(std::unique_ptr<class IndexBuffer> ibuf) noexcept;
-    virtual ~Drawable() = default;
+    virtual ~IDrawable() = default;
 };
 
 } // namespace GGengine

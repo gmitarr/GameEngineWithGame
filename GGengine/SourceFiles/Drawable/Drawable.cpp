@@ -34,7 +34,7 @@ For a detailed description see the detailed description in @ref Xxxxx.h
 
 namespace GGengine
 {
-    VOID Drawable::Draw(Graphics &graphics) const noexcept
+    VOID IDrawable::Draw(Graphics &graphics) const noexcept
     {
         for (auto &b : m_binds )
         {
@@ -44,12 +44,12 @@ namespace GGengine
     }
 
 
-    VOID Drawable::AddBind(std::unique_ptr<IBindable> bind) noexcept
+    VOID IDrawable::AddBind(std::unique_ptr<IBindable> bind) noexcept
     {
         m_binds.push_back(std::move(bind));
     }
 
-    VOID Drawable::AddIndexBuffer(std::unique_ptr<class IndexBuffer> ibuf) noexcept
+    VOID IDrawable::AddIndexBuffer(std::unique_ptr<class IndexBuffer> ibuf) noexcept
     {
         m_pIndexBuffer = ibuf.get();
         m_binds.push_back(std::move(ibuf));
