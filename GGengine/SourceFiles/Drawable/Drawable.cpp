@@ -44,13 +44,16 @@ namespace GGengine
     }
 
 
+    // Assert logic is inverted. When statement is false, the programm terminates with the message
     VOID IDrawable::AddBind(std::unique_ptr<IBindable> bind) noexcept
     {
+        assert("MUST use AddIndexBufer to bind index buffer" && typeid(*bind) != typeid(IndexBuffer));
         m_binds.push_back(std::move(bind));
     }
 
     VOID IDrawable::AddIndexBuffer(std::unique_ptr<class IndexBuffer> ibuf) noexcept
     {
+        assert("Attempting to add index buffer a second time" && m_pIndexBuffer == nullptr );
         m_pIndexBuffer = ibuf.get();
         m_binds.push_back(std::move(ibuf));
     }
