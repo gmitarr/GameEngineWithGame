@@ -48,6 +48,13 @@ Box::Box(Graphics &graphics, std::mt19937 &rng,
         
     }
 
+
+    DirectX::XMMATRIX Box::GetTransformXM() const noexcept 
+    {
+        DirectX::XMMATRIX temp;
+        return  temp;
+    }
+
 }
 
 
