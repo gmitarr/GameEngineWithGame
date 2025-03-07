@@ -137,12 +137,12 @@ Box::Box(Graphics &graphics, std::mt19937 &rng,
                     // THE NAMES HAVE TO BE USED IN THE SHADER AS VARIABLES
                     {"Position", 0, DXGI_FORMAT_R32G32B32_FLOAT, 0, 0, D3D11_INPUT_PER_VERTEX_DATA, 0}
             };
-            AddBind(std::make_unique<InputLayout>(graphics, ied, pvsbc));
+            AddBind(std::make_unique<InputLayout>(graphics, ied, pvsbc.Get()));
 
             
-            AddBind(std::make_unique<Topology>(graphics,D3D11_PRIMITIVE_TOPOLOGY_TRIANGLELIST));
+            // AddBind(std::make_unique<Topology>(graphics,D3D11_PRIMITIVE_TOPOLOGY_TRIANGLELIST));
 
-            AddBind(std::make_unique<TransformCbuf>(graphics, *this));
+            // AddBind(std::make_unique<TransformCbuf>(graphics, *this));
         
     } // end constructor
 

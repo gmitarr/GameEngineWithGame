@@ -143,6 +143,12 @@ namespace GGengine
         m_projection = projection;
     }
 
+    DirectX::XMMATRIX Graphics::GetProjection() const noexcept
+    {
+        return m_projection;
+    }
+
+
     // std::wstring Graphics::FindExePath()
     // {
     //     // DYNAMIC PATH TESTING
