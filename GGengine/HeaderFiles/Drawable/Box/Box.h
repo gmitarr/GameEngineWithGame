@@ -35,6 +35,9 @@ class GGENGINE_API Box : public IDrawable
     float dphi;
     float dchi;
 
+    // model transform
+    DirectX::XMFLOAT3X3 m_modelTransform;
+
 
     public:
     Box(Graphics &graphics, std::mt19937 &rng,

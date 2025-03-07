@@ -54,6 +54,11 @@ namespace GGengine
     {
         GetContext(graphics)->VSSetShader(m_pVertexShader.Get(), 0, 0);
     }
+
+    Microsoft::WRL::ComPtr<ID3DBlob> VertexShader::GetBytecode()
+    {
+        return m_pBlob;
+    }
 }
 
 

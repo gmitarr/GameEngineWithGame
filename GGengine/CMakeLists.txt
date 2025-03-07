@@ -11,6 +11,8 @@ add_library(GGengine SHARED
     Graphics/src/Exercises/DrawTestCube.cpp
     Graphics/src/Exercises/DrawTestHexagon.cpp
     Graphics/src/Exercises/DrawTestTriangle.cpp
+    SourceFiles/Bindable/Topology.cpp
+    SourceFiles/Bindable/TransformCbuf.cpp
     SourceFiles/Bindable/ConstantBuffer.cpp
     SourceFiles/Bindable/VertexBuffer.cpp
     SourceFiles/Bindable/IndexBuffer.cpp

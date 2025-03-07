@@ -137,6 +137,12 @@ namespace GGengine
         m_pContext->ClearDepthStencilView(m_pDepthStencilView.Get(), D3D11_CLEAR_DEPTH, 1.0f, 0u);
     }
 
+
+    VOID Graphics::SetProjection(DirectX::FXMMATRIX projection) noexcept
+    {
+        m_projection = projection;
+    }
+
     // std::wstring Graphics::FindExePath()
     // {
     //     // DYNAMIC PATH TESTING
@@ -150,4 +156,5 @@ namespace GGengine
 
     //     return exeDir;
     // }
-}
+
+} // namespace GGengine

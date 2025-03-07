@@ -59,6 +59,7 @@ namespace GGengine
         public:
         VertexShader(Graphics &graphics, std::wstring path);
         VOID Bind(Graphics &graphics) noexcept override;
+        Microsoft::WRL::ComPtr<ID3DBlob> GetBytecode();
 
         protected:
 

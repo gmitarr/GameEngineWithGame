@@ -80,6 +80,9 @@ namespace GGengine
 		 */
 		VOID CreateConstantBuffer(float angle);
 
+		VOID SetProjection(DirectX::FXMMATRIX proj) noexcept;
+		DirectX::XMMATRIX GetProjection() const noexcept;
+
 		/**
 		 * @brief Creates a constant buffer for the transformation matrix using DirectXMath.
 		 *
@@ -105,15 +108,22 @@ namespace GGengine
 		// std::wstring FindExePath();
 		VOID DrawIndexed(UINT count) 
 		{
-			m_pContext->IASetPrimitiveTopology(D3D11_PRIMITIVE_TOPOLOGY_TRIANGLELIST);
-			// m_pContext->IASetPrimitiveTopology(D3D11_PRIMITIVE_TOPOLOGY_LINESTRIP);
-	
 			m_pContext->DrawIndexed(count, 0u, 0u);
 		}
 		
 		HWND getWindowHandle() const { return m_hWnd; }
 
 	private:
+
+		DirectX::XMMATRIX m_projection;
+		DirectX::XMMATRIX m_camera;
+
+
+
+
+
+
+
 		// Using com ptr like in chilly youtube tutorial part 16
 		// 1st Reason is it calls release on its own when it leaves scope
 		// 2nd Reason it overloads the adress of "&" operator and returns the adress of the Object it points to not the adress of the pointer
