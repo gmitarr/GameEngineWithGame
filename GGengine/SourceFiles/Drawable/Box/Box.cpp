@@ -55,11 +55,13 @@ Box::Box(Graphics &graphics, std::mt19937 &rng,
         };
         AddBind( std::make_unique<VertexBuffer>(graphics, vertices));
 
-        auto pvs = std::make_unique<VertexShader>(graphics, L"VertexShader.cso");
+        auto pvs = std::make_unique<VertexShader>(graphics, L"/Shaders/VertexShader.cso");
+ 
         auto pvsbc = pvs->GetBytecode();
         AddBind(std::move(pvs));
 
-        AddBind(std::make_unique<PixelShader>(graphics, L"PixelShader.cso"));
+        AddBind(std::make_unique<PixelShader>(graphics, L"/Shaders/PixelShader.cso"));
+        
 
         const std::vector<unsigned short> indices = 
         {
@@ -140,9 +142,9 @@ Box::Box(Graphics &graphics, std::mt19937 &rng,
             AddBind(std::make_unique<InputLayout>(graphics, ied, pvsbc.Get()));
 
             
-            // AddBind(std::make_unique<Topology>(graphics,D3D11_PRIMITIVE_TOPOLOGY_TRIANGLELIST));
+            AddBind(std::make_unique<Topology>(graphics,D3D11_PRIMITIVE_TOPOLOGY_TRIANGLELIST));
 
-            // AddBind(std::make_unique<TransformCbuf>(graphics, *this));
+            AddBind(std::make_unique<TransformCbuf>(graphics, *this));
         
     } // end constructor
 

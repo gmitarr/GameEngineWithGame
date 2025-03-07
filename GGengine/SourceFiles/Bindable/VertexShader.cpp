@@ -36,6 +36,7 @@ namespace GGengine
     {
         m_path = FindExePath();
         m_path = m_path + path;
+        // C:\work\Exercises\CPP\GameEngineWithGame\build\DebugVertexShader.cso -> falsch
 
         HRESULT hr = D3DReadFileToBlob(m_path.c_str(), &m_pBlob);
         CHECK_HRESULT(hr, L"Failed to load PixelShader.cso: " + m_path);
