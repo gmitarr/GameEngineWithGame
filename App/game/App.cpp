@@ -5,8 +5,13 @@
 
 namespace App
 {
-    Game::Game() 
+    VOID Game::Start()
     {
 
+    } 
+
+    VOID Game::DoFrame()
+    {
+        
     }
 }

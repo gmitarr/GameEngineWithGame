@@ -5,7 +5,6 @@ add_definitions(-DUNICODE -D_UNICODE)
 
 
 
-
 add_library(game SHARED
 
     game/App.cpp
@@ -14,12 +13,17 @@ add_library(game SHARED
 target_include_directories(game PUBLIC
 
     game
-    ${CMAKE_SOURCE_DIR}/GGengine/HeaderFiles
 )
 
 
+## Instead this below, use target_link_libraries to link to GGengine
+# include_directories( ${CMAKE_SOURCE_DIR}
+
+#     /GGengine/HeaderFiles
+# )
+
 # Link Direct3D 11, Direct3D Compiler, and DirectX Error libraries
-target_link_libraries(game d3d11 d3dcompiler)
+target_link_libraries(game GGengine d3d11 d3dcompiler)
 
 # Define DLL-specific macros for Windows in the library
 target_compile_definitions(game PRIVATE BUILD_DLL)

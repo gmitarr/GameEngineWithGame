@@ -3,6 +3,7 @@
 #include <math.h>
 #include <iostream> // Include iostream for printing
 #include <chrono>
+#include "App.hpp"
 
 
 #include "Box.h"
@@ -19,7 +20,7 @@ VOID CubeExample(GGengine::Graphics *graphics, int *i, LPPOINT MousePosition, Wi
 int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLine, INT nCmdShow)
 {
     
-    
+    //App::Game game;
     Window window(L"First VSCode Window", hInstance);
     window.RegisterNewClass();
     window.CallWindow(nCmdShow);

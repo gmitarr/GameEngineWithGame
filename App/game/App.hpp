@@ -17,6 +17,7 @@
 #include "pch.h"
 #include "IBindable.h"
 
+
 /* NAMESPACES *************************************************************************************/
 
 /* CONSTANTS **************************************************************************************/
@@ -33,7 +34,7 @@ namespace App
     class GGENGINE_API Game
     {
         private:
-        Graphics m_graphics;
+        GGengine::Graphics m_graphics;
         Window m_window;
 
         VOID DoFrame();
@@ -41,7 +42,7 @@ namespace App
         std::vector<std::unique_ptr<class Box>> m_boxes;
 
         public:
-        Game();
+        Game(HINSTANCE hInstance, HWND hWnd) : m_window(L"First VSCode Window", hInstance), m_graphics(hWnd, &m_window) {}
         ~Game();
 
         VOID Start();

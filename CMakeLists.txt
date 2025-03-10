@@ -8,12 +8,20 @@ add_definitions(-DUNICODE -D_UNICODE)
 # Set the output directory for executables and DLLs
 # set(CMAKE_RUNTIME_OUTPUT_DIRECTORY ${CMAKE_BINARY_DIR}/Debug)
 
+
+
 # Add subdirectories
 add_subdirectory(GGengine)
-add_subdirectory(game)
+add_subdirectory(App)
 
 add_executable(GameEngine WIN32 WinEntry.cpp)
 
-target_link_libraries(GameEngine GGengine)
+target_link_libraries(GameEngine GGengine App)
+
+
+# Suppress warnings for all targets (must be in top level CMakeLists.txt file)
+if ( MSVC )
+    set(CMAKE_CXX_FLAGS  "${CMAKE_CXX_FLAGS} /W4")
+endif()
 
 message(NOTICE "MAIN PROJECT CMAKE FILE FINISHED")
