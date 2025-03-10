@@ -41,18 +41,38 @@ Box::Box(Graphics &graphics, std::mt19937 &rng,
         };
         const std::vector<Vertex> vertices = 
         {
-                // Back face
-                {0.5f, -0.5f, -0.5f}, // Bottom right (Magenta)
-                {0.5f, -0.5f, 0.5f},  // Top Right (Cyan)
-                {0.5f, 0.5f, -0.5f},  // Top Left (White)
-                {0.5f, 0.5f, 0.5f},   // Top Right (Black)
+        // Back face
+        {1.0f, -1.0f, -1.0f}, // Bottom right (Magenta)
+        {1.0f, -1.0f, 1.0f},  // Top Right (Cyan)
+        {1.0f, 1.0f, -1.0f},  // Top Left (White)
+        {1.0f, 1.0f, 1.0f},   // Top Right (Black)
 
-                // Front face
-                {-0.5f, -0.5f, -0.5f}, // Bottom Left (Red)
-                {-0.5f, -0.5f, 0.5f},  // Bottom Right (Green)
-                {-0.5f, 0.5f, -0.5f},  // Top Left (Blue)
-                {-0.5f, 0.5f, 0.5f},   // Top Right (Yellow)
+        // Front face
+        {-1.0f, -1.0f, -1.0f}, // Bottom Left (Red)
+        {-1.0f, -1.0f, 1.0f},  // Bottom Right (Green)
+        {-1.0f, 1.0f, -1.0f},  // Top Left (Blue)
+        {-1.0f, 1.0f, 1.0f},   // Top Right (Yellow)
         };
+
+
+    //     struct
+	// 	{
+	// 		float x;
+	// 		float y;
+	// 		float z;
+	// 	} pos;
+	// };
+	// const std::vector<Vertex> vertices =
+	// {
+	// 	{ -1.0f,-1.0f,-1.0f },
+	// 	{ 1.0f,-1.0f,-1.0f },
+	// 	{ -1.0f,1.0f,-1.0f },
+	// 	{ 1.0f,1.0f,-1.0f },
+	// 	{ -1.0f,-1.0f,1.0f },
+	// 	{ 1.0f,-1.0f,1.0f },
+	// 	{ -1.0f,1.0f,1.0f },
+	// 	{ 1.0f,1.0f,1.0f },
+	// };
         AddBind( std::make_unique<VertexBuffer>(graphics, vertices));
 
         auto pvs = std::make_unique<VertexShader>(graphics, L"/Shaders/VertexShader.cso");
@@ -65,48 +85,34 @@ Box::Box(Graphics &graphics, std::mt19937 &rng,
 
         const std::vector<unsigned short> indices = 
         {
-                0,
-                2,
-                1, // -x
-                1,
-                2,
-                3,
+                0,2,1, // -x
+                1,2,3,
 
-                4,
-                5,
-                6, // +x
-                5,
-                7,
-                6,
+                4,5,6, // +x
+                5,7,6,
 
-                0,
-                1,
-                5, // -y
-                0,
-                5,
-                4,
+                0,1,5, // -y
+                0,5,4,
 
-                2,
-                6,
-                7, // +y
-                2,
-                7,
-                3,
+                2,6,7, // +y
+                2,7,3,
 
-                0,
-                4,
-                6, // -z
-                0,
-                6,
-                2,
+                0,4,6, // -z
+                0,6,2,
 
-                1,
-                3,
-                7, // +z
-                1,
-                7,
-                5,
+                1,3,7, // +z
+                1,7,5,
         };
+
+        // const std::vector<unsigned short> indices =
+        // {
+        //     0,2,1, 2,3,1,
+        //     1,3,5, 3,7,5,
+        //     2,6,3, 3,6,7,
+        //     4,5,7, 4,7,6,
+        //     0,4,2, 2,4,6,
+        //     0,1,4, 1,5,4
+        // };
         AddIndexBuffer(std::make_unique<IndexBuffer>(graphics, indices));
 
                 // CONSTANT BUFFER: PIXEL
@@ -131,6 +137,28 @@ Box::Box(Graphics &graphics, std::mt19937 &rng,
                 {1.0f, 0.0f, 1.0f}, // Left face (Magenta)
                 {0.0f, 1.0f, 1.0f}  // Right face (Cyan)
             }};
+
+        // struct ConstantBuffer2
+        // {
+        //     struct
+        //     {
+        //         float r;
+        //         float g;
+        //         float b;
+        //         float a;
+        //     } face_colors[6];
+        // };
+        // const ConstantBuffer2 cb2 =
+        // {
+        //     {
+        //         { 1.0f,0.0f,1.0f },
+        //         { 1.0f,0.0f,0.0f },
+        //         { 0.0f,1.0f,0.0f },
+        //         { 0.0f,0.0f,1.0f },
+        //         { 1.0f,1.0f,0.0f },
+        //         { 0.0f,1.0f,1.0f },
+        //     }
+        // };
 
             AddBind(std::make_unique<PixelConstantBuffer<ConstantBuffer2>>(graphics, cb2));
             
@@ -160,10 +188,11 @@ Box::Box(Graphics &graphics, std::mt19937 &rng,
 
     DirectX::XMMATRIX Box::GetTransformXM() const noexcept 
     {
-        return DirectX::XMLoadFloat3x3( &m_modelTransform ) *
+        return 
         DirectX::XMMatrixRotationRollPitchYaw( pitch,yaw,roll ) *
         DirectX::XMMatrixTranslation( r,0.0f,0.0f ) *
-        DirectX::XMMatrixRotationRollPitchYaw( theta,phi,chi );
+        DirectX::XMMatrixRotationRollPitchYaw( theta,phi,chi )*
+        DirectX::XMMatrixTranslation(0.0f, 0.0f, 20.0f);
     }
 
 }

@@ -159,7 +159,7 @@ VOID CubeExample(GGengine::Graphics *graphics, int *i, LPPOINT MousePosition, Wi
     SecondCubePosition->y = 400; // Use LONG values
     // Calculate a slow offset using a sine wave
     float slowOffset = *i * speed * amplitude; // Adjust speed and amplitude
-    graphics->ClearBuffer(0.0f, 0.0f, 0.0f);   // Clear to black
+    //graphics->ClearBuffer(0.0f, 0.0f, 0.0f);   // Clear to black
     graphics->DrawTestCube(slowOffset, MousePosition, window->GetZoomLevel());
     graphics->DrawTestCube(slowOffset, SecondCubePosition, 5.0f);
     graphics->EndFrame();
