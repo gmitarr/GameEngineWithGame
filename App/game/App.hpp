@@ -15,7 +15,8 @@
 
  /* INCLUDES ***************************************************************************************/
 #include "pch.h"
-#include "IBindable.h"
+#include "Drawable.h"
+#include "Box.h"
 
 
 /* NAMESPACES *************************************************************************************/
@@ -39,7 +40,7 @@ namespace App
 
         VOID DoFrame();
 
-        std::vector<std::unique_ptr<class Box>> m_boxes;
+        std::vector<std::unique_ptr<GGengine::Box>> m_boxes;
 
         public:
         Game(HINSTANCE hInstance, HWND hWnd) : m_window(L"First VSCode Window", hInstance), m_graphics(hWnd, &m_window) {}
