@@ -54,7 +54,7 @@ set(SHADER_BIN_DIR "${CMAKE_BINARY_DIR}/Debug/Shaders")
 file(MAKE_DIRECTORY ${SHADER_BIN_DIR})
 
 # Path to fxc.exe (update this path if necessary)
-set(FXC_PATH "C:/Program Files (x86)/Windows Kits/10/bin/10.0.22000.0/x64/fxc.exe")
+set(FXC_PATH "fxc.exe")
 
 # List of shaders to compile
 set(SHADERS
