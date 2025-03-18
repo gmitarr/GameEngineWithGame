@@ -38,15 +38,14 @@ namespace App
         GGengine::Graphics m_graphics;
         Window m_window;
 
-        VOID DoFrame();
-
         std::vector<std::unique_ptr<GGengine::Box>> m_boxes;
 
         public:
         Game(HINSTANCE hInstance, HWND hWnd) : m_window(L"First VSCode Window", hInstance), m_graphics(hWnd, &m_window) {}
-        ~Game();
+        //~Game();
 
         VOID Start();
+        VOID DoFrame();
 
     };
 }

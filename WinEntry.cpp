@@ -1,9 +1,7 @@
 #include "Window.h"
 #include "Graphics.h"
 #include <math.h>
-#include <iostream> // Include iostream for printing
-#include <chrono>
-// #include "App.hpp"
+#include "App.hpp"
 
 
 #include "Box.h"
@@ -20,29 +18,29 @@ VOID CubeExample(GGengine::Graphics *graphics, int *i, LPPOINT MousePosition, Wi
 int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLine, INT nCmdShow)
 {
     
-    //App::Game game;
     Window window(L"First VSCode Window", hInstance);
     window.RegisterNewClass();
     window.CallWindow(nCmdShow);
 
     GGengine::Graphics graphics(window.GetHWND(), &window);
+    App::Game game(hInstance, window.GetHWND());
+    game.Start();
 
-    std::vector<std::unique_ptr<GGengine::Box>> boxes;
-    uint32_t last, now;
+    // std::vector<std::unique_ptr<GGengine::Box>> boxes;
 
-    std::mt19937 rng(std::random_device{} () );
-    std::uniform_real_distribution<float> adist(0.0f, 3.1415f * 2.0f);
-    std::uniform_real_distribution<float> ddist(0.0f, 3.1415f * 2.0f);
-    std::uniform_real_distribution<float> odist(0.0f, 3.1415f * 0.3f);
-    std::uniform_real_distribution<float> rdist(6.0f, 20.0f);
-
-    for(auto i=0; i<80; i++)
-    {
-        boxes.push_back(std::make_unique<GGengine::Box>
-            (graphics, rng, adist, ddist, odist, rdist)
-        );
-        graphics.SetProjection(DirectX::XMMatrixPerspectiveLH( 1.0f,3.0f / 4.0f,0.5f,40.0f ));
-    }
+    // std::mt19937 rng(std::random_device{} () );
+    // std::uniform_real_distribution<float> adist(0.0f, 3.1415f * 2.0f);
+    // std::uniform_real_distribution<float> ddist(0.0f, 3.1415f * 2.0f);
+    // std::uniform_real_distribution<float> odist(0.0f, 3.1415f * 0.3f);
+    // std::uniform_real_distribution<float> rdist(6.0f, 20.0f);
+    //
+    // for(auto i=0; i<80; i++)
+    // {
+    //     boxes.push_back(std::make_unique<GGengine::Box>
+    //         (graphics, rng, adist, ddist, odist, rdist)
+    //     );
+    //     graphics.SetProjection(DirectX::XMMatrixPerspectiveLH( 1.0f,3.0f / 4.0f,0.5f,40.0f ));
+    // }
 
     // Run the message loop.
 
@@ -64,18 +62,19 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLine
         else
         {
 
-            auto dt = 0.005f;
-            graphics.ClearBuffer(0.0f, 0.0f, 0.0f);
+            // auto dt = 0.005f;
+            // graphics.ClearBuffer(0.0f, 0.0f, 0.0f);
 
-            for( auto &b : boxes)
-            {
-                b->Update(dt);
-                b->Draw(graphics);
-            }
-            graphics.EndFrame();
+            game.DoFrame();
+            // for( auto &b : boxes)
+            // {
+            //     b->Update(dt);
+            //     b->Draw(graphics);
+            // }
+            // graphics.EndFrame();
             // TriangleExample(&graphics, i);
             // HexagonWithoutIndicesExample(&graphics, i);
-            // HexagonWithIndicesExample(&graphics, i, window.GetMousePosition());
+            //HexagonWithIndicesExample(&graphics, i, window.GetMousePosition());
             // CubeExample(&graphics, i, window.GetMousePosition(), &window);
         }
     }

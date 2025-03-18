@@ -7,7 +7,7 @@
 #include "InputLayout.h"
 #include "IndexBuffer.h"
 
-// global function for finding the executable path
+// // global function for finding the executable path
 std::wstring FindExePath()
 {
     // DYNAMIC PATH TESTING

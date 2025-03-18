@@ -28,7 +28,7 @@ For a detailed description see the detailed description in @ref Xxxxx.h
 
 /* PUBLIC METHODES ********************************************************************************/
 
-std::wstring FindExePath();
+ std::wstring FindExePath();
 
 namespace GGengine
 {

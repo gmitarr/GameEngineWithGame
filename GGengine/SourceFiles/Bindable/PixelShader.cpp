@@ -31,7 +31,7 @@ For a detailed description see the detailed description in @ref Xxxxx.h
 std::wstring FindExePath();
 
 
-// m_path = FindExePath();
+ // m_path = FindExePath();
 // m_path = m_path + L"\\Shaders\\VertexShader.cso";
 namespace GGengine
 {
