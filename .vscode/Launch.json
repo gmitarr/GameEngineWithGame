@@ -11,7 +11,7 @@
             "cwd": "${workspaceFolder}",
             "environment": [],
             "externalConsole": false,
-            "preLaunchTask": "CMake: build",
+            //"preLaunchTask": "CMake: build",
             "setupCommands": [
                 {
                     "description": "Enable pretty-printing for gdb",
@@ -26,12 +26,16 @@
             },
             "visualizerFile": "${workspaceFolder}/.vscode/msvc.natvis"
         },
-                {
+    
+
+        // Custom Tasks for Launch file
+        {
             "name": "CMake Build",
             "preLaunchTask": "CMake: build",
             "type": "cppvsdbg",
             "request": "launch",
             "program": "cmd.exe",
+            "args": ["/c", "echo Build done"],
             "cwd": "${workspaceFolder}",
             "console": "integratedTerminal",
             "internalConsoleOptions": "neverOpen"
@@ -42,6 +46,7 @@
             "type": "cppvsdbg",
             "request": "launch",
             "program": "cmd.exe",
+            "args": ["/c", "echo Build done"],
             "cwd": "${workspaceFolder}",
             "console": "integratedTerminal",
             "internalConsoleOptions": "neverOpen"
