@@ -26,6 +26,16 @@
             },
             "visualizerFile": "${workspaceFolder}/.vscode/msvc.natvis"
         },
+                {
+            "name": "CMake Build",
+            "preLaunchTask": "CMake: build",
+            "type": "cppvsdbg",
+            "request": "launch",
+            "program": "cmd.exe",
+            "cwd": "${workspaceFolder}",
+            "console": "integratedTerminal",
+            "internalConsoleOptions": "neverOpen"
+        },
         {
             "name": "Clean Build Folder",
             "preLaunchTask": "CMake: clean",
