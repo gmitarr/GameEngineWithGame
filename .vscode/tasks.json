@@ -10,14 +10,17 @@
                 "${workspaceFolder}",
                 "-B",
                 "${workspaceFolder}/build",
+                // ToDo [gminic]: this needs compiler paths (Toolchain / Build Tools)
                 // "-G",
                 // "Ninja",
                 // Ninja doesnt take '-A' argument
                 "-G",
-                "Visual Studio 17 2022",
+                "Visual Studio 18 2026",
                 "-A",
                 "x64",
                 "-DCMAKE_BUILD_TYPE=Debug",
+                // here the build output directory is set
+                // the .exe needs the libraries (dll)
                 "-DCMAKE_RUNTIME_OUTPUT_DIRECTORY=${workspaceFolder}/build",
                 "-DCMAKE_LIBRARY_OUTPUT_DIRECTORY=${workspaceFolder}/build"
             ],

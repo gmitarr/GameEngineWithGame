@@ -14,7 +14,7 @@ For a detailed description see the detailed description in @ref Xxxxx.h
 ***************************************************************************************************/
 
 /* INCLUDES ***************************************************************************************/
-#include "Drawable.h"
+#include "IDrawable.h"
 #include "IndexBuffer.h"
 #include <cassert>
 #include <typeinfo>

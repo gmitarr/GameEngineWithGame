@@ -19,7 +19,7 @@ add_library(GGengine SHARED
     SourceFiles/Bindable/InputLayout.cpp
     SourceFiles/Bindable/PixelShader.cpp
     SourceFiles/Bindable/VertexShader.cpp
-    SourceFiles/Drawable/Drawable.cpp
+    SourceFiles/Drawable/IDrawable.cpp
     SourceFiles/Drawable/Box/Box.cpp
 )
 
