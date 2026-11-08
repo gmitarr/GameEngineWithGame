@@ -10,21 +10,21 @@
             "stopAtEntry": false,
             "cwd": "${workspaceFolder}",
             "environment": [],
-            "externalConsole": false,
+            "externalConsole": false
             //"preLaunchTask": "CMake: build",
-            "setupCommands": [
-                {
-                    "description": "Enable pretty-printing for gdb",
-                    "text": "-enable-pretty-printing",
-                    "ignoreFailures": true
-                }
-            ],
-            "miDebuggerPath": "gdb",
-            "logging": {
-                "moduleLoad": false,
-                "trace": false
-            },
-            "visualizerFile": "${workspaceFolder}/.vscode/msvc.natvis"
+            // "setupCommands": [
+            //     {
+            //         "description": "Enable pretty-printing for gdb",
+            //         "text": "-enable-pretty-printing",
+            //         "ignoreFailures": true
+            //     }
+            // ],
+            // "miDebuggerPath": "gdb",
+            // "logging": {
+            //     "moduleLoad": false,
+            //     "trace": false
+            // },
+            // "visualizerFile": "${workspaceFolder}/.vscode/msvc.natvis"
         },
     
 

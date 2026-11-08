@@ -23,7 +23,7 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLine
     window.CallWindow(nCmdShow);
 
     GGengine::Graphics graphics(window.GetHWND(), &window);
-    App::Game game(hInstance, window.GetHWND());
+    App::Game game(window);
     game.Start();
 
     // std::vector<std::unique_ptr<GGengine::Box>> boxes;

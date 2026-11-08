@@ -47,13 +47,21 @@ public:
     VOID SetMousePosition(LPPOINT p) { *m_mousePosition = *p; }
     float GetZoomLevel() const { return m_zoomLevel; }
     VOID SetZoomLevel(float zoomLevel) { m_zoomLevel = zoomLevel; }
+    VOID AddMouseWheelDelta(INT delta) noexcept { m_mouseWheelDelta += delta; }
+    INT TakeMouseWheelDelta() noexcept
+    {
+        const INT delta = m_mouseWheelDelta;
+        m_mouseWheelDelta = 0;
+        return delta;
+    }
 
 private:
     std::wstring m_CLASS_NAME = L"Default Window Name";
     HINSTANCE m_hInstance;
     HWND m_hwnd;
-    LPPOINT m_mousePosition = new POINT;
+    LPPOINT m_mousePosition = new POINT{};
     float m_zoomLevel = 3.0f; // Default zoom level
+    INT m_mouseWheelDelta = 0;
     
 };
 

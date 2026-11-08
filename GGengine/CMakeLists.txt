@@ -21,6 +21,7 @@ add_library(GGengine SHARED
     SourceFiles/Bindable/VertexShader.cpp
     SourceFiles/Drawable/IDrawable.cpp
     SourceFiles/Drawable/Box/Box.cpp
+    SourceFiles/Drawable/Hypercraft/Hypercraft.cpp
 )
 
 
@@ -36,6 +37,7 @@ target_include_directories(GGengine PUBLIC
     HeaderFiles/Bindable
     HeaderFiles/Drawable
     HeaderFiles/Drawable/Box
+    HeaderFiles/Drawable/Hypercraft
 )
 
 # Link Direct3D 11, Direct3D Compiler, and DirectX Error libraries
@@ -53,8 +55,8 @@ set(SHADER_BIN_DIR "${CMAKE_BINARY_DIR}/Debug/Shaders")
 # Create the output directory if it doesn't exist
 file(MAKE_DIRECTORY ${SHADER_BIN_DIR})
 
-# Path to fxc.exe (update this path if necessary)
-set(FXC_PATH "fxc.exe")
+# Use the fxc.exe shipped with the repository.
+set(FXC_PATH "${CMAKE_SOURCE_DIR}/fxc.exe")
 
 # List of shaders to compile
 set(SHADERS
@@ -62,6 +64,8 @@ set(SHADERS
     PixelShader.hlsl
     VertexShaderTriangle.hlsl
     PixelShaderTriangle.hlsl
+    VertexShader_HYPERCRAFT.hlsl
+    PixelShader_HYPERCRAFT.hlsl
 )
 
 # Compile each shader
@@ -91,5 +95,3 @@ add_custom_target(Shaders ALL DEPENDS ${SHADER_OUTPUTS})
 add_dependencies(${PROJECT_NAME} Shaders)
 
 ## SHADERS END
-
-

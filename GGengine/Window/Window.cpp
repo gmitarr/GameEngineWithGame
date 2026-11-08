@@ -135,6 +135,7 @@ LRESULT CALLBACK WindowProc(HWND hwnd, UINT uMsg, WPARAM wParam, LPARAM lParam)
         {
             // Get the wheel delta value
             int wheelDelta = GET_WHEEL_DELTA_WPARAM(wParam);
+            pWindow->AddMouseWheelDelta(wheelDelta);
             // Adjust the zoom level based on the wheel delta
             float zoomLevel = pWindow->GetZoomLevel();
             zoomLevel += wheelDelta / 120.0f; // Adjust the zoom level increment as needed
