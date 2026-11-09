@@ -1,0 +1,6 @@
+{
+	"cmake.buildDirectory": "${workspaceFolder}/build",
+    "cmake.buildType": "Debug",
+    "cmake.generator": "Visual Studio 18 2026",
+    "cmake.configureArgs": ""
+}

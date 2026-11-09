@@ -9,7 +9,7 @@
                 "-S",
                 "${workspaceFolder}",
                 "-B",
-                "${workspaceFolder}/build",
+                "${config:cmake.buildDirectory}",
                 // ToDo [gminic]: this needs compiler paths (Toolchain / Build Tools)
                 // "-G",
                 // "Ninja",
@@ -18,11 +18,11 @@
                 "Visual Studio 18 2026",
                 "-A",
                 "x64",
-                "-DCMAKE_BUILD_TYPE=Debug",
+                "-DCMAKE_BUILD_TYPE=${config:cmake.buildType}",
                 // here the build output directory is set
                 // the .exe needs the libraries (dll)
-                "-DCMAKE_RUNTIME_OUTPUT_DIRECTORY=${workspaceFolder}/build",
-                "-DCMAKE_LIBRARY_OUTPUT_DIRECTORY=${workspaceFolder}/build"
+                "-DCMAKE_RUNTIME_OUTPUT_DIRECTORY=${config:cmake.buildDirectory}",
+                "-DCMAKE_LIBRARY_OUTPUT_DIRECTORY=${config:cmake.buildDirectory}"
             ],
             "group": "build",
             "problemMatcher": [],
@@ -34,9 +34,11 @@
             "command": "cmake",
             "args": [
                 "--build",
-                "${workspaceFolder}/build",
+                "${config:cmake.buildDirectory}",
                 "--config",
-                "Debug"
+                "Debug",
+                "--parallel",
+                "10"
             ],
             "group": {
                 "kind": "build",
@@ -52,8 +54,7 @@
             "command": "Remove-Item",
             "args": [
                 "-Recurse",
-                "-Force",
-                "${workspaceFolder}\\build"
+                "${config:cmake.buildDirectory}"
             ],
             "options": {
                 "cwd": "${workspaceFolder}"

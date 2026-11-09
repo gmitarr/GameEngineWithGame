@@ -82,7 +82,7 @@ Box::Box(Graphics &graphics, std::mt19937 &rng,
 
         AddBind(std::make_unique<PixelShader>(graphics, L"/Shaders/PixelShader.cso"));
         
-
+        // clang off
         const std::vector<unsigned short> indices = 
         {
                 0,2,1, // -x
@@ -113,19 +113,20 @@ Box::Box(Graphics &graphics, std::mt19937 &rng,
         //     0,4,2, 2,4,6,
         //     0,1,4, 1,5,4
         // };
+        // clang on
         AddIndexBuffer(std::make_unique<IndexBuffer>(graphics, indices));
 
-                // CONSTANT BUFFER: PIXEL
-                struct ConstantBuffer2
-                {
-                    struct
-                    {
-                        float r;
-                        float g;
-                        float b;
-                        float a;
-                    } face_colors[6];
-                };
+        // CONSTANT BUFFER: PIXEL
+        struct ConstantBuffer2
+        {
+            struct
+            {
+                float r;
+                float g;
+                float b;
+                float a;
+            } face_colors[6];
+        };
 
         const ConstantBuffer2 cb2 =
         {
