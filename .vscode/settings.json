@@ -1,6 +1,18 @@
 {
-	"cmake.buildDirectory": "${workspaceFolder}/build",
+    // here the build output directory is set
+    // the .exe needs the libraries (dll)
+    "cmake.buildDirectory": "${workspaceFolder}/build",
     "cmake.buildType": "Debug",
-    "cmake.generator": "Visual Studio 18 2026",
-    "cmake.configureArgs": ""
+    // configure
+    "cmake.cmake.generator": "Visual Studio 18 2026",
+    "cmake.configureArgs": "-DCMAKE_BUILD_TYPE=${config:cmake.buildType} -DCMAKE_RUNTIME_OUTPUT_DIRECTORY=${config:cmake.buildDirectory} -DCMAKE_LIBRARY_OUTPUT_DIRECTORY=${config:cmake.buildDirectory}",
+    "cmake.argsString": "cmake -S ${workspaceFolder} -B ${config:cmake.buildDirectory} -G ${config:cmake.cmake.generator} -A x64 ${config:cmake.configureArgs}",
+    // build
+    "cmake.targets": "all",
+    // "cmake.targets": "Shader",
+    // "cmake.targets": "App",
+    // "cmake.targets": "GGengine",
+    // "cmake.targets": "GGengineTest",
+    // "cmake.targets": "AppTest",
+
 }

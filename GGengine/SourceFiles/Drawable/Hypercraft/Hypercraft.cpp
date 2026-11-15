@@ -51,15 +51,6 @@ namespace GGengine
         {{-3.2f, -1.0f, -3.0f}, {0.0f, 0.0f, 1.0f}},
         {{-3.2f, -1.0f, 11.0f}, {0.0f, 1.0f, 0.0f}},
         {{-2.0f,  1.0f,  2.0f}, {1.0f, 0.0f, 0.0f}},
-
-        // // fuselage AII
-        // { 0.0f, 0.0f, -1.0f }, // nose
-        // { -0.5f, 0.5f, 0.0f }, // left wing tip
-        // { 0.5f, 0.5f, 0.0f }, // right wing tip
-        // { -0.5f, -0.5f, 0.0f }, // left tail tip
-        // { 0.5f, -0.5f, 0.0f }, // right tail tip
-        // { 0.0f, 1.0f, 1.0f }, // top fin tip
-        // { 0.0f, -1.0f, 1.0f } // bottom fin tip
     };
 
     AddBind( std::make_unique<VertexBuffer>(graphics, vertices));

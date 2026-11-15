@@ -53,8 +53,8 @@ namespace GGengine
         /** GET RECT SIZE viewport ***********************************************************/
         RECT rect;
         GetClientRect(m_hWnd, &rect);
-        float width = static_cast<float>(rect.right - rect.left);
-        float height = static_cast<float>(rect.bottom - rect.top);
+        FLOAT width = static_cast<FLOAT>(rect.right - rect.left);
+        FLOAT height = static_cast<FLOAT>(rect.bottom - rect.top);
         /** GET RECT SIZE viewport ***********************************************************/
 
         // create depth stencil

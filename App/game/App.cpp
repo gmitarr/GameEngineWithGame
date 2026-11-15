@@ -31,13 +31,13 @@ namespace App
         auto dt = 0.005f;
         m_graphics.ClearBuffer(0.0f, 0.0f, 0.0f);
 
-        // for( auto &b : m_boxes)
-        // {
-        //     b->Update(dt);
-        //     b->Draw(m_graphics);
-        // }
-        m_hypercraft->Update();
-        m_hypercraft->Draw(m_graphics);
+        for( auto &b : m_boxes)
+        {
+            b->Update(dt);
+            b->Draw(m_graphics);
+        }
+        // m_hypercraft->Update();
+        // m_hypercraft->Draw(m_graphics);
         m_graphics.EndFrame();
     } 
 } // namespace App

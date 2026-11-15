@@ -15,7 +15,7 @@
                 // "Ninja",
                 // Ninja doesnt take '-A' argument
                 "-G",
-                "Visual Studio 18 2026",
+                "${config:cmake.cmake.generator}",
                 "-A",
                 "x64",
                 "-DCMAKE_BUILD_TYPE=${config:cmake.buildType}",

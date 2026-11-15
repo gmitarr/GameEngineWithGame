@@ -9,7 +9,6 @@ add_definitions(-DUNICODE -D_UNICODE)
 # set(CMAKE_RUNTIME_OUTPUT_DIRECTORY ${CMAKE_BINARY_DIR}/Debug)
 
 
-
 # Add subdirectories
 add_subdirectory(GGengine)
 add_subdirectory(App)
@@ -18,9 +17,11 @@ add_executable(GameEngine WIN32 WinEntry.cpp)
 
 target_link_libraries(GameEngine GGengine App)
 
-
 # Suppress warnings for all targets (must be in top level CMakeLists.txt file)
-if ( MSVC )
+if (MSVC)
+    target_compile_options(GameEngine PRIVATE /wd4251 /wd4100)
+    target_compile_options(App PRIVATE /wd4251)
+    target_compile_options(GGengine PRIVATE /wd4251)
     set(CMAKE_CXX_FLAGS  "${CMAKE_CXX_FLAGS} /W4")
 endif()
 
