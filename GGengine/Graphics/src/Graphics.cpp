@@ -148,6 +148,16 @@ namespace GGengine
         return m_projection;
     }
 
+    VOID Graphics::SetView(DirectX::FXMMATRIX view) noexcept
+    {
+        m_view = view;
+    }
+
+    DirectX::XMMATRIX Graphics::GetView() const noexcept
+    {
+        return m_view;
+    }
+
 
     // std::wstring Graphics::FindExePath()
     // {

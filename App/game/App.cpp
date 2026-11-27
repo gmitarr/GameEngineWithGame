@@ -23,6 +23,7 @@ namespace App
             m_graphics.SetProjection(DirectX::XMMatrixPerspectiveLH( 1.0f,3.0f / 4.0f,0.5f,40.0f ));
         }
         m_hypercraft = std::make_unique<GGengine::Hypercraft>(m_graphics, m_window);
+        m_camera = std::make_unique<GGengine::Camera>(m_window);
         m_house = std::make_unique<GGengine::Mesh>(m_graphics, L"Assets/Meshes/house.obj");
         m_house->SetTransform({0.0f, -3.0f, 25.0f}, {0.0f, 0.0f, 0.0f}, {1.0f, 1.0f, 1.0f});
         m_graphics.SetProjection(DirectX::XMMatrixPerspectiveLH(1.0f, 3.0f / 4.0f, 0.5f, 40.0f));
@@ -31,6 +32,8 @@ namespace App
     VOID Game::DoFrame()
     {
         auto dt = 0.005f;
+        m_camera->Update(dt);
+        m_graphics.SetView(m_camera->GetViewMatrix());
         m_graphics.ClearBuffer(0.0f, 0.0f, 0.0f);
 
         // for( auto &b : m_boxes)

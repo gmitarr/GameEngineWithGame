@@ -82,6 +82,8 @@ namespace GGengine
 
 		VOID SetProjection(DirectX::FXMMATRIX proj) noexcept;
 		DirectX::XMMATRIX GetProjection() const noexcept;
+		VOID SetView(DirectX::FXMMATRIX view) noexcept;
+		DirectX::XMMATRIX GetView() const noexcept;
 
 		/**
 		 * @brief Creates a constant buffer for the transformation matrix using DirectXMath.
@@ -115,8 +117,8 @@ namespace GGengine
 
 	private:
 
-		DirectX::XMMATRIX m_projection;
-		DirectX::XMMATRIX m_camera;
+		DirectX::XMMATRIX m_projection = DirectX::XMMatrixIdentity();
+		DirectX::XMMATRIX m_view = DirectX::XMMatrixIdentity();
 
 
 

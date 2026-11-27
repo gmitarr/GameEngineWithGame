@@ -11,6 +11,7 @@ add_definitions(-DUNICODE -D_UNICODE)
 # These are our .dll files
 add_library(GGengine SHARED
     Window/Window.cpp
+    SourceFiles/Camera/Camera.cpp
     Graphics/src/Graphics.cpp
     Graphics/src/Exercises/DrawTestCube.cpp
     Graphics/src/Exercises/DrawTestHexagon.cpp
@@ -36,6 +37,7 @@ message(NOTICE "Including directories")
 # Include directories for header files
 target_include_directories(GGengine PUBLIC
     Window
+    HeaderFiles/Camera
     pch
     Graphics/inc
     ErrorHandler
