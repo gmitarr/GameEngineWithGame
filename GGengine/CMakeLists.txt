@@ -28,6 +28,7 @@ add_library(GGengine SHARED
     SourceFiles/Drawable/Box/Box.cpp
     SourceFiles/Drawable/Hypercraft/Hypercraft.cpp
     SourceFiles/Drawable/Mesh/Mesh.cpp
+    SourceFiles/Drawable/Plane/Plane.cpp
 )
 
 
@@ -46,6 +47,7 @@ target_include_directories(GGengine PUBLIC
     HeaderFiles/Drawable/Box
     HeaderFiles/Drawable/Hypercraft
     HeaderFiles/Drawable/Mesh
+    HeaderFiles/Drawable/Plane
 )
 
 # Link Direct3D 11, Direct3D Compiler, and DirectX Error libraries
@@ -76,6 +78,7 @@ set(SHADERS
     PixelShader_HYPERCRAFT.hlsl
     MeshVertexShader.hlsl
     MeshPixelShader.hlsl
+    PlanePixelShader.hlsl
 )
 
 # Compile each shader

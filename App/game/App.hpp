@@ -20,6 +20,7 @@
 #include "Hypercraft.h"
 #include "Mesh.h"
 #include "Camera.h"
+#include "Plane.h"
 
 
 /* NAMESPACES *************************************************************************************/
@@ -44,6 +45,7 @@ namespace App
         // Objects to be drawn
         std::unique_ptr<GGengine::Hypercraft> m_hypercraft;
         std::unique_ptr<GGengine::Mesh> m_house;
+        std::unique_ptr<GGengine::Plane> m_plane;
         std::unique_ptr<GGengine::Camera> m_camera;
         std::vector<std::unique_ptr<GGengine::Box>> m_boxes;
 

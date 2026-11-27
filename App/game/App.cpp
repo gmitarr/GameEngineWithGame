@@ -26,6 +26,7 @@ namespace App
         m_camera = std::make_unique<GGengine::Camera>(m_window);
         m_house = std::make_unique<GGengine::Mesh>(m_graphics, L"Assets/Meshes/house.obj");
         m_house->SetTransform({0.0f, -3.0f, 25.0f}, {0.0f, 0.0f, 0.0f}, {1.0f, 1.0f, 1.0f});
+        m_plane = std::make_unique<GGengine::Plane>(m_graphics, 200.0f);
         m_graphics.SetProjection(DirectX::XMMatrixPerspectiveLH(1.0f, 3.0f / 4.0f, 0.5f, 40.0f));
     }
 
@@ -34,15 +35,16 @@ namespace App
         auto dt = 0.005f;
         m_camera->Update(dt);
         m_graphics.SetView(m_camera->GetViewMatrix());
-        m_graphics.ClearBuffer(0.0f, 0.0f, 0.0f);
+        m_graphics.ClearBuffer(0.35f, 0.65f, 0.95f);
 
         // for( auto &b : m_boxes)
         // {
         //     b->Update(dt);
         //     b->Draw(m_graphics);
         // }
-        m_hypercraft->Update();
-        m_hypercraft->Draw(m_graphics);
+        // m_hypercraft->Update();
+        // m_hypercraft->Draw(m_graphics);
+        m_plane->Draw(m_graphics);
         m_house->Draw(m_graphics);
         m_graphics.EndFrame();
     } 

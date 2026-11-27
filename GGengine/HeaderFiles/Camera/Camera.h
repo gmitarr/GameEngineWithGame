@@ -1,0 +1,26 @@
+#pragma once
+
+#include "pch.h"
+#include <DirectXMath.h>
+
+class Window;
+
+namespace GGengine
+{
+    class GGENGINE_API Camera
+    {
+    public:
+        Camera(Window& window) noexcept;
+
+        void Update(float deltaTime) noexcept;
+        DirectX::XMMATRIX GetViewMatrix() const noexcept;
+
+    private:
+        Window& m_window;
+        DirectX::XMFLOAT3 m_position = {0.0f, 2.0f, -5.0f};
+        float m_yaw = 0.0f;
+        float m_pitch = 0.0f;
+        POINT m_lastMousePosition = {};
+        bool m_hasLastMousePosition = false;
+    };
+}
