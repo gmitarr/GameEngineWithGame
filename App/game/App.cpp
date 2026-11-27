@@ -26,8 +26,11 @@ namespace App
         m_camera = std::make_unique<GGengine::Camera>(m_window);
         m_house = std::make_unique<GGengine::Mesh>(m_graphics, L"Assets/Meshes/house.obj");
         m_house->SetTransform({0.0f, -3.0f, 25.0f}, {0.0f, 0.0f, 0.0f}, {1.0f, 1.0f, 1.0f});
-        m_plane = std::make_unique<GGengine::Plane>(m_graphics, 200.0f);
-        m_graphics.SetProjection(DirectX::XMMatrixPerspectiveLH(1.0f, 3.0f / 4.0f, 0.5f, 40.0f));
+        m_plane = std::make_unique<GGengine::Plane>(m_graphics, 200.0f, L"Assets/Textures/ground.jpg");
+        m_sky = std::make_unique<GGengine::Mesh>(m_graphics, L"Assets/Meshes/sphere_hq.obj",
+                                                 L"Assets/Textures/sky.jpg", D3D11_CULL_NONE);
+        m_sky->SetTransform({0.0f, 0.0f, 0.0f}, {0.0f, 0.0f, 0.0f}, {400.0f, 400.0f, 400.0f});
+        m_graphics.SetProjection(DirectX::XMMatrixPerspectiveLH(1.0f, 3.0f / 4.0f, 0.5f, 500.0f));
     }
 
     VOID Game::DoFrame()
@@ -44,6 +47,7 @@ namespace App
         // }
         // m_hypercraft->Update();
         // m_hypercraft->Draw(m_graphics);
+        m_sky->Draw(m_graphics);
         m_plane->Draw(m_graphics);
         m_house->Draw(m_graphics);
         m_graphics.EndFrame();

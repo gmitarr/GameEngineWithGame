@@ -46,6 +46,7 @@ namespace App
         std::unique_ptr<GGengine::Hypercraft> m_hypercraft;
         std::unique_ptr<GGengine::Mesh> m_house;
         std::unique_ptr<GGengine::Plane> m_plane;
+        std::unique_ptr<GGengine::Mesh> m_sky;
         std::unique_ptr<GGengine::Camera> m_camera;
         std::vector<std::unique_ptr<GGengine::Box>> m_boxes;
 

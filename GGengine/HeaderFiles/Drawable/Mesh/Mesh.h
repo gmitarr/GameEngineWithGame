@@ -9,6 +9,9 @@ namespace GGengine
     {
     public:
         Mesh(Graphics& graphics, const std::wstring& path);
+        Mesh(Graphics& graphics, const std::wstring& path, const std::wstring& texturePath);
+        Mesh(Graphics& graphics, const std::wstring& path, const std::wstring& texturePath,
+             D3D11_CULL_MODE cullMode);
 
         void SetTransform(const DirectX::XMFLOAT3& position,
                           const DirectX::XMFLOAT3& rotation,

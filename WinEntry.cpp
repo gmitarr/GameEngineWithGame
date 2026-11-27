@@ -17,7 +17,7 @@ VOID CubeExample(GGengine::Graphics *graphics, int *i, LPPOINT MousePosition, Wi
 
 int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLine, INT nCmdShow)
 {
-    
+    CoInitializeEx(nullptr, COINIT_APARTMENTTHREADED);
     Window window(L"First VSCode Window", hInstance);
     window.RegisterNewClass();
     window.CallWindow(nCmdShow);
@@ -81,6 +81,7 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLine
 
     delete i; // Deallocate the memory for the integer
 
+    CoUninitialize();
     return 0;
 }
 

@@ -1,6 +1,7 @@
 #pragma once
 
 #include "IDrawable.h"
+#include <string>
 
 namespace GGengine
 {
@@ -8,6 +9,7 @@ namespace GGengine
     {
     public:
         Plane(Graphics& graphics, float size = 200.0f);
+        Plane(Graphics& graphics, float size, const std::wstring& texturePath);
         DirectX::XMMATRIX GetTransformXM() const noexcept override;
 
     private:

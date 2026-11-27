@@ -24,6 +24,8 @@ add_library(GGengine SHARED
     SourceFiles/Bindable/InputLayout.cpp
     SourceFiles/Bindable/PixelShader.cpp
     SourceFiles/Bindable/VertexShader.cpp
+    SourceFiles/Bindable/Texture.cpp
+    SourceFiles/Bindable/RasterizerState.cpp
     SourceFiles/Drawable/IDrawable.cpp
     SourceFiles/Drawable/Box/Box.cpp
     SourceFiles/Drawable/Hypercraft/Hypercraft.cpp
@@ -51,7 +53,7 @@ target_include_directories(GGengine PUBLIC
 )
 
 # Link Direct3D 11, Direct3D Compiler, and DirectX Error libraries
-target_link_libraries(GGengine d3d11 d3dcompiler)
+target_link_libraries(GGengine d3d11 d3dcompiler windowscodecs)
 
 # Define DLL-specific macros for Windows in the library
 target_compile_definitions(GGengine PRIVATE BUILD_DLL)
@@ -78,6 +80,7 @@ set(SHADERS
     PixelShader_HYPERCRAFT.hlsl
     MeshVertexShader.hlsl
     MeshPixelShader.hlsl
+    MeshUntexturedPixelShader.hlsl
     PlanePixelShader.hlsl
 )
 

@@ -6,6 +6,8 @@
 #include "InputLayout.h"
 #include "Topology.h"
 #include "TransformCbuf.h"
+#include "Texture.h"
+#include "RasterizerState.h"
 
 #include <fstream>
 #include <sstream>
@@ -53,6 +55,17 @@ namespace
 namespace GGengine
 {
     Mesh::Mesh(Graphics& graphics, const std::wstring& path)
+        : Mesh(graphics, path, L"")
+    {
+    }
+
+    Mesh::Mesh(Graphics& graphics, const std::wstring& path, const std::wstring& texturePath)
+        : Mesh(graphics, path, texturePath, D3D11_CULL_BACK)
+    {
+    }
+
+    Mesh::Mesh(Graphics& graphics, const std::wstring& path, const std::wstring& texturePath,
+              D3D11_CULL_MODE cullMode)
     {
         std::filesystem::path meshPath(path);
         if (!meshPath.is_absolute())
@@ -168,7 +181,10 @@ namespace GGengine
         auto pvs = std::make_unique<VertexShader>(graphics, L"/Shaders/MeshVertexShader.cso");
         auto pvsbc = pvs->GetBytecode();
         AddBind(std::move(pvs));
-        AddBind(std::make_unique<PixelShader>(graphics, L"/Shaders/MeshPixelShader.cso"));
+        if (texturePath.empty())
+            AddBind(std::make_unique<PixelShader>(graphics, L"/Shaders/MeshUntexturedPixelShader.cso"));
+        else
+            AddBind(std::make_unique<PixelShader>(graphics, L"/Shaders/MeshPixelShader.cso"));
 
         const std::vector<D3D11_INPUT_ELEMENT_DESC> layout =
         {
@@ -179,6 +195,9 @@ namespace GGengine
 
         AddBind(std::make_unique<InputLayout>(graphics, layout, pvsbc.Get()));
         AddBind(std::make_unique<Topology>(graphics, D3D11_PRIMITIVE_TOPOLOGY_TRIANGLELIST));
+        AddBind(std::make_unique<RasterizerState>(graphics, cullMode));
+        if (!texturePath.empty())
+            AddBind(std::make_unique<Texture>(graphics, texturePath));
         AddBind(std::make_unique<TransformCbuf>(graphics, *this));
     }
 

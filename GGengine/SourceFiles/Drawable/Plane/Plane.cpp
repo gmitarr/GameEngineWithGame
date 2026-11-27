@@ -6,10 +6,16 @@
 #include "InputLayout.h"
 #include "Topology.h"
 #include "TransformCbuf.h"
+#include "Texture.h"
 
 namespace GGengine
 {
     Plane::Plane(Graphics& graphics, float size)
+        : Plane(graphics, size, L"")
+    {
+    }
+
+    Plane::Plane(Graphics& graphics, float size, const std::wstring& texturePath)
     {
         struct Vertex
         {
@@ -40,7 +46,10 @@ namespace GGengine
         auto pvs = std::make_unique<VertexShader>(graphics, L"/Shaders/MeshVertexShader.cso");
         auto pvsbc = pvs->GetBytecode();
         AddBind(std::move(pvs));
-        AddBind(std::make_unique<PixelShader>(graphics, L"/Shaders/PlanePixelShader.cso"));
+        if (texturePath.empty())
+            AddBind(std::make_unique<PixelShader>(graphics, L"/Shaders/MeshUntexturedPixelShader.cso"));
+        else
+            AddBind(std::make_unique<PixelShader>(graphics, L"/Shaders/PlanePixelShader.cso"));
 
         const std::vector<D3D11_INPUT_ELEMENT_DESC> layout =
         {
@@ -51,6 +60,8 @@ namespace GGengine
 
         AddBind(std::make_unique<InputLayout>(graphics, layout, pvsbc.Get()));
         AddBind(std::make_unique<Topology>(graphics, D3D11_PRIMITIVE_TOPOLOGY_TRIANGLELIST));
+        if (!texturePath.empty())
+            AddBind(std::make_unique<Texture>(graphics, texturePath));
         AddBind(std::make_unique<TransformCbuf>(graphics, *this));
     }
 
