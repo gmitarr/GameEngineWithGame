@@ -18,6 +18,7 @@
 #include "IDrawable.h"
 #include "Box.h"
 #include "Hypercraft.h"
+#include "Mesh.h"
 
 
 /* NAMESPACES *************************************************************************************/
@@ -41,6 +42,7 @@ namespace App
 
         // Objects to be drawn
         std::unique_ptr<GGengine::Hypercraft> m_hypercraft;
+        std::unique_ptr<GGengine::Mesh> m_house;
         std::vector<std::unique_ptr<GGengine::Box>> m_boxes;
 
         public:

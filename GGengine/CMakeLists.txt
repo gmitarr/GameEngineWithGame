@@ -1,6 +1,10 @@
 cmake_minimum_required(VERSION 3.10.0)
 project(GGengine VERSION 0.1.0 LANGUAGES C CXX)
 
+set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+set(CMAKE_CXX_EXTENSIONS OFF)
+
 add_definitions(-DUNICODE -D_UNICODE)
 
 ## Create GGengine as a shared library
@@ -22,6 +26,7 @@ add_library(GGengine SHARED
     SourceFiles/Drawable/IDrawable.cpp
     SourceFiles/Drawable/Box/Box.cpp
     SourceFiles/Drawable/Hypercraft/Hypercraft.cpp
+    SourceFiles/Drawable/Mesh/Mesh.cpp
 )
 
 
@@ -38,6 +43,7 @@ target_include_directories(GGengine PUBLIC
     HeaderFiles/Drawable
     HeaderFiles/Drawable/Box
     HeaderFiles/Drawable/Hypercraft
+    HeaderFiles/Drawable/Mesh
 )
 
 # Link Direct3D 11, Direct3D Compiler, and DirectX Error libraries
@@ -66,6 +72,8 @@ set(SHADERS
     PixelShaderTriangle.hlsl
     VertexShader_HYPERCRAFT.hlsl
     PixelShader_HYPERCRAFT.hlsl
+    MeshVertexShader.hlsl
+    MeshPixelShader.hlsl
 )
 
 # Compile each shader

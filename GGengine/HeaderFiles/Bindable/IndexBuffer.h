@@ -34,6 +34,7 @@ namespace GGengine
     {
         public:
         IndexBuffer(Graphics &graphics, const std::vector<unsigned short> &indices);
+        IndexBuffer(Graphics &graphics, const std::vector<unsigned int> &indices);
         void Bind(Graphics &graphics) noexcept override;
         UINT GetCount() const noexcept { return m_indexCount; };
 
@@ -43,6 +44,7 @@ namespace GGengine
         protected:
 
         UINT m_indexCount;
+        DXGI_FORMAT m_format;
         Microsoft::WRL::ComPtr<ID3D11Buffer> m_pIndexBuffer;
         
     };

@@ -13,6 +13,8 @@ add_definitions(-DUNICODE -D_UNICODE)
 add_subdirectory(GGengine)
 add_subdirectory(App)
 
+file(COPY "${CMAKE_SOURCE_DIR}/Assets" DESTINATION "${CMAKE_BINARY_DIR}/Debug")
+
 add_executable(GameEngine WIN32 WinEntry.cpp)
 
 target_link_libraries(GameEngine GGengine App)
