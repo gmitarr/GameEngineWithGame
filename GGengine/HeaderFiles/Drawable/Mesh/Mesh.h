@@ -5,6 +5,12 @@
 
 namespace GGengine
 {
+    struct MeshLightData
+    {
+        DirectX::XMFLOAT4 directionAmbient;
+        DirectX::XMFLOAT4 colorIntensity;
+    };
+
     class GGENGINE_API Mesh : public IDrawable
     {
     public:
@@ -12,6 +18,10 @@ namespace GGengine
         Mesh(Graphics& graphics, const std::wstring& path, const std::wstring& texturePath);
         Mesh(Graphics& graphics, const std::wstring& path, const std::wstring& texturePath,
              D3D11_CULL_MODE cullMode);
+           Mesh(Graphics& graphics, const std::wstring& path, const std::wstring& texturePath,
+               const MeshLightData& light);
+           Mesh(Graphics& graphics, const std::wstring& path, const std::wstring& texturePath,
+               D3D11_CULL_MODE cullMode, const MeshLightData& light);
 
         void SetTransform(const DirectX::XMFLOAT3& position,
                           const DirectX::XMFLOAT3& rotation,

@@ -24,11 +24,19 @@ namespace App
         }
         m_hypercraft = std::make_unique<GGengine::Hypercraft>(m_graphics, m_window);
         m_camera = std::make_unique<GGengine::Camera>(m_window);
-        m_house = std::make_unique<GGengine::Mesh>(m_graphics, L"Assets/Meshes/house.obj", L"Assets/Textures/house_wood.jpg");
+        const GGengine::MeshLightData sunLight{
+            {0.35f, 0.85f, -0.4f, 0.2f},
+            {1.0f, 0.94f, 0.78f, 1.0f}
+        };
+        const GGengine::MeshLightData skyLighting{
+            {0.0f, 1.0f, 0.0f, 1.0f},
+            {1.0f, 1.0f, 1.0f, 0.0f}
+        };
+        m_house = std::make_unique<GGengine::Mesh>(m_graphics, L"Assets/Meshes/house.obj", L"Assets/Textures/house_wood.jpg", sunLight);
         m_house->SetTransform({0.0f, -3.0f, 25.0f}, {0.0f, 0.0f, 0.0f}, {1.0f, 1.0f, 1.0f});
         m_plane = std::make_unique<GGengine::Plane>(m_graphics, 200.0f, L"Assets/Textures/ground.jpg");
         m_sky = std::make_unique<GGengine::Mesh>(m_graphics, L"Assets/Meshes/sphere_hq.obj",
-                                                 L"Assets/Textures/sky.jpg", D3D11_CULL_NONE);
+                                                 L"Assets/Textures/sky.jpg", D3D11_CULL_NONE, skyLighting);
         m_sky->SetTransform({0.0f, 0.0f, 0.0f}, {0.0f, 0.0f, 0.0f}, {400.0f, 400.0f, 400.0f});
         m_graphics.SetProjection(DirectX::XMMatrixPerspectiveLH(1.0f, 3.0f / 4.0f, 0.5f, 500.0f));
     }

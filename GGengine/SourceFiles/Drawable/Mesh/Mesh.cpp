@@ -8,6 +8,7 @@
 #include "TransformCbuf.h"
 #include "Texture.h"
 #include "RasterizerState.h"
+#include "ConstantBuffer.h"
 
 #include <fstream>
 #include <sstream>
@@ -55,17 +56,29 @@ namespace
 namespace GGengine
 {
     Mesh::Mesh(Graphics& graphics, const std::wstring& path)
-        : Mesh(graphics, path, L"")
+        : Mesh(graphics, path, L"", D3D11_CULL_BACK, MeshLightData{{0.0f, 1.0f, 0.0f, 1.0f}, {1.0f, 1.0f, 1.0f, 0.0f}})
     {
     }
 
     Mesh::Mesh(Graphics& graphics, const std::wstring& path, const std::wstring& texturePath)
-        : Mesh(graphics, path, texturePath, D3D11_CULL_BACK)
+        : Mesh(graphics, path, texturePath, D3D11_CULL_BACK, MeshLightData{{0.0f, 1.0f, 0.0f, 1.0f}, {1.0f, 1.0f, 1.0f, 0.0f}})
     {
     }
 
     Mesh::Mesh(Graphics& graphics, const std::wstring& path, const std::wstring& texturePath,
               D3D11_CULL_MODE cullMode)
+        : Mesh(graphics, path, texturePath, cullMode, MeshLightData{{0.0f, 1.0f, 0.0f, 1.0f}, {1.0f, 1.0f, 1.0f, 0.0f}})
+    {
+    }
+
+    Mesh::Mesh(Graphics& graphics, const std::wstring& path, const std::wstring& texturePath,
+              const MeshLightData& light)
+        : Mesh(graphics, path, texturePath, D3D11_CULL_BACK, light)
+    {
+    }
+
+    Mesh::Mesh(Graphics& graphics, const std::wstring& path, const std::wstring& texturePath,
+              D3D11_CULL_MODE cullMode, const MeshLightData& light)
     {
         std::filesystem::path meshPath(path);
         if (!meshPath.is_absolute())
@@ -196,6 +209,7 @@ namespace GGengine
         AddBind(std::make_unique<InputLayout>(graphics, layout, pvsbc.Get()));
         AddBind(std::make_unique<Topology>(graphics, D3D11_PRIMITIVE_TOPOLOGY_TRIANGLELIST));
         AddBind(std::make_unique<RasterizerState>(graphics, cullMode));
+        AddBind(std::make_unique<PixelConstantBuffer<MeshLightData>>(graphics, light, 1u));
         if (!texturePath.empty())
             AddBind(std::make_unique<Texture>(graphics, texturePath));
         AddBind(std::make_unique<TransformCbuf>(graphics, *this));

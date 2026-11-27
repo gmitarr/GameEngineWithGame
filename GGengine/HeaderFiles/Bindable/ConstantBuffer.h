@@ -101,12 +101,18 @@ namespace GGengine
     {
         
     public:
-        using ConstantBuffer<C>::ConstantBuffer;
+        PixelConstantBuffer(Graphics &graphics, const C &data, UINT slot = 0u)
+            : ConstantBuffer<C>(graphics, data), m_slot(slot)
+        {}
 
-        VOID Bind(Graphics &graphics) noexcept override { this->GetContext(graphics)->PSSetConstantBuffers(0u, 1u, this->m_pConstantBuffer.GetAddressOf()); }
+        PixelConstantBuffer(Graphics &graphics, UINT slot = 0u)
+            : ConstantBuffer<C>(graphics), m_slot(slot)
+        {}
+
+        VOID Bind(Graphics &graphics) noexcept override { this->GetContext(graphics)->PSSetConstantBuffers(m_slot, 1u, this->m_pConstantBuffer.GetAddressOf()); }
 
     private:
-
+        UINT m_slot;
 
     };
 
