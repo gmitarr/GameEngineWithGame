@@ -10,54 +10,38 @@ TO DO:
 3. 
 
 
-From boxes to textured meshes, the main additions were:
+## From Boxes to Textured Meshes
 
-32-bit index support
-Complex meshes can have more than 65,535 vertices, so IndexBuffer gained DXGI_FORMAT_R32_UINT support alongside R16_UINT.
+The renderer has grown from hand-built boxes to loading and displaying textured 3D assets:
 
-A mesh vertex format
-Added a vertex containing:
+- **Mesh data:** Vertices contain positions, UV texture coordinates, and normals. The index buffer supports both 16-bit and 32-bit indices.
+- **OBJ loading:** The `Mesh` drawable reads positions (`v`), UVs (`vt`), normals (`vn`), and faces (`f`), then triangulates faces for indexed drawing.
+- **Shaders:** Mesh vertex and pixel shaders handle transforms, texture sampling, and lighting.
+- **Camera:** Objects are rendered with model, view, and projection transforms, allowing the camera to move around the scene.
+- **Textures:** WIC loads image files into Direct3D shader resources; a sampler controls filtering and UV wrapping.
+- **Scene objects:** The house and sky are loaded meshes. The ground plane is generated geometry with its own texture.
+- **Build:** C++17 is enabled for `std::filesystem`, and CMake compiles the HLSL shaders as part of the build.
 
-3D position
-2D texture coordinate
-3D normal
-Boxes usually use only positions or position-plus-face-color data.
+The textured-mesh path is: OBJ file -> vertex and index buffers -> input layout and shaders -> transform and light constant buffers -> texture and sampler -> indexed draw.
 
-OBJ loading
-Added a Mesh drawable that reads:
+## Lighting
 
-v positions
-vt texture coordinates
-vn normals
-f triangles
-It triangulates faces and expands indices into a GPU-friendly vertex buffer.
+Textured meshes use a directional light supplied through a pixel-shader constant buffer at register `b1`. The light is configured in C++ with `MeshLightData`, rather than having its direction or color hardcoded in HLSL:
 
-Mesh shaders
-Added HLSL shaders matching the new vertex layout:
+```cpp
+const GGengine::MeshLightData sunLight{
+        {0.35f, 0.85f, -0.4f, 0.2f},  // direction toward the light; ambient strength
+        {1.0f, 0.94f, 0.78f, 1.0f}    // light color; intensity
+};
 
-Vertex shader transforms position and forwards UV/normals.
-Pixel shader supports lighting and texture sampling.
-Camera/view support
-Updated the pipeline so the vertex transform became:
+auto house = std::make_unique<GGengine::Mesh>(
+        graphics,
+        L"Assets/Meshes/house.obj",
+        L"Assets/Textures/house_wood.jpg",
+        sunLight
+);
+```
 
-Model × View × Projection
+The shader compares the surface normal with the light direction to calculate diffuse brightness, then adds the ambient contribution. This is a directional-light approximation of sunlight: it has a direction, not a position, and does not cast shadows. Light data is bound per mesh. In the sample scene, the house receives `sunLight`, while the sky mesh uses zero direct-light intensity and full ambient strength so its sky texture remains unchanged. The plane uses its own shader and is not affected by this mesh light buffer.
 
-Boxes and meshes now use a camera instead of only a fixed projection.
-
-Generated and loaded geometry
-Boxes remain hand-coded IDrawable objects. OBJ meshes use loaded vertex/index data and can represent houses, terrain, spheres, and other complex geometry.
-
-Texture resources
-Added:
-
-Texture to decode JPEG/PNG and create an ID3D11ShaderResourceView
-Sampler to control UV filtering and wrapping
-Texture pixel shaders and an untextured fallback path
-Texture binding in t0 and sampler binding in s0
-Sky and ground objects
-The sky is now a separate inside-visible mesh, typically a large sphere. The plane is a separate ground mesh, like the houses and boxes.
-
-C++ and build changes
-Enabled C++17 for std::filesystem and added mesh/shader/texture source files to CMake.
-
-The minimum production pipeline for a textured mesh is: OBJ or another model parser → vertex buffer → index buffer → input layout → transform buffer → texture resource → sampler → vertex/pixel shaders → DrawIndexed.
+Mesh normals are currently used in object space. The house is not rotated; rotating meshes will need their normals transformed into world space for lighting to remain correct.

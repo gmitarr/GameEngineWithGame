@@ -8,21 +8,24 @@ namespace App
 {
     VOID Game::Start()
     {
-
-        std::mt19937 rng(std::random_device{} () );
-        std::uniform_real_distribution<float> adist(0.0f, 3.1415f * 2.0f);
-        std::uniform_real_distribution<float> ddist(0.0f, 3.1415f * 2.0f);
-        std::uniform_real_distribution<float> odist(0.0f, 3.1415f * 0.3f);
-        std::uniform_real_distribution<float> rdist(6.0f, 20.0f);
+        // Boxes
+        // std::mt19937 rng(std::random_device{} () );
+        // std::uniform_real_distribution<float> adist(0.0f, 3.1415f * 2.0f);
+        // std::uniform_real_distribution<float> ddist(0.0f, 3.1415f * 2.0f);
+        // std::uniform_real_distribution<float> odist(0.0f, 3.1415f * 0.3f);
+        // std::uniform_real_distribution<float> rdist(6.0f, 20.0f);
     
-        for(auto i=0; i<80; i++)
-        {
-            m_boxes.push_back(std::make_unique<GGengine::Box>
-                (m_graphics, rng, adist, ddist, odist, rdist)
-            );
-            m_graphics.SetProjection(DirectX::XMMatrixPerspectiveLH( 1.0f,3.0f / 4.0f,0.5f,40.0f ));
-        }
-        m_hypercraft = std::make_unique<GGengine::Hypercraft>(m_graphics, m_window);
+        // for(auto i=0; i<80; i++)
+        // {
+        //     m_boxes.push_back(std::make_unique<GGengine::Box>
+        //         (m_graphics, rng, adist, ddist, odist, rdist)
+        //     );
+        //     m_graphics.SetProjection(DirectX::XMMatrixPerspectiveLH( 1.0f,3.0f / 4.0f,0.5f,40.0f ));
+        // }
+        
+        // Hypercraft
+        // m_hypercraft = std::make_unique<GGengine::Hypercraft>(m_graphics, m_window);
+        
         m_camera = std::make_unique<GGengine::Camera>(m_window);
         const GGengine::MeshLightData sunLight{
             {0.35f, 0.85f, -0.4f, 0.2f},
