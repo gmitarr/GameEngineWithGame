@@ -23,7 +23,7 @@ namespace App
 
         m_camera = std::make_unique<GGengine::Camera>(m_window);
         m_house = std::make_unique<GGengine::Mesh>(m_graphics, L"Assets/Meshes/house.obj", L"Assets/Textures/house_wood.jpg", m_lighting.Sunlight());
-        m_house->SetTransform({0.0f, -3.0f, 25.0f}, {0.0f, 0.0f, 0.0f}, {1.0f, 1.0f, 1.0f});
+        m_house->SetTransform({0.0f, -3.477088f, 25.0f}, {0.0f, 0.0f, 0.0f}, {1.0f, 1.0f, 1.0f});
         m_plane = std::make_unique<GGengine::Plane>(m_graphics, 200.0f, L"Assets/Textures/ground.jpg");
         m_sky = std::make_unique<GGengine::Mesh>(m_graphics, L"Assets/Meshes/sphere_hq.obj",
                                                  L"Assets/Textures/sky.jpg", D3D11_CULL_NONE, m_lighting.UnlitSky());
