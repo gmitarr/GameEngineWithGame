@@ -33,8 +33,8 @@ namespace App
 
     VOID Game::DoFrame()
     {
-        // auto dt = 0.005f;
-        // m_camera->Update(dt);
+        auto dt = 0.005f;
+        m_camera->Update(dt);
         m_graphics.SetView(m_camera->GetViewMatrix());
         m_graphics.ClearBuffer(0.35f, 0.65f, 0.95f);
 

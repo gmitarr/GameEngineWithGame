@@ -128,6 +128,7 @@ namespace GGengine
     void Graphics::EndFrame()
     {
         HRESULT hresult = m_pSwap->Present(1u, 0u);
+        CHECK_HRESULT(hresult, L"Failed to present frame");
     }
 
     VOID Graphics::ClearBuffer(float red, float green, float blue) noexcept
