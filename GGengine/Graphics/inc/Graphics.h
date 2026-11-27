@@ -138,8 +138,13 @@ namespace GGengine
 
 		Microsoft::WRL::ComPtr<IDXGISwapChain> m_pSwap;
 		Microsoft::WRL::ComPtr<ID3D11RenderTargetView> m_pTarget;
+		Microsoft::WRL::ComPtr<ID3D11Texture2D> m_pBackBuffer;
+		Microsoft::WRL::ComPtr<ID3D11Texture2D> m_pMultisampledColor;
+		Microsoft::WRL::ComPtr<ID3D11RenderTargetView> m_pMultisampledTarget;
 		Microsoft::WRL::ComPtr<ID3D11Buffer> m_pConstantBuffer;
 		Microsoft::WRL::ComPtr<ID3D11DepthStencilView> m_pDepthStencilView;
+		UINT m_sampleCount = 1u;
+		UINT m_sampleQuality = 0u;
 		HWND m_hWnd;
 		Window *m_MainWindow;
 	};

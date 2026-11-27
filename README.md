@@ -48,3 +48,9 @@ auto sky = std::make_unique<GGengine::Mesh>(
 The [`SceneLighting`](App/game/SceneLighting.h) class stores the scene's light presets. The shader compares the surface normal with the light direction to calculate diffuse brightness, then adds the ambient contribution. This is a directional-light approximation of sunlight: it has a direction, not a position, and does not cast shadows. Light data is bound per mesh. In the sample scene, the house receives the sunlight preset, while the sky mesh uses zero direct-light intensity and full ambient strength so its sky texture remains unchanged. The plane uses its own shader and is not affected by this mesh light buffer.
 
 Mesh normals are currently used in object space. The house is not rotated; rotating meshes will need their normals transformed into world space for lighting to remain correct.
+
+## Anti-Aliasing
+
+The renderer uses 4x multisample anti-aliasing (MSAA) when the graphics device supports it for both the color and depth formats. It keeps the swap-chain back buffer single-sampled and renders the scene into separate 4-sample color and depth buffers. Multiple coverage samples along triangle edges are used to smooth jagged boundaries.
+
+At the end of each frame, `Graphics::EndFrame()` resolves the multisampled color buffer into the back buffer with `ResolveSubresource`, then presents that back buffer. If the device does not support 4x MSAA for both formats, the renderer falls back to single-sample buffers. The `Present(1, 0)` call separately enables vertical-sync waiting; it is not the MSAA resolve step.
