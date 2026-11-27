@@ -1,7 +1,9 @@
 #pragma once
 
 #include "IDrawable.h"
+#include "Texture.h"
 #include <string>
+#include <vector>
 
 namespace GGengine
 {
@@ -23,6 +25,8 @@ namespace GGengine
            Mesh(Graphics& graphics, const std::wstring& path, const std::wstring& texturePath,
                D3D11_CULL_MODE cullMode, const MeshLightData& light);
 
+        VOID Draw(Graphics& graphics) const noexcept override;
+
         void SetTransform(const DirectX::XMFLOAT3& position,
                           const DirectX::XMFLOAT3& rotation,
                           const DirectX::XMFLOAT3& scale) noexcept;
@@ -30,6 +34,14 @@ namespace GGengine
         DirectX::XMMATRIX GetTransformXM() const noexcept override;
 
     private:
+        struct MaterialBatch
+        {
+            std::unique_ptr<IndexBuffer> indexBuffer;
+            std::unique_ptr<Texture> texture;
+            UINT indexCount = 0u;
+        };
+
+        std::vector<MaterialBatch> m_materialBatches;
         DirectX::XMFLOAT3 m_position = {0.0f, 0.0f, 20.0f};
         DirectX::XMFLOAT3 m_rotation = {0.0f, 0.0f, 0.0f};
         DirectX::XMFLOAT3 m_scale = {1.0f, 1.0f, 1.0f};

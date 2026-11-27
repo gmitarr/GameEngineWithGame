@@ -7,6 +7,7 @@ Ke 0.000000 0.000000 0.000000
 Ni 1.000000
 d 1.000000
 illum 2
+map_Kd ../Textures/barrel.jpg
 
 newmtl Brick
 Ns 96.078431
@@ -17,6 +18,7 @@ Ke 0.000000 0.000000 0.000000
 Ni 1.000000
 d 1.000000
 illum 2
+map_Kd ../Textures/house_brick.jpg
 
 newmtl Windows
 Ns 96.078431
@@ -27,6 +29,7 @@ Ke 0.000000 0.000000 0.000000
 Ni 1.000000
 d 1.000000
 illum 2
+map_Kd ../Textures/house_windows.jpg
 
 newmtl Wood
 Ns 96.078431
@@ -37,3 +40,4 @@ Ke 0.000000 0.000000 0.000000
 Ni 1.000000
 d 1.000000
 illum 2
+map_Kd ../Textures/house_wood.jpg

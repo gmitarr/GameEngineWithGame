@@ -36,11 +36,14 @@ namespace GGengine
 {
     VOID IDrawable::Draw(Graphics &graphics) const noexcept
     {
-        for (auto &b : m_binds )
-        {
-            b->Bind(graphics);
-        }
+        BindAll(graphics);
         graphics.DrawIndexed(m_pIndexBuffer->GetCount());
+    }
+
+    VOID IDrawable::BindAll(Graphics &graphics) const noexcept
+    {
+        for (const auto& bind : m_binds)
+            bind->Bind(graphics);
     }
 
 

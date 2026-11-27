@@ -26,6 +26,12 @@ namespace
         float normal[3];
     };
 
+    struct ParsedMaterialBatch
+    {
+        std::string name;
+        std::vector<unsigned int> indices;
+    };
+
     int ResolveIndex(int index, std::size_t count)
     {
         if (index > 0)
@@ -96,8 +102,23 @@ namespace GGengine
         std::vector<std::array<float, 2>> texcoords;
         std::vector<std::array<float, 3>> normals;
         std::vector<MeshVertex> vertices;
-        std::vector<unsigned int> indices;
+        std::vector<ParsedMaterialBatch> materialBatches;
         std::unordered_map<std::string, unsigned int> vertexLookup;
+        std::unordered_map<std::string, std::size_t> batchLookup;
+        std::unordered_map<std::string, std::filesystem::path> materialTextures;
+        std::string activeMaterial;
+
+        auto getMaterialBatch = [&]() -> ParsedMaterialBatch&
+        {
+            auto found = batchLookup.find(activeMaterial);
+            if (found != batchLookup.end())
+                return materialBatches[found->second];
+
+            const std::size_t batchIndex = materialBatches.size();
+            batchLookup.emplace(activeMaterial, batchIndex);
+            materialBatches.push_back({activeMaterial, {}});
+            return materialBatches.back();
+        };
 
         std::string line;
         while (std::getline(input, line))
@@ -106,7 +127,49 @@ namespace GGengine
             std::string type;
             stream >> type;
 
-            if (type == "v")
+            if (type == "mtllib")
+            {
+                std::string libraryName;
+                while (stream >> libraryName)
+                {
+                    const std::filesystem::path libraryPath = meshPath.parent_path() / libraryName;
+                    std::ifstream materialInput(libraryPath);
+                    if (!materialInput)
+                    {
+                        throw std::runtime_error("Failed to open OBJ material library: " + libraryPath.string());
+                    }
+                    
+                    std::string materialName;
+                    std::string materialLine;
+                    while (std::getline(materialInput, materialLine))
+                    {
+                        std::istringstream materialStream(materialLine);
+                        std::string materialCommand;
+                        materialStream >> materialCommand;
+                        if (materialCommand == "newmtl")
+                        {
+                            materialStream >> materialName;
+                        }
+                        else if (materialCommand == "map_Kd" && !materialName.empty())
+                        {
+                            std::string textureName;
+                            materialStream >> textureName;
+                            if (!textureName.empty())
+                            {
+                                std::filesystem::path materialTexturePath(textureName);
+                                if (materialTexturePath.is_relative())
+                                    materialTexturePath = libraryPath.parent_path() / materialTexturePath;
+                                materialTextures[materialName] = std::move(materialTexturePath);
+                            }
+                        }
+                    }
+                }
+            }
+            else if (type == "usemtl")
+            {
+                stream >> activeMaterial;
+            }
+            else if (type == "v")
             {
                 std::array<float, 3> value{};
                 stream >> value[0] >> value[1] >> value[2];
@@ -151,9 +214,10 @@ namespace GGengine
                                           std::to_string(texcoordIndex) + "/" +
                                           std::to_string(normalIndex);
                         auto existing = vertexLookup.find(key);
+                        auto& batch = getMaterialBatch();
                         if (existing != vertexLookup.end())
                         {
-                            indices.push_back(existing->second);
+                            batch.indices.push_back(existing->second);
                             continue;
                         }
 
@@ -179,25 +243,31 @@ namespace GGengine
                         unsigned int vertexIndex = static_cast<unsigned int>(vertices.size());
                         vertices.push_back(vertex);
                         vertexLookup.emplace(key, vertexIndex);
-                        indices.push_back(vertexIndex);
+                        batch.indices.push_back(vertexIndex);
                     }
                 }
             }
         }
 
-        if (vertices.empty() || indices.empty())
+        bool hasTriangles = false;
+        for (const auto& batch : materialBatches)
+            hasTriangles = hasTriangles || !batch.indices.empty();
+        if (vertices.empty() || !hasTriangles)
             throw std::runtime_error("OBJ mesh contains no renderable triangles: " + meshPath.string());
 
         AddBind(std::make_unique<VertexBuffer>(graphics, vertices));
-        AddIndexBuffer(std::make_unique<IndexBuffer>(graphics, indices));
+
+        bool hasTextures = !texturePath.empty();
+        for (const auto& batch : materialBatches)
+            hasTextures = hasTextures || materialTextures.find(batch.name) != materialTextures.end();
 
         auto pvs = std::make_unique<VertexShader>(graphics, L"/Shaders/MeshVertexShader.cso");
         auto pvsbc = pvs->GetBytecode();
         AddBind(std::move(pvs));
-        if (texturePath.empty())
-            AddBind(std::make_unique<PixelShader>(graphics, L"/Shaders/MeshUntexturedPixelShader.cso"));
-        else
+        if (hasTextures)
             AddBind(std::make_unique<PixelShader>(graphics, L"/Shaders/MeshPixelShader.cso"));
+        else
+            AddBind(std::make_unique<PixelShader>(graphics, L"/Shaders/MeshUntexturedPixelShader.cso"));
 
         const std::vector<D3D11_INPUT_ELEMENT_DESC> layout =
         {
@@ -210,9 +280,45 @@ namespace GGengine
         AddBind(std::make_unique<Topology>(graphics, D3D11_PRIMITIVE_TOPOLOGY_TRIANGLELIST));
         AddBind(std::make_unique<RasterizerState>(graphics, cullMode));
         AddBind(std::make_unique<PixelConstantBuffer<MeshLightData>>(graphics, light, 1u));
-        if (!texturePath.empty())
-            AddBind(std::make_unique<Texture>(graphics, texturePath));
         AddBind(std::make_unique<TransformCbuf>(graphics, *this));
+
+        for (const auto& parsedBatch : materialBatches)
+        {
+            if (parsedBatch.indices.empty())
+                continue;
+
+            MaterialBatch batch;
+            batch.indexCount = static_cast<UINT>(parsedBatch.indices.size());
+            batch.indexBuffer = std::make_unique<IndexBuffer>(graphics, parsedBatch.indices);
+
+            auto materialTexture = materialTextures.find(parsedBatch.name);
+            if (materialTexture != materialTextures.end())
+            {
+                batch.texture = std::make_unique<Texture>(graphics, materialTexture->second.wstring());
+            }
+            else if (!texturePath.empty())
+            {
+                batch.texture = std::make_unique<Texture>(graphics, texturePath);
+            }
+            else if (hasTextures)
+            {
+                throw std::runtime_error("No diffuse texture specified for OBJ material: " + parsedBatch.name);
+            }
+
+            m_materialBatches.push_back(std::move(batch));
+        }
+    }
+
+    VOID Mesh::Draw(Graphics& graphics) const noexcept
+    {
+        BindAll(graphics);
+        for (const auto& batch : m_materialBatches)
+        {
+            batch.indexBuffer->Bind(graphics);
+            if (batch.texture)
+                batch.texture->Bind(graphics);
+            graphics.DrawIndexed(batch.indexCount);
+        }
     }
 
     void Mesh::SetTransform(const DirectX::XMFLOAT3& position,

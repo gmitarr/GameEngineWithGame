@@ -73,10 +73,13 @@ class GGENGINE_API IDrawable
     IDrawable& operator=(const IDrawable&) = delete;  // Prevent copy assignment
 
     virtual DirectX::XMMATRIX GetTransformXM() const noexcept = 0;
-    VOID Draw(Graphics &graphics) const noexcept;
+    virtual VOID Draw(Graphics &graphics) const noexcept;
     VOID AddBind(std::unique_ptr<IBindable> bind) noexcept;
     VOID AddIndexBuffer(std::unique_ptr<class IndexBuffer> ibuf) noexcept;
     virtual ~IDrawable() = default;
+
+    protected:
+    VOID BindAll(Graphics &graphics) const noexcept;
 };
 
 } // namespace GGengine

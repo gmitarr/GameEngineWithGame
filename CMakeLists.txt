@@ -13,11 +13,23 @@ add_definitions(-DUNICODE -D_UNICODE)
 add_subdirectory(GGengine)
 add_subdirectory(App)
 
-file(COPY "${CMAKE_SOURCE_DIR}/Assets" DESTINATION "${CMAKE_BINARY_DIR}/Debug")
+# This
+# file(COPY "${CMAKE_SOURCE_DIR}/Assets" DESTINATION "${CMAKE_BINARY_DIR}/Debug")
 
 add_executable(GameEngine WIN32 WinEntry.cpp)
 
 target_link_libraries(GameEngine GGengine App)
+
+# Or this
+add_custom_command(TARGET GameEngine POST_BUILD
+    COMMAND ${CMAKE_COMMAND} -E copy_directory
+        "${CMAKE_SOURCE_DIR}/Assets"
+        "$<TARGET_FILE_DIR:GameEngine>/Assets"
+    COMMAND ${CMAKE_COMMAND} -E copy_directory
+        "${CMAKE_BINARY_DIR}/Debug/Shaders"
+        "$<TARGET_FILE_DIR:GameEngine>/Shaders"
+    VERBATIM
+)
 
 # Suppress warnings for all targets (must be in top level CMakeLists.txt file)
 if (MSVC)
