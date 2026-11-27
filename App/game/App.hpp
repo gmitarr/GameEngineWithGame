@@ -21,6 +21,7 @@
 #include "Mesh.h"
 #include "Camera.h"
 #include "Plane.h"
+#include "SceneLighting.h"
 
 
 /* NAMESPACES *************************************************************************************/
@@ -41,6 +42,7 @@ namespace App
         private:
         Window& m_window;
         GGengine::Graphics m_graphics;
+        SceneLighting m_lighting;
 
         // Objects to be drawn
         std::unique_ptr<GGengine::Hypercraft> m_hypercraft;

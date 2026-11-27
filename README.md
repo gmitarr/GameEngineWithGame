@@ -29,19 +29,22 @@ The textured-mesh path is: OBJ file -> vertex and index buffers -> input layout 
 Textured meshes use a directional light supplied through a pixel-shader constant buffer at register `b1`. The light is configured in C++ with `MeshLightData`, rather than having its direction or color hardcoded in HLSL:
 
 ```cpp
-const GGengine::MeshLightData sunLight{
-        {0.35f, 0.85f, -0.4f, 0.2f},  // direction toward the light; ambient strength
-        {1.0f, 0.94f, 0.78f, 1.0f}    // light color; intensity
-};
-
 auto house = std::make_unique<GGengine::Mesh>(
         graphics,
         L"Assets/Meshes/house.obj",
         L"Assets/Textures/house_wood.jpg",
-        sunLight
+        m_lighting.Sunlight()
+);
+
+auto sky = std::make_unique<GGengine::Mesh>(
+        graphics,
+        L"Assets/Meshes/sphere_hq.obj",
+        L"Assets/Textures/sky.jpg",
+        D3D11_CULL_NONE,
+        m_lighting.UnlitSky()
 );
 ```
 
-The shader compares the surface normal with the light direction to calculate diffuse brightness, then adds the ambient contribution. This is a directional-light approximation of sunlight: it has a direction, not a position, and does not cast shadows. Light data is bound per mesh. In the sample scene, the house receives `sunLight`, while the sky mesh uses zero direct-light intensity and full ambient strength so its sky texture remains unchanged. The plane uses its own shader and is not affected by this mesh light buffer.
+The [`SceneLighting`](App/game/SceneLighting.h) class stores the scene's light presets. The shader compares the surface normal with the light direction to calculate diffuse brightness, then adds the ambient contribution. This is a directional-light approximation of sunlight: it has a direction, not a position, and does not cast shadows. Light data is bound per mesh. In the sample scene, the house receives the sunlight preset, while the sky mesh uses zero direct-light intensity and full ambient strength so its sky texture remains unchanged. The plane uses its own shader and is not affected by this mesh light buffer.
 
 Mesh normals are currently used in object space. The house is not rotated; rotating meshes will need their normals transformed into world space for lighting to remain correct.

@@ -1,57 +1,44 @@
 
 #include "App.hpp"
 
-
-
-
 namespace App
 {
     VOID Game::Start()
     {
         // Boxes
-        // std::mt19937 rng(std::random_device{} () );
-        // std::uniform_real_distribution<float> adist(0.0f, 3.1415f * 2.0f);
-        // std::uniform_real_distribution<float> ddist(0.0f, 3.1415f * 2.0f);
-        // std::uniform_real_distribution<float> odist(0.0f, 3.1415f * 0.3f);
-        // std::uniform_real_distribution<float> rdist(6.0f, 20.0f);
-    
-        // for(auto i=0; i<80; i++)
-        // {
-        //     m_boxes.push_back(std::make_unique<GGengine::Box>
-        //         (m_graphics, rng, adist, ddist, odist, rdist)
-        //     );
-        //     m_graphics.SetProjection(DirectX::XMMatrixPerspectiveLH( 1.0f,3.0f / 4.0f,0.5f,40.0f ));
-        // }
-        
+        std::mt19937 rng(std::random_device{}());
+        std::uniform_real_distribution<float> adist(0.0f, 3.1415f * 2.0f);
+        std::uniform_real_distribution<float> ddist(0.0f, 3.1415f * 2.0f);
+        std::uniform_real_distribution<float> odist(0.0f, 3.1415f * 0.3f);
+        std::uniform_real_distribution<float> rdist(6.0f, 20.0f);
+
+        for (auto i = 0; i < 80; i++)
+        {
+            m_boxes.push_back(std::make_unique<GGengine::Box>(m_graphics, rng, adist, ddist, odist, rdist));
+            m_graphics.SetProjection(DirectX::XMMatrixPerspectiveLH(1.0f, 3.0f / 4.0f, 0.5f, 40.0f));
+        }
+
         // Hypercraft
-        // m_hypercraft = std::make_unique<GGengine::Hypercraft>(m_graphics, m_window);
-        
+        m_hypercraft = std::make_unique<GGengine::Hypercraft>(m_graphics, m_window);
+
         m_camera = std::make_unique<GGengine::Camera>(m_window);
-        const GGengine::MeshLightData sunLight{
-            {0.35f, 0.85f, -0.4f, 0.2f},
-            {1.0f, 0.94f, 0.78f, 1.0f}
-        };
-        const GGengine::MeshLightData skyLighting{
-            {0.0f, 1.0f, 0.0f, 1.0f},
-            {1.0f, 1.0f, 1.0f, 0.0f}
-        };
-        m_house = std::make_unique<GGengine::Mesh>(m_graphics, L"Assets/Meshes/house.obj", L"Assets/Textures/house_wood.jpg", sunLight);
+        m_house = std::make_unique<GGengine::Mesh>(m_graphics, L"Assets/Meshes/house.obj", L"Assets/Textures/house_wood.jpg", m_lighting.Sunlight());
         m_house->SetTransform({0.0f, -3.0f, 25.0f}, {0.0f, 0.0f, 0.0f}, {1.0f, 1.0f, 1.0f});
         m_plane = std::make_unique<GGengine::Plane>(m_graphics, 200.0f, L"Assets/Textures/ground.jpg");
         m_sky = std::make_unique<GGengine::Mesh>(m_graphics, L"Assets/Meshes/sphere_hq.obj",
-                                                 L"Assets/Textures/sky.jpg", D3D11_CULL_NONE, skyLighting);
+                                                 L"Assets/Textures/sky.jpg", D3D11_CULL_NONE, m_lighting.UnlitSky());
         m_sky->SetTransform({0.0f, 0.0f, 0.0f}, {0.0f, 0.0f, 0.0f}, {400.0f, 400.0f, 400.0f});
         m_graphics.SetProjection(DirectX::XMMatrixPerspectiveLH(1.0f, 3.0f / 4.0f, 0.5f, 500.0f));
     }
 
     VOID Game::DoFrame()
     {
-        auto dt = 0.005f;
-        m_camera->Update(dt);
+        // auto dt = 0.005f;
+        // m_camera->Update(dt);
         m_graphics.SetView(m_camera->GetViewMatrix());
         m_graphics.ClearBuffer(0.35f, 0.65f, 0.95f);
 
-        // for( auto &b : m_boxes)
+        // for (auto &b : m_boxes)
         // {
         //     b->Update(dt);
         //     b->Draw(m_graphics);
@@ -62,5 +49,5 @@ namespace App
         m_plane->Draw(m_graphics);
         m_house->Draw(m_graphics);
         m_graphics.EndFrame();
-    } 
+    }
 } // namespace App
