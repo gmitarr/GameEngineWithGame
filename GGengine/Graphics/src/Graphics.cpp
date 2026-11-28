@@ -191,7 +191,7 @@ namespace GGengine
                 m_pBackBuffer.Get(), 0u, m_pMultisampledColor.Get(), 0u,
                 DXGI_FORMAT_B8G8R8A8_UNORM);
         }
-        HRESULT hresult = m_pSwap->Present(1u, 0u);
+        HRESULT hresult = m_pSwap->Present(0u, 0u);
         CHECK_HRESULT(hresult, L"Failed to present frame");
     }
 
