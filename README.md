@@ -3,11 +3,23 @@
 NOTICE: Use Launch command for build. 
         Do not use CMake Extension, where .dll and .exe are built in different folders.
 
+## Clone
+
+The tutorial assets are tracked as a Git submodule. Clone with:
+
+```powershell
+git clone --recurse-submodules git@github.com:gmitarr/GameEngineWithGame.git
+```
+
+For an existing checkout, initialize it with `git submodule update --init --recursive`.
+
+The `External/PardCodeTutorial` submodule tracks the upstream `AssetsAndLibs` branch. It provides the tutorial's meshes, materials, textures, and libraries. CMake's post-build step stages the submodule assets beside the game executable because the runtime loads assets from paths relative to the executable. It then overlays this project's `Assets` folder, so project-specific files take precedence, and stages the compiled shaders beside the executable.
+
+The upstream high-resolution sphere OBJ references `sphere2.mtl`, while the submodule provides `sphere.mtl`. The post-build step copies that file under the expected name so the OBJ material reference resolves.
+
 
 TO DO:
 1. clang einbauen
-2. Subrepositorys einbauen?
-3. 
 
 
 ## From Boxes to Textured Meshes

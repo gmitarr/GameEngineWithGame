@@ -1,0 +1,4 @@
+[submodule "External/PardCodeTutorial"]
+	path = External/PardCodeTutorial
+	url = https://github.com/PardCode/CPP-3D-Game-Tutorial-Series.git
+	branch = AssetsAndLibs

@@ -23,8 +23,14 @@ target_link_libraries(GameEngine GGengine App)
 # Or this
 add_custom_command(TARGET GameEngine POST_BUILD
     COMMAND ${CMAKE_COMMAND} -E copy_directory
+        "${CMAKE_SOURCE_DIR}/External/PardCodeTutorial/Assets"
+        "$<TARGET_FILE_DIR:GameEngine>/Assets"
+    COMMAND ${CMAKE_COMMAND} -E copy_directory
         "${CMAKE_SOURCE_DIR}/Assets"
         "$<TARGET_FILE_DIR:GameEngine>/Assets"
+    COMMAND ${CMAKE_COMMAND} -E copy_if_different
+        "${CMAKE_SOURCE_DIR}/External/PardCodeTutorial/Assets/Meshes/sphere.mtl"
+        "$<TARGET_FILE_DIR:GameEngine>/Assets/Meshes/sphere2.mtl"
     COMMAND ${CMAKE_COMMAND} -E copy_directory
         "${CMAKE_BINARY_DIR}/Debug/Shaders"
         "$<TARGET_FILE_DIR:GameEngine>/Shaders"
