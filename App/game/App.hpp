@@ -23,6 +23,7 @@
 #include "Plane.h"
 #include "SceneLighting.h"
 #include "GameMenu.h"
+#include <chrono>
 
 
 /* NAMESPACES *************************************************************************************/
@@ -54,6 +55,7 @@ namespace App
         std::vector<std::unique_ptr<GGengine::Box>> m_boxes;
         std::unique_ptr<GameMenu> m_menu;
         bool m_escapeKeyWasDown = false;
+        std::chrono::steady_clock::time_point m_lastFrameTime{};
 
         public:
         explicit Game(Window& window) : m_window(window), m_graphics(window.GetHWND(), &window) {}

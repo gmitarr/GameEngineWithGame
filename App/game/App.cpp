@@ -30,12 +30,31 @@ namespace App
                                                  L"Assets/Textures/sky.jpg", D3D11_CULL_NONE, m_lighting.UnlitSky());
         m_sky->SetTransform({0.0f, 0.0f, 0.0f}, {0.0f, 0.0f, 0.0f}, {400.0f, 400.0f, 400.0f});
         m_graphics.SetProjection(DirectX::XMMatrixPerspectiveLH(1.0f, 3.0f / 4.0f, 0.5f, 500.0f));
+        m_lastFrameTime = std::chrono::steady_clock::now();
     }
 
     VOID Game::DoFrame()
     {
-        const float dt = 0.005f;
+        const auto now = std::chrono::steady_clock::now();
+        float dt = std::chrono::duration<float>(now - m_lastFrameTime).count();
+        m_lastFrameTime = now;
+        if (dt > 0.1f)
+            dt = 0.1f;
+    static float elapsed = 0.0f;
+    static unsigned int frames = 0;
 
+    elapsed += dt;
+    ++frames;
+
+    if (elapsed >= 1.0f)
+    {
+        const float fps = frames / elapsed;
+        const std::string message = "FPS: " + std::to_string(fps) + "\n";
+        OutputDebugStringA(message.c_str());
+
+        elapsed = 0.0f;
+        frames = 0;
+    }
         const bool escapeKeyDown = (GetAsyncKeyState(VK_ESCAPE) & 0x8000) != 0;
         if (escapeKeyDown && !m_escapeKeyWasDown)
         {
