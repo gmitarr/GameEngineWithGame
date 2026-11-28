@@ -22,6 +22,7 @@ namespace App
         m_hypercraft = std::make_unique<GGengine::Hypercraft>(m_graphics, m_window);
 
         m_camera = std::make_unique<GGengine::Camera>(m_window);
+        m_menu = std::make_unique<GameMenu>(m_window.GetHWND(), m_graphics);
         m_house = std::make_unique<GGengine::Mesh>(m_graphics, L"Assets/Meshes/house.obj", L"", m_lighting.Sunlight());
         m_house->SetTransform({0.0f, -3.477088f, 25.0f}, {0.0f, 0.0f, 0.0f}, {1.0f, 1.0f, 1.0f});
         m_plane = std::make_unique<GGengine::Plane>(m_graphics, 200.0f, L"Assets/Textures/ground.jpg");
@@ -33,8 +34,20 @@ namespace App
 
     VOID Game::DoFrame()
     {
-        auto dt = 0.005f;
-        m_camera->Update(dt);
+        const float dt = 0.005f;
+
+        const bool escapeKeyDown = (GetAsyncKeyState(VK_ESCAPE) & 0x8000) != 0;
+        if (escapeKeyDown && !m_escapeKeyWasDown)
+        {
+            if (m_menu->IsVisible())
+                m_menu->HandleEscape();
+            else
+                m_menu->Show();
+        }
+        m_escapeKeyWasDown = escapeKeyDown;
+
+        if (!m_menu->IsVisible())
+            m_camera->Update(dt);
         m_graphics.SetView(m_camera->GetViewMatrix());
         m_graphics.ClearBuffer(0.35f, 0.65f, 0.95f);
 
@@ -49,5 +62,10 @@ namespace App
         m_plane->Draw(m_graphics);
         m_house->Draw(m_graphics);
         m_graphics.EndFrame();
+    }
+
+    BOOL Game::ProcessMenuMessage(MSG& message) const noexcept
+    {
+        return m_menu && m_menu->ProcessMessage(message);
     }
 } // namespace App

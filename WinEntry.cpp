@@ -51,32 +51,23 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLine
 
     while (msg.message != WM_QUIT) // while the message is not WM_QUIT
     {
-
-        // If there are Window messages then process them.
-        if (PeekMessage(&msg, 0, 0, 0, PM_REMOVE)) // run this and check if there is a message
+        constexpr UINT maxMessagesPerFrame = 64u;
+        UINT processedMessages = 0u;
+        while (processedMessages < maxMessagesPerFrame &&
+               PeekMessage(&msg, 0, 0, 0, PM_REMOVE))
         {
-            // translate and send message
-            TranslateMessage(&msg);
-            DispatchMessage(&msg); // This calls WindowProc
+            if (msg.message == WM_QUIT)
+                break;
+
+            ++processedMessages;
+            if (!game.ProcessMenuMessage(msg))
+            {
+                TranslateMessage(&msg);
+                DispatchMessage(&msg);
+            }
         }
-        else
-        {
-
-            // auto dt = 0.005f;
-            // graphics.ClearBuffer(0.0f, 0.0f, 0.0f);
-
+        if (msg.message != WM_QUIT)
             game.DoFrame();
-            // for( auto &b : boxes)
-            // {
-            //     b->Update(dt);
-            //     b->Draw(graphics);
-            // }
-            // graphics.EndFrame();
-            // TriangleExample(&graphics, i);
-            // HexagonWithoutIndicesExample(&graphics, i);
-            //HexagonWithIndicesExample(&graphics, i, window.GetMousePosition());
-            // CubeExample(&graphics, i, window.GetMousePosition(), &window);
-        }
     }
 
     delete i; // Deallocate the memory for the integer

@@ -100,6 +100,9 @@ namespace GGengine
 		// Important methods
 		VOID EndFrame();
 		VOID ClearBuffer(float red, float green, float blue) noexcept;
+		bool SetAntiAliasingEnabled(bool enabled) noexcept;
+		bool IsAntiAliasingEnabled() const noexcept;
+		bool IsAntiAliasingSupported() const noexcept;
 
 		// Exercises
 		VOID DrawTestTriangle(float offset1, float offset2, float offset3);
@@ -143,8 +146,10 @@ namespace GGengine
 		Microsoft::WRL::ComPtr<ID3D11RenderTargetView> m_pMultisampledTarget;
 		Microsoft::WRL::ComPtr<ID3D11Buffer> m_pConstantBuffer;
 		Microsoft::WRL::ComPtr<ID3D11DepthStencilView> m_pDepthStencilView;
+		Microsoft::WRL::ComPtr<ID3D11DepthStencilView> m_pMultisampledDepthStencilView;
 		UINT m_sampleCount = 1u;
 		UINT m_sampleQuality = 0u;
+		bool m_antiAliasingEnabled = false;
 		HWND m_hWnd;
 		Window *m_MainWindow;
 	};

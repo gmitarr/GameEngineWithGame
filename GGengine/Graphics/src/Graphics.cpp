@@ -68,7 +68,6 @@ namespace GGengine
         if (SUCCEEDED(colorSupport) && SUCCEEDED(depthSupport) &&
             colorQualityLevels > 0u && depthQualityLevels > 0u)
         {
-            m_sampleCount = requestedSampleCount;
             const UINT supportedQualityLevels = colorQualityLevels < depthQualityLevels
                 ? colorQualityLevels
                 : depthQualityLevels;
@@ -80,18 +79,29 @@ namespace GGengine
             colorDesc.MipLevels = 1u;
             colorDesc.ArraySize = 1u;
             colorDesc.Format = DXGI_FORMAT_B8G8R8A8_UNORM;
-            colorDesc.SampleDesc.Count = m_sampleCount;
+            colorDesc.SampleDesc.Count = requestedSampleCount;
             colorDesc.SampleDesc.Quality = m_sampleQuality;
             colorDesc.Usage = D3D11_USAGE_DEFAULT;
             colorDesc.BindFlags = D3D11_BIND_RENDER_TARGET;
             hr = m_pDevice->CreateTexture2D(&colorDesc, nullptr, &m_pMultisampledColor);
-            CHECK_HRESULT(hr, L"Failed to create multisampled color buffer");
-            hr = m_pDevice->CreateRenderTargetView(
-                m_pMultisampledColor.Get(), nullptr, &m_pMultisampledTarget);
-            CHECK_HRESULT(hr, L"Failed to create multisampled render target view");
+            if (SUCCEEDED(hr))
+            {
+                hr = m_pDevice->CreateRenderTargetView(
+                    m_pMultisampledColor.Get(), nullptr, &m_pMultisampledTarget);
+            }
+            if (FAILED(hr))
+            {
+                CHECK_HRESULT(hr, L"Failed to create multisampled color target");
+                m_pMultisampledColor.Reset();
+                m_pMultisampledTarget.Reset();
+                m_sampleQuality = 0u;
+            }
+            else
+            {
+                m_sampleCount = requestedSampleCount;
+            }
         }
 
-        // create depth stencil
         D3D11_DEPTH_STENCIL_DESC dsDesc = {};
         dsDesc.DepthEnable = TRUE;
         dsDesc.DepthWriteMask = D3D11_DEPTH_WRITE_MASK_ALL;
@@ -101,38 +111,62 @@ namespace GGengine
         CHECK_HRESULT(hr, L"Failed to create depth stencil state");
         m_pContext->OMSetDepthStencilState(pDSState.Get(), 1u);
 
-        // create depth stencil texture
-        Microsoft::WRL::ComPtr<ID3D11Texture2D> pDepthStencil;
         D3D11_TEXTURE2D_DESC descDepth = {};
         descDepth.Width = static_cast<UINT>(width);
         descDepth.Height = static_cast<UINT>(height);
         descDepth.MipLevels = 1u;
         descDepth.ArraySize = 1u;
         descDepth.Format = DXGI_FORMAT_D32_FLOAT;
-        descDepth.SampleDesc.Count = m_sampleCount;
-        descDepth.SampleDesc.Quality = m_sampleQuality;
+        descDepth.SampleDesc.Count = 1u;
         descDepth.Usage = D3D11_USAGE_DEFAULT;
         descDepth.BindFlags = D3D11_BIND_DEPTH_STENCIL;
+
+        Microsoft::WRL::ComPtr<ID3D11Texture2D> pDepthStencil;
         hr = m_pDevice->CreateTexture2D(&descDepth, nullptr, &pDepthStencil);
         CHECK_HRESULT(hr, L"Failed to create depth stencil texture");
 
-        // Create view of depth sensil texture
         D3D11_DEPTH_STENCIL_VIEW_DESC descDSV = {};
         descDSV.Format = DXGI_FORMAT_D32_FLOAT;
-        if (m_sampleCount > 1u)
-            descDSV.ViewDimension = D3D11_DSV_DIMENSION_TEXTURE2DMS;
-        else
-        {
-            descDSV.ViewDimension = D3D11_DSV_DIMENSION_TEXTURE2D;
-            descDSV.Texture2D.MipSlice = 0u;
-        }
+        descDSV.ViewDimension = D3D11_DSV_DIMENSION_TEXTURE2D;
+        descDSV.Texture2D.MipSlice = 0u;
         hr = m_pDevice->CreateDepthStencilView(pDepthStencil.Get(), &descDSV, &m_pDepthStencilView);
         CHECK_HRESULT(hr, L"Failed to create depth stencil view");
-        // bind depth sensil view to OM
-        ID3D11RenderTargetView* renderTarget = m_sampleCount > 1u
+
+        if (m_sampleCount > 1u)
+        {
+            Microsoft::WRL::ComPtr<ID3D11Texture2D> pMultisampledDepth;
+            descDepth.SampleDesc.Count = m_sampleCount;
+            descDepth.SampleDesc.Quality = m_sampleQuality;
+            hr = m_pDevice->CreateTexture2D(&descDepth, nullptr, &pMultisampledDepth);
+
+            if (SUCCEEDED(hr))
+            {
+                D3D11_DEPTH_STENCIL_VIEW_DESC multisampledDSV = {};
+                multisampledDSV.Format = DXGI_FORMAT_D32_FLOAT;
+                multisampledDSV.ViewDimension = D3D11_DSV_DIMENSION_TEXTURE2DMS;
+                hr = m_pDevice->CreateDepthStencilView(
+                    pMultisampledDepth.Get(), &multisampledDSV, &m_pMultisampledDepthStencilView);
+            }
+
+            if (FAILED(hr))
+            {
+                CHECK_HRESULT(hr, L"Failed to create multisampled depth target");
+                m_pMultisampledColor.Reset();
+                m_pMultisampledTarget.Reset();
+                m_pMultisampledDepthStencilView.Reset();
+                m_sampleCount = 1u;
+                m_sampleQuality = 0u;
+            }
+        }
+
+        m_antiAliasingEnabled = m_sampleCount > 1u;
+        ID3D11RenderTargetView* renderTarget = m_antiAliasingEnabled
             ? m_pMultisampledTarget.Get()
             : m_pTarget.Get();
-        m_pContext->OMSetRenderTargets(1u, &renderTarget, m_pDepthStencilView.Get());
+        ID3D11DepthStencilView* depthTarget = m_antiAliasingEnabled
+            ? m_pMultisampledDepthStencilView.Get()
+            : m_pDepthStencilView.Get();
+        m_pContext->OMSetRenderTargets(1u, &renderTarget, depthTarget);
 
         /** Setting viewport ***********************************************************/
 
@@ -151,7 +185,7 @@ namespace GGengine
 
     void Graphics::EndFrame()
     {
-        if (m_sampleCount > 1u)
+        if (m_antiAliasingEnabled)
         {
             m_pContext->ResolveSubresource(
                 m_pBackBuffer.Get(), 0u, m_pMultisampledColor.Get(), 0u,
@@ -164,11 +198,43 @@ namespace GGengine
     VOID Graphics::ClearBuffer(float red, float green, float blue) noexcept
     {
         const float color[] = {red, green, blue, 1.0f};
-        ID3D11RenderTargetView* renderTarget = m_sampleCount > 1u
+        ID3D11RenderTargetView* renderTarget = m_antiAliasingEnabled
             ? m_pMultisampledTarget.Get()
             : m_pTarget.Get();
         m_pContext->ClearRenderTargetView(renderTarget, color);
-        m_pContext->ClearDepthStencilView(m_pDepthStencilView.Get(), D3D11_CLEAR_DEPTH, 1.0f, 0u);
+        ID3D11DepthStencilView* depthTarget = m_antiAliasingEnabled
+            ? m_pMultisampledDepthStencilView.Get()
+            : m_pDepthStencilView.Get();
+        m_pContext->ClearDepthStencilView(depthTarget, D3D11_CLEAR_DEPTH, 1.0f, 0u);
+    }
+
+    bool Graphics::SetAntiAliasingEnabled(bool enabled) noexcept
+    {
+        if (enabled && m_sampleCount == 1u)
+            return false;
+
+        if (m_antiAliasingEnabled == enabled)
+            return true;
+
+        m_antiAliasingEnabled = enabled;
+        ID3D11RenderTargetView* renderTarget = enabled
+            ? m_pMultisampledTarget.Get()
+            : m_pTarget.Get();
+        ID3D11DepthStencilView* depthTarget = enabled
+            ? m_pMultisampledDepthStencilView.Get()
+            : m_pDepthStencilView.Get();
+        m_pContext->OMSetRenderTargets(1u, &renderTarget, depthTarget);
+        return true;
+    }
+
+    bool Graphics::IsAntiAliasingEnabled() const noexcept
+    {
+        return m_antiAliasingEnabled;
+    }
+
+    bool Graphics::IsAntiAliasingSupported() const noexcept
+    {
+        return m_sampleCount > 1u;
     }
 
 

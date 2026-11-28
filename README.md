@@ -66,3 +66,5 @@ Mesh normals are currently used in object space. The house is not rotated; rotat
 The renderer uses 4x multisample anti-aliasing (MSAA) when the graphics device supports it for both the color and depth formats. It keeps the swap-chain back buffer single-sampled and renders the scene into separate 4-sample color and depth buffers. Multiple coverage samples along triangle edges are used to smooth jagged boundaries.
 
 At the end of each frame, `Graphics::EndFrame()` resolves the multisampled color buffer into the back buffer with `ResolveSubresource`, then presents that back buffer. If the device does not support 4x MSAA for both formats, the renderer falls back to single-sample buffers. The `Present(1, 0)` call separately enables vertical-sync waiting; it is not the MSAA resolve step.
+
+Press `Esc` to open the game menu. Choose **Settings** to turn 4x MSAA on or off; the checkbox is disabled when the graphics device does not support it. In Settings, press `Esc` to return to the menu. From the menu, press `Esc` or choose **Resume** to return to the game. Use **Quit** to close the game.

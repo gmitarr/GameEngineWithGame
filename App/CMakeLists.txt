@@ -8,6 +8,7 @@ add_definitions(-DUNICODE -D_UNICODE)
 add_library(App SHARED
 
     game/App.cpp
+    game/GameMenu.cpp
 )
 
 target_include_directories(App PUBLIC
