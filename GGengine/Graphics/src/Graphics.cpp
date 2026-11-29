@@ -5,6 +5,7 @@ namespace GGengine
 {
 
     // Graphics Object Constructor
+    // Gets called once during the initialization of the Graphics object
     Graphics::Graphics(HWND hWnd, Window *window)
     {
         HRESULT hr;
@@ -32,11 +33,17 @@ namespace GGengine
         sd.SwapEffect = DXGI_SWAP_EFFECT_DISCARD;
         sd.Flags = 0;
 
+    #ifdef _DEBUG
+        constexpr UINT deviceFlags = D3D11_CREATE_DEVICE_DEBUG;
+    #else
+        constexpr UINT deviceFlags = 0u;
+    #endif
+
         hresult = D3D11CreateDeviceAndSwapChain(
             nullptr,
             D3D_DRIVER_TYPE_HARDWARE,
             nullptr,
-            D3D11_CREATE_DEVICE_DEBUG,
+            deviceFlags,
             nullptr,
             0,
             D3D11_SDK_VERSION,
@@ -179,9 +186,11 @@ namespace GGengine
         viewport.TopLeftY = 0;
         m_pContext->RSSetViewports(1u, &viewport);
     }
-
+/****************************************************************************************** */
     // Destructor
     Graphics::~Graphics() = default;
+
+/****************************************************************************************** */
 
     void Graphics::EndFrame()
     {
@@ -194,6 +203,7 @@ namespace GGengine
         HRESULT hresult = m_pSwap->Present(0u, 0u);
         CHECK_HRESULT(hresult, L"Failed to present frame");
     }
+/****************************************************************************************** */
 
     VOID Graphics::ClearBuffer(float red, float green, float blue) noexcept
     {
@@ -207,6 +217,7 @@ namespace GGengine
             : m_pDepthStencilView.Get();
         m_pContext->ClearDepthStencilView(depthTarget, D3D11_CLEAR_DEPTH, 1.0f, 0u);
     }
+/****************************************************************************************** */
 
     bool Graphics::SetAntiAliasingEnabled(bool enabled) noexcept
     {
@@ -226,32 +237,38 @@ namespace GGengine
         m_pContext->OMSetRenderTargets(1u, &renderTarget, depthTarget);
         return true;
     }
+/****************************************************************************************** */
 
     bool Graphics::IsAntiAliasingEnabled() const noexcept
     {
         return m_antiAliasingEnabled;
     }
+/****************************************************************************************** */
 
     bool Graphics::IsAntiAliasingSupported() const noexcept
     {
         return m_sampleCount > 1u;
     }
+/****************************************************************************************** */
 
 
     VOID Graphics::SetProjection(DirectX::FXMMATRIX projection) noexcept
     {
         m_projection = projection;
     }
+/****************************************************************************************** */
 
     DirectX::XMMATRIX Graphics::GetProjection() const noexcept
     {
         return m_projection;
     }
+/****************************************************************************************** */
 
     VOID Graphics::SetView(DirectX::FXMMATRIX view) noexcept
     {
         m_view = view;
     }
+/****************************************************************************************** */
 
     DirectX::XMMATRIX Graphics::GetView() const noexcept
     {
