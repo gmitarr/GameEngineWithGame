@@ -49,6 +49,7 @@ namespace App
         // Objects to be drawn
         std::unique_ptr<GGengine::Hypercraft> m_hypercraft;
         std::unique_ptr<GGengine::Mesh> m_house;
+        std::unique_ptr<GGengine::Mesh> m_house2;
         std::unique_ptr<GGengine::Plane> m_plane;
         std::unique_ptr<GGengine::Mesh> m_sky;
         std::unique_ptr<GGengine::Camera> m_camera;

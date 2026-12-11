@@ -234,6 +234,9 @@ namespace GGengine
                             vertex.texcoord[1] = activeMaterial == "Barrel"
                                                      ? 1.0f - texcoords[texcoordIndex][1]
                                                      : texcoords[texcoordIndex][1];
+                            // vertex.texcoord[1] = texcoords[texcoordIndex][1]; // was this before 
+                            // so basically if barrel true then 1.0f - texcoord[1], otherwise keep it as is.
+
                         }
                         if (normalIndex >= 0)
                         {
@@ -332,6 +335,7 @@ namespace GGengine
         m_scale = scale;
     }
 
+    // probably most important method as it calculates the final transformation 
     DirectX::XMMATRIX Mesh::GetTransformXM() const noexcept
     {
         return DirectX::XMMatrixScaling(m_scale.x, m_scale.y, m_scale.z) *
