@@ -15,6 +15,8 @@
 #include "Topology.h"
 #include "TransformCbuf.h"
 
+#include <cmath>
+
 namespace GGengine 
 {
     Hypercraft::Hypercraft(Graphics &graphics, Window& window)
@@ -86,14 +88,13 @@ namespace GGengine
     AddBind(std::make_unique<TransformCbuf>(graphics, *this));
 }
 
-VOID Hypercraft::Update() noexcept
+VOID Hypercraft::Update(float deltaTime) noexcept
 {
     const auto mousePosition = m_window.GetMousePosition();
     if (!m_hasLastMousePosition)
     {
         m_lastMousePosition = *mousePosition;
         m_hasLastMousePosition = true;
-        return;
     }
 
     const LONG deltaX = mousePosition->x - m_lastMousePosition.x;
@@ -115,6 +116,23 @@ VOID Hypercraft::Update() noexcept
     if (m_depth < 5.0f) m_depth = 5.0f;
     if (m_depth > 35.0f) m_depth = 35.0f;
 
+    float forwardInput = (GetAsyncKeyState('W') & 0x8000) ? 1.0f : 0.0f;
+    forwardInput -= (GetAsyncKeyState('S') & 0x8000) ? 1.0f : 0.0f;
+    float strafeInput = (GetAsyncKeyState('D') & 0x8000) ? 1.0f : 0.0f;
+    strafeInput -= (GetAsyncKeyState('A') & 0x8000) ? 1.0f : 0.0f;
+
+    const float inputLength = std::sqrt(forwardInput * forwardInput + strafeInput * strafeInput);
+    if (inputLength > 1.0f)
+    {
+        forwardInput /= inputLength;
+        strafeInput /= inputLength;
+    }
+
+    constexpr float movementSpeed = 12.0f;
+    const float movement = movementSpeed * deltaTime;
+    const float yaw = m_rotation.y;
+    m_position.x += (forwardInput * sinf(yaw) + strafeInput * cosf(yaw)) * movement;
+    m_position.z += (forwardInput * cosf(yaw) - strafeInput * sinf(yaw)) * movement;
 
     m_lastMousePosition = *mousePosition;
 }
@@ -123,6 +141,11 @@ DirectX::XMMATRIX Hypercraft::GetTransformXM() const noexcept
 {
     return
     DirectX::XMMatrixRotationRollPitchYaw(m_rotation.x, m_rotation.y, m_rotation.z) *
-    DirectX::XMMatrixTranslation(0.0f, 0.0f, m_depth);
+    DirectX::XMMatrixTranslation(m_position.x, m_position.y, m_position.z + m_depth);
+}
+
+DirectX::XMFLOAT3 Hypercraft::GetPosition() const noexcept
+{
+    return {m_position.x, m_position.y, m_position.z + m_depth};
 }
 }

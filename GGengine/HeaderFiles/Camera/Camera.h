@@ -13,6 +13,7 @@ namespace GGengine
         Camera(Window& window) noexcept;
 
         void Update(float deltaTime) noexcept;
+        void Follow(const DirectX::XMFLOAT3& targetPosition, float targetYaw) noexcept;
         DirectX::XMMATRIX GetViewMatrix() const noexcept;
 
     private:
@@ -22,5 +23,8 @@ namespace GGengine
         float m_pitch = 0.0f;
         POINT m_lastMousePosition = {};
         bool m_hasLastMousePosition = false;
+        DirectX::XMFLOAT3 m_followTarget = {};
+        float m_followYaw = 0.0f;
+        bool m_isFollowing = false;
     };
 }

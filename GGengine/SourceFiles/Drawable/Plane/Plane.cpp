@@ -27,10 +27,14 @@ namespace GGengine
         const float halfSize = size * 0.5f;
         const Vertex vertices[] =
         {
+            // increasing them makes the tiles smaller why?
+            // Because the sampler wraps UVs: going from 0..1 to 0..20 repeats the texture 20 times across the plane. 
+            // More repeats means each copy covers less world space, 
+            // so the tiles look smaller. Use a smaller range, like 0..4, for larger tiles.
             {{-halfSize, 0.0f, -halfSize}, {0.0f, 0.0f}, {0.0f, 1.0f, 0.0f}},
-            {{ halfSize, 0.0f, -halfSize}, {1.0f, 0.0f}, {0.0f, 1.0f, 0.0f}},
-            {{-halfSize, 0.0f,  halfSize}, {0.0f, 1.0f}, {0.0f, 1.0f, 0.0f}},
-            {{ halfSize, 0.0f,  halfSize}, {1.0f, 1.0f}, {0.0f, 1.0f, 0.0f}},
+            {{ halfSize, 0.0f, -halfSize}, {20.0f, 0.0f}, {0.0f, 1.0f, 0.0f}},
+            {{-halfSize, 0.0f,  halfSize}, {0.0f, 20.0f}, {0.0f, 1.0f, 0.0f}},
+            {{ halfSize, 0.0f,  halfSize}, {20.0f, 20.0f}, {0.0f, 1.0f, 0.0f}},
         };
 
         const std::vector<Vertex> vertexList(std::begin(vertices), std::end(vertices));

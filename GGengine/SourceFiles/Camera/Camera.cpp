@@ -56,8 +56,32 @@ namespace GGengine
         DirectX::XMStoreFloat3(&m_position, position);
     }
 
+    void Camera::Follow(const DirectX::XMFLOAT3& targetPosition, float targetYaw) noexcept
+    {
+        m_followTarget = targetPosition;
+        m_followYaw = targetYaw;
+        m_isFollowing = true;
+    }
+
     DirectX::XMMATRIX Camera::GetViewMatrix() const noexcept
     {
+        if (m_isFollowing)
+        {
+            constexpr float followDistance = 14.0f;
+            const DirectX::XMVECTOR cameraPosition = DirectX::XMVectorSet(
+                m_followTarget.x - sinf(m_followYaw) * followDistance,
+                m_followTarget.y + 6.0f,
+                m_followTarget.z - cosf(m_followYaw) * followDistance,
+                1.0f);
+            const DirectX::XMVECTOR target = DirectX::XMVectorSet(
+                m_followTarget.x, m_followTarget.y + 1.5f, m_followTarget.z, 1.0f);
+
+            return DirectX::XMMatrixLookAtLH(
+                cameraPosition,
+                target,
+                DirectX::XMVectorSet(0.0f, 1.0f, 0.0f, 0.0f));
+        }
+
         const float cosPitch = cosf(m_pitch);
         const DirectX::XMVECTOR forward = DirectX::XMVector3Normalize(DirectX::XMVectorSet(
             sinf(m_yaw) * cosPitch,
