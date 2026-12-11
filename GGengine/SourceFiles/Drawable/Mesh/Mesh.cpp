@@ -231,7 +231,9 @@ namespace GGengine
                         if (texcoordIndex >= 0)
                         {
                             vertex.texcoord[0] = texcoords[texcoordIndex][0];
-                            vertex.texcoord[1] = texcoords[texcoordIndex][1];
+                            vertex.texcoord[1] = activeMaterial == "Barrel"
+                                                     ? 1.0f - texcoords[texcoordIndex][1]
+                                                     : texcoords[texcoordIndex][1];
                         }
                         if (normalIndex >= 0)
                         {

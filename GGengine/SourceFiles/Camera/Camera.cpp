@@ -20,7 +20,7 @@ namespace GGengine
         {
             const float sensitivity = 0.005f;
             m_yaw += (mousePosition->x - m_lastMousePosition.x) * sensitivity;
-            m_pitch += (mousePosition->y - m_lastMousePosition.y) * sensitivity;
+            m_pitch -= (mousePosition->y - m_lastMousePosition.y) * sensitivity;
 
             constexpr float pitchLimit = 1.5533430342749532f;
             m_pitch = DirectX::XMMin(pitchLimit, DirectX::XMMax(-pitchLimit, m_pitch));
