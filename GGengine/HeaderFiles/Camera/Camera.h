@@ -15,6 +15,9 @@ namespace GGengine
         void Update(float deltaTime) noexcept;
         void Follow(const DirectX::XMFLOAT3& targetPosition, float targetYaw) noexcept;
         DirectX::XMMATRIX GetViewMatrix() const noexcept;
+        DirectX::XMFLOAT3 GetPosition() const noexcept { return m_position; }
+        float GetYaw() const noexcept { return m_yaw; }
+        float GetPitch() const noexcept { return m_pitch; }
 
     private:
         Window& m_window;

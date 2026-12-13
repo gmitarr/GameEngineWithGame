@@ -33,6 +33,7 @@ namespace GGengine
         Hypercraft(Graphics&, Window&);
 
         VOID Update(float deltaTime) noexcept;
+        void SetPose(const DirectX::XMFLOAT3& position, float pitch, float yaw) noexcept;
         DirectX::XMMATRIX GetTransformXM() const noexcept override;
         DirectX::XMFLOAT3 GetPosition() const noexcept;
         float GetYaw() const noexcept { return m_rotation.y; }

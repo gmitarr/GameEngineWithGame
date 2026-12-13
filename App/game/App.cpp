@@ -68,7 +68,10 @@ namespace App
         m_escapeKeyWasDown = escapeKeyDown;
 
         if (!m_menu->IsVisible())
-            m_hypercraft->Update(dt);
+        {
+            m_camera->Update(dt);
+        }
+        m_hypercraft->SetPose(m_camera->GetPosition(), m_camera->GetPitch(), m_camera->GetYaw());
         m_camera->Follow(m_hypercraft->GetPosition(), m_hypercraft->GetYaw());
         m_graphics.SetView(m_camera->GetViewMatrix());
         m_graphics.ClearBuffer(0.35f, 0.65f, 0.95f);
@@ -78,7 +81,6 @@ namespace App
         //     b->Update(dt);
         //     b->Draw(m_graphics);
         // }
-        m_hypercraft->Update(dt);
         m_hypercraft->Draw(m_graphics);
         m_sky->Draw(m_graphics);
         m_plane->Draw(m_graphics);

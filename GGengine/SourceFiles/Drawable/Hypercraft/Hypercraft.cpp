@@ -137,9 +137,16 @@ VOID Hypercraft::Update(float deltaTime) noexcept
     m_lastMousePosition = *mousePosition;
 }
 
+void Hypercraft::SetPose(const DirectX::XMFLOAT3& position, float pitch, float yaw) noexcept
+{
+    m_position = {position.x, position.y, position.z - m_depth};
+    m_rotation = {-pitch, yaw, 0.0f};
+}
+
 DirectX::XMMATRIX Hypercraft::GetTransformXM() const noexcept
 {
     return
+    DirectX::XMMatrixScaling(0.25f, 0.25f, 0.25f) *
     DirectX::XMMatrixRotationRollPitchYaw(m_rotation.x, m_rotation.y, m_rotation.z) *
     DirectX::XMMatrixTranslation(m_position.x, m_position.y, m_position.z + m_depth);
 }
