@@ -3,6 +3,10 @@
 #include "IDrawable.h"
 #include <vector>
 
+/* You can’t create a ColliderOutline directly. 
+   It inherits the pure virtual GetTransformXM() from IDrawable, making it an abstract class.
+   BoxColliderOutline and SphereColliderOutline each implement that method, so you can create those. 
+   You can also use a ColliderOutline pointer or reference to refer to either one and call its GetTransformXM() or Draw() through it.*/
 namespace GGengine
 {
     class GGENGINE_API ColliderOutline : public IDrawable
@@ -37,3 +41,4 @@ namespace GGengine
         float m_radius;
     };
 }
+

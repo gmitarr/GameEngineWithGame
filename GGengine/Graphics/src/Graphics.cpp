@@ -200,7 +200,7 @@ namespace GGengine
                 m_pBackBuffer.Get(), 0u, m_pMultisampledColor.Get(), 0u,
                 DXGI_FORMAT_B8G8R8A8_UNORM);
         }
-        HRESULT hresult = m_pSwap->Present(0u, 0u);
+        HRESULT hresult = m_pSwap->Present(m_vSyncEnabled ? 1u : 0u, 0u);
         CHECK_HRESULT(hresult, L"Failed to present frame");
     }
 /****************************************************************************************** */
@@ -218,6 +218,16 @@ namespace GGengine
         m_pContext->ClearDepthStencilView(depthTarget, D3D11_CLEAR_DEPTH, 1.0f, 0u);
     }
 /****************************************************************************************** */
+
+    void Graphics::SetVSyncEnabled(bool enabled) noexcept
+    {
+        m_vSyncEnabled = enabled;
+    }
+
+    bool Graphics::IsVSyncEnabled() const noexcept
+    {
+        return m_vSyncEnabled;
+    }
 
     bool Graphics::SetAntiAliasingEnabled(bool enabled) noexcept
     {

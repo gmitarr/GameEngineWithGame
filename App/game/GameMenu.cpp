@@ -79,11 +79,14 @@ namespace App
         m_antiAliasingCheckBox = makeControl(
             L"BUTTON", L"4x Multisample Anti-Aliasing", BS_AUTOCHECKBOX,
             55, 82, 280, 30, AntiAliasingCheckBox);
-        m_settingsStatus = makeControl(L"STATIC", L"Changes apply immediately.", SS_LEFT, 55, 122, 280, 25, 0);
-        m_backButton = makeControl(L"BUTTON", L"Back", BS_DEFPUSHBUTTON, 85, 178, 220, 34, BackButton);
+        m_vSyncCheckBox = makeControl(
+            L"BUTTON", L"Vertical Sync (VSync)", BS_AUTOCHECKBOX,
+            55, 112, 280, 30, VSyncCheckBox);
+        m_settingsStatus = makeControl(L"STATIC", L"Changes apply immediately.", SS_LEFT, 55, 146, 280, 25, 0);
+        m_backButton = makeControl(L"BUTTON", L"Back", BS_DEFPUSHBUTTON, 85, 181, 220, 34, BackButton);
 
         if (!m_mainTitle || !m_resumeButton || !m_settingsButton || !m_quitButton ||
-            !m_settingsTitle || !m_antiAliasingCheckBox || !m_settingsStatus || !m_backButton)
+            !m_settingsTitle || !m_antiAliasingCheckBox || !m_vSyncCheckBox || !m_settingsStatus || !m_backButton)
         {
             throw std::runtime_error("Failed to create pause menu controls");
         }
@@ -128,6 +131,7 @@ namespace App
         ShowWindow(m_quitButton, showMain ? SW_SHOW : SW_HIDE);
         ShowWindow(m_settingsTitle, showMain ? SW_HIDE : SW_SHOW);
         ShowWindow(m_antiAliasingCheckBox, showMain ? SW_HIDE : SW_SHOW);
+        ShowWindow(m_vSyncCheckBox, showMain ? SW_HIDE : SW_SHOW);
         ShowWindow(m_settingsStatus, showMain ? SW_HIDE : SW_SHOW);
         ShowWindow(m_backButton, showMain ? SW_HIDE : SW_SHOW);
 
@@ -136,11 +140,13 @@ namespace App
             const bool supported = m_graphics.IsAntiAliasingSupported();
             SendMessageW(m_antiAliasingCheckBox, BM_SETCHECK,
                          m_graphics.IsAntiAliasingEnabled() ? BST_CHECKED : BST_UNCHECKED, 0);
+            SendMessageW(m_vSyncCheckBox, BM_SETCHECK,
+                         m_graphics.IsVSyncEnabled() ? BST_CHECKED : BST_UNCHECKED, 0);
             EnableWindow(m_antiAliasingCheckBox, supported);
             SetWindowTextW(m_settingsStatus, supported
                 ? L"Changes apply immediately."
                 : L"4x MSAA is not supported on this device.");
-            SetFocus(m_antiAliasingCheckBox);
+            SetFocus(supported ? m_antiAliasingCheckBox : m_vSyncCheckBox);
         }
     }
 
@@ -189,6 +195,12 @@ namespace App
                 const bool enabled = SendMessageW(m_antiAliasingCheckBox, BM_GETCHECK, 0, 0) == BST_CHECKED;
                 if (!m_graphics.SetAntiAliasingEnabled(enabled))
                     ShowPage(Page::Settings);
+                return 0;
+            }
+            case VSyncCheckBox:
+            {
+                const bool enabled = SendMessageW(m_vSyncCheckBox, BM_GETCHECK, 0, 0) == BST_CHECKED;
+                m_graphics.SetVSyncEnabled(enabled);
                 return 0;
             }
             }

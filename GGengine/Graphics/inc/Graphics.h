@@ -103,6 +103,8 @@ namespace GGengine
 		bool SetAntiAliasingEnabled(bool enabled) noexcept;
 		bool IsAntiAliasingEnabled() const noexcept;
 		bool IsAntiAliasingSupported() const noexcept;
+		void SetVSyncEnabled(bool enabled) noexcept;
+		bool IsVSyncEnabled() const noexcept;
 
 		// Exercises
 		VOID DrawTestTriangle(float offset1, float offset2, float offset3);
@@ -150,6 +152,7 @@ namespace GGengine
 		UINT m_sampleCount = 1u;
 		UINT m_sampleQuality = 0u;
 		bool m_antiAliasingEnabled = false;
+		bool m_vSyncEnabled = true;
 		HWND m_hWnd;
 		Window *m_MainWindow;
 	};

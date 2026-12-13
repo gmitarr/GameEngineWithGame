@@ -31,7 +31,8 @@ namespace App
             SettingsButton = 1002,
             QuitButton = 1003,
             AntiAliasingCheckBox = 2001,
-            BackButton = 2002
+            BackButton = 2002,
+            VSyncCheckBox = 2003
         };
 
         static LRESULT CALLBACK WindowProc(HWND hwnd, UINT message, WPARAM wParam, LPARAM lParam);
@@ -48,6 +49,7 @@ namespace App
         HWND m_quitButton = nullptr;
         HWND m_settingsTitle = nullptr;
         HWND m_antiAliasingCheckBox = nullptr;
+        HWND m_vSyncCheckBox = nullptr;
         HWND m_settingsStatus = nullptr;
         HWND m_backButton = nullptr;
         GGengine::Graphics& m_graphics;
