@@ -16,6 +16,7 @@ namespace GGengine
     }
 
     Plane::Plane(Graphics& graphics, float size, const std::wstring& texturePath)
+        : m_halfSize(size * 0.5f)
     {
         struct Vertex
         {
@@ -24,7 +25,7 @@ namespace GGengine
             float normal[3];
         };
 
-        const float halfSize = size * 0.5f;
+        const float halfSize = m_halfSize;
         const Vertex vertices[] =
         {
             // increasing them makes the tiles smaller why?

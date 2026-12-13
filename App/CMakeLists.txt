@@ -27,4 +27,4 @@ target_include_directories(App PUBLIC
 target_link_libraries(App GGengine d3d11 d3dcompiler)
 
 # Define DLL-specific macros for Windows in the library
-target_compile_definitions(App PRIVATE BUILD_DLL)
+target_compile_definitions(App PRIVATE BUILD_APP_DLL)

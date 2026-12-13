@@ -1,5 +1,15 @@
 
 #include "App.hpp"
+#include "Collision.h"
+#include "ColliderOutline.h"
+
+namespace
+{
+    constexpr DirectX::XMFLOAT3 houseCenter = {0.8228855f, 1.806991f, -0.3031435f};
+    constexpr DirectX::XMFLOAT3 houseHalfSize = {3.2351715f, 1.829903f, 2.4692525f};
+    constexpr float craftRadius = 3.0f;
+
+}
 
 namespace App
 {
@@ -27,6 +37,9 @@ namespace App
         m_house2 = std::make_unique<GGengine::Mesh>(m_graphics, L"Assets/Meshes/house.obj", L"", m_lighting.Sunlight());
         m_house->SetTransform({10.0f, -3.477088f, 25.0f}, {0.0f, 0.0f, 0.0f}, {1.0f, 1.0f, 1.0f});
         m_house2->SetTransform({0.0f, -3.477088f, 20.0f}, {0.0f, DirectX::XM_PIDIV4, 0.0f}, {1.0f, 1.0f, 1.0f});
+        m_houseColliderOutline = std::make_unique<GGengine::BoxColliderOutline>(m_graphics, *m_house, houseCenter, houseHalfSize);
+        m_house2ColliderOutline = std::make_unique<GGengine::BoxColliderOutline>(m_graphics, *m_house2, houseCenter, houseHalfSize);
+        m_hypercraftColliderOutline = std::make_unique<GGengine::SphereColliderOutline>(m_graphics, *m_hypercraft, craftRadius);
         m_plane = std::make_unique<GGengine::Plane>(m_graphics, 200.0f, L"Assets/Textures/ground.jpg");
         m_sky = std::make_unique<GGengine::Mesh>(m_graphics, L"Assets/Meshes/sphere_hq.obj",
                                                  L"Assets/Textures/sky.jpg", D3D11_CULL_NONE, m_lighting.UnlitSky());
@@ -70,9 +83,18 @@ namespace App
         if (!m_menu->IsVisible())
         {
             m_camera->Update(dt);
+            auto position = m_camera->GetPosition();
+            GGengine::ResolveSphereBoxCollision(position, craftRadius, houseCenter, houseHalfSize,
+                                                m_house->GetTransformXM());
+            GGengine::ResolveSphereBoxCollision(position, craftRadius, houseCenter, houseHalfSize,
+                                                m_house2->GetTransformXM());
+            GGengine::ResolveSphereGroundCollision(position, craftRadius,
+                                                  m_plane->GetHeight(), m_plane->GetHalfSize());
+            m_camera->SetPosition(position);
         }
-        m_hypercraft->SetPose(m_camera->GetPosition(), m_camera->GetPitch(), m_camera->GetYaw());
-        m_camera->Follow(m_hypercraft->GetPosition(), m_hypercraft->GetYaw());
+        // Following the hypercraft
+        // m_hypercraft->SetPose(m_camera->GetPosition(), m_camera->GetPitch(), m_camera->GetYaw());
+        // m_camera->Follow(m_hypercraft->GetPosition(), m_hypercraft->GetYaw());
         m_graphics.SetView(m_camera->GetViewMatrix());
         m_graphics.ClearBuffer(0.35f, 0.65f, 0.95f);
 
@@ -86,6 +108,9 @@ namespace App
         m_plane->Draw(m_graphics);
         m_house->Draw(m_graphics);
         m_house2->Draw(m_graphics);
+        m_houseColliderOutline->Draw(m_graphics);
+        m_house2ColliderOutline->Draw(m_graphics);
+        m_hypercraftColliderOutline->Draw(m_graphics);
         m_graphics.EndFrame();
     }
 

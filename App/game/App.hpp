@@ -25,6 +25,11 @@
 #include "GameMenu.h"
 #include <chrono>
 
+#ifdef BUILD_APP_DLL
+    #define APP_API __declspec(dllexport)
+#else
+    #define APP_API __declspec(dllimport)
+#endif
 
 /* NAMESPACES *************************************************************************************/
 
@@ -39,7 +44,7 @@
 
 namespace App
 {
-    class GGENGINE_API Game
+    class APP_API Game
     {
         private:
         Window& m_window;
@@ -50,6 +55,9 @@ namespace App
         std::unique_ptr<GGengine::Hypercraft> m_hypercraft;
         std::unique_ptr<GGengine::Mesh> m_house;
         std::unique_ptr<GGengine::Mesh> m_house2;
+        std::unique_ptr<GGengine::IDrawable> m_houseColliderOutline;
+        std::unique_ptr<GGengine::IDrawable> m_house2ColliderOutline;
+        std::unique_ptr<GGengine::IDrawable> m_hypercraftColliderOutline;
         std::unique_ptr<GGengine::Plane> m_plane;
         std::unique_ptr<GGengine::Mesh> m_sky;
         std::unique_ptr<GGengine::Camera> m_camera;

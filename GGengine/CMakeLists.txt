@@ -12,6 +12,8 @@ add_definitions(-DUNICODE -D_UNICODE)
 add_library(GGengine SHARED
     Window/Window.cpp
     SourceFiles/Camera/Camera.cpp
+    SourceFiles/Collision/Collision.cpp
+    SourceFiles/Collision/ColliderOutline.cpp
     Graphics/src/Graphics.cpp
     Graphics/src/Exercises/DrawTestCube.cpp
     Graphics/src/Exercises/DrawTestHexagon.cpp
@@ -41,6 +43,7 @@ message(NOTICE "Including directories")
 target_include_directories(GGengine PUBLIC
     Window
     HeaderFiles/Camera
+    HeaderFiles/Collision
     pch
     Graphics/inc
     ErrorHandler
