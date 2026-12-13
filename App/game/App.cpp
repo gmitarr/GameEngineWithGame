@@ -8,6 +8,7 @@ namespace
     constexpr DirectX::XMFLOAT3 houseCenter = {0.8228855f, 1.806991f, -0.3031435f};
     constexpr DirectX::XMFLOAT3 houseHalfSize = {3.2351715f, 1.829903f, 2.4692525f};
     constexpr float craftRadius = 3.0f;
+    constexpr float cameraRadius = 0.05f;
 
 }
 
@@ -84,11 +85,13 @@ namespace App
         {
             m_camera->Update(dt);
             auto position = m_camera->GetPosition();
-            GGengine::ResolveSphereBoxCollision(position, craftRadius, houseCenter, houseHalfSize,
+            GGengine::ResolveSphereBoxCollision(position, cameraRadius, houseCenter, houseHalfSize,
                                                 m_house->GetTransformXM());
-            GGengine::ResolveSphereBoxCollision(position, craftRadius, houseCenter, houseHalfSize,
+            GGengine::ResolveSphereBoxCollision(position, cameraRadius, houseCenter, houseHalfSize,
                                                 m_house2->GetTransformXM());
-            GGengine::ResolveSphereGroundCollision(position, craftRadius,
+            GGengine::ResolveSphereGroundCollision(position, cameraRadius,
+                                                  m_plane->GetHeight(), m_plane->GetHalfSize());
+            GGengine::ResolveSphereGroundCollision(position, cameraRadius,
                                                   m_plane->GetHeight(), m_plane->GetHalfSize());
             m_camera->SetPosition(position);
         }
