@@ -5,8 +5,6 @@
 
 namespace
 {
-    constexpr DirectX::XMFLOAT3 houseCenter = {0.8228855f, 1.806991f, -0.3031435f};
-    constexpr DirectX::XMFLOAT3 houseHalfSize = {3.2351715f, 1.829903f, 2.4692525f};
     constexpr float craftRadius = 3.0f;
     constexpr float cameraRadius = 0.05f;
 
@@ -38,8 +36,10 @@ namespace App
         m_house2 = std::make_unique<GGengine::Mesh>(m_graphics, L"Assets/Meshes/house.obj", L"", m_lighting.Sunlight());
         m_house->SetTransform({10.0f, -3.477088f, 25.0f}, {0.0f, 0.0f, 0.0f}, {1.0f, 1.0f, 1.0f});
         m_house2->SetTransform({0.0f, -3.477088f, 20.0f}, {0.0f, DirectX::XM_PIDIV4, 0.0f}, {1.0f, 1.0f, 1.0f});
-        m_houseColliderOutline = std::make_unique<GGengine::BoxColliderOutline>(m_graphics, *m_house, houseCenter, houseHalfSize);
-        m_house2ColliderOutline = std::make_unique<GGengine::BoxColliderOutline>(m_graphics, *m_house2, houseCenter, houseHalfSize);
+        const auto& houseBounds = m_house->GetLocalBounds();
+        const auto& house2Bounds = m_house2->GetLocalBounds();
+        m_houseColliderOutline = std::make_unique<GGengine::BoxColliderOutline>(m_graphics, *m_house, houseBounds.center, houseBounds.halfSize);
+        m_house2ColliderOutline = std::make_unique<GGengine::BoxColliderOutline>(m_graphics, *m_house2, house2Bounds.center, house2Bounds.halfSize);
         m_hypercraftColliderOutline = std::make_unique<GGengine::SphereColliderOutline>(m_graphics, *m_hypercraft, craftRadius);
         m_plane = std::make_unique<GGengine::Plane>(m_graphics, 200.0f, L"Assets/Textures/ground.jpg");
         m_sky = std::make_unique<GGengine::Mesh>(m_graphics, L"Assets/Meshes/sphere_hq.obj",
@@ -85,9 +85,11 @@ namespace App
         {
             m_camera->Update(dt);
             auto position = m_camera->GetPosition();
-            GGengine::ResolveSphereBoxCollision(position, cameraRadius, houseCenter, houseHalfSize,
+            const auto& houseBounds = m_house->GetLocalBounds();
+            const auto& house2Bounds = m_house2->GetLocalBounds();
+            GGengine::ResolveSphereBoxCollision(position, cameraRadius, houseBounds.center, houseBounds.halfSize,
                                                 m_house->GetTransformXM());
-            GGengine::ResolveSphereBoxCollision(position, cameraRadius, houseCenter, houseHalfSize,
+            GGengine::ResolveSphereBoxCollision(position, cameraRadius, house2Bounds.center, house2Bounds.halfSize,
                                                 m_house2->GetTransformXM());
             GGengine::ResolveSphereGroundCollision(position, cameraRadius,
                                                   m_plane->GetHeight(), m_plane->GetHalfSize());

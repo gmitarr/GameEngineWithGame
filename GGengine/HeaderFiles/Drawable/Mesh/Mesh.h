@@ -13,6 +13,12 @@ namespace GGengine
         DirectX::XMFLOAT4 colorIntensity;
     };
 
+    struct MeshBounds
+    {
+        DirectX::XMFLOAT3 center;
+        DirectX::XMFLOAT3 halfSize;
+    };
+
     class GGENGINE_API Mesh : public IDrawable
     {
     public:
@@ -32,6 +38,7 @@ namespace GGengine
                           const DirectX::XMFLOAT3& scale) noexcept;
 
         DirectX::XMMATRIX GetTransformXM() const noexcept override;
+        const MeshBounds& GetLocalBounds() const noexcept { return m_localBounds; }
 
     private:
         struct MaterialBatch
@@ -42,6 +49,7 @@ namespace GGengine
         };
 
         std::vector<MaterialBatch> m_materialBatches;
+        MeshBounds m_localBounds{};
         DirectX::XMFLOAT3 m_position = {0.0f, 0.0f, 20.0f};
         DirectX::XMFLOAT3 m_rotation = {0.0f, 0.0f, 0.0f};
         DirectX::XMFLOAT3 m_scale = {1.0f, 1.0f, 1.0f};

@@ -21,6 +21,18 @@ The upstream high-resolution sphere OBJ references `sphere2.mtl`, while the subm
 TO DO:
 1. clang einbauen
 
+## Vulkan Triangle Example
+
+The optional standalone triangle uses Vulkan directly and does not change the DirectX game renderer. Install the [Vulkan SDK](https://vulkan.lunarg.com/sdk/home), including either `glslc` or `glslangValidator`, and use CMake 3.21 or newer. Open a new terminal after installing the SDK so `VULKAN_SDK` is available.
+
+```powershell
+cmake -S . -B build-vulkan -A x64 -DBUILD_VULKAN_EXAMPLE=ON
+cmake --build build-vulkan --config Debug --target VulkanTriangle
+.\build-vulkan\Examples\VulkanTriangle\Debug\VulkanTriangle.exe
+```
+
+The example creates a separate Win32 window, Vulkan device and swapchain, and draws a triangle using GLSL shaders compiled to SPIR-V. The regular game build does not require the Vulkan SDK.
+
 
 # DOCUMENTATION
 ## From Boxes to Textured Meshes

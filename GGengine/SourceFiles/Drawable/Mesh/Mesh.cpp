@@ -260,6 +260,21 @@ namespace GGengine
         if (vertices.empty() || !hasTriangles)
             throw std::runtime_error("OBJ mesh contains no renderable triangles: " + meshPath.string());
 
+        DirectX::XMVECTOR minimum = DirectX::XMVectorSet(
+            vertices.front().position[0], vertices.front().position[1], vertices.front().position[2], 0.0f);
+        DirectX::XMVECTOR maximum = minimum;
+        for (const auto& vertex : vertices)
+        {
+            const DirectX::XMVECTOR position = DirectX::XMVectorSet(
+                vertex.position[0], vertex.position[1], vertex.position[2], 0.0f);
+            minimum = DirectX::XMVectorMin(minimum, position);
+            maximum = DirectX::XMVectorMax(maximum, position);
+        }
+        DirectX::XMStoreFloat3(&m_localBounds.center,
+                               DirectX::XMVectorScale(DirectX::XMVectorAdd(minimum, maximum), 0.5f));
+        DirectX::XMStoreFloat3(&m_localBounds.halfSize,
+                               DirectX::XMVectorScale(DirectX::XMVectorSubtract(maximum, minimum), 0.5f));
+
         AddBind(std::make_unique<VertexBuffer>(graphics, vertices));
 
         bool hasTextures = !texturePath.empty();

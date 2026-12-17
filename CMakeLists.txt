@@ -5,6 +5,11 @@ message(NOTICE "MAIN PROJECT CMAKE FILE STARTING")
 
 add_definitions(-DUNICODE -D_UNICODE)
 
+option(BUILD_VULKAN_EXAMPLE "Build the standalone Vulkan triangle example" OFF)
+if (BUILD_VULKAN_EXAMPLE)
+    add_subdirectory(Examples/VulkanTriangle)
+endif()
+
 # Set the output directory for executables and DLLs
 # set(CMAKE_RUNTIME_OUTPUT_DIRECTORY ${CMAKE_BINARY_DIR}/Debug)
 
