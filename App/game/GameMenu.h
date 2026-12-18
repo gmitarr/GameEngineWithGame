@@ -1,13 +1,13 @@
 #pragma once
 
-#include "Graphics.h"
+#include "SettingsHandler.h"
 
 namespace App
 {
     class GameMenu
     {
     public:
-        GameMenu(HWND owner, GGengine::Graphics& graphics);
+        GameMenu(HWND owner, SettingsHandler& settings);
         ~GameMenu();
 
         GameMenu(const GameMenu&) = delete;
@@ -32,7 +32,9 @@ namespace App
             QuitButton = 1003,
             AntiAliasingCheckBox = 2001,
             BackButton = 2002,
-            VSyncCheckBox = 2003
+            VSyncCheckBox = 2003,
+            CollisionCheckBox = 2004,
+            ColliderOutlinesCheckBox = 2005
         };
 
         static LRESULT CALLBACK WindowProc(HWND hwnd, UINT message, WPARAM wParam, LPARAM lParam);
@@ -50,9 +52,11 @@ namespace App
         HWND m_settingsTitle = nullptr;
         HWND m_antiAliasingCheckBox = nullptr;
         HWND m_vSyncCheckBox = nullptr;
+        HWND m_collisionCheckBox = nullptr;
+        HWND m_colliderOutlinesCheckBox = nullptr;
         HWND m_settingsStatus = nullptr;
         HWND m_backButton = nullptr;
-        GGengine::Graphics& m_graphics;
+        SettingsHandler& m_settings;
         Page m_page = Page::Main;
     };
 }

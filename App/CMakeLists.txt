@@ -9,6 +9,7 @@ add_library(App SHARED
 
     game/App.cpp
     game/GameMenu.cpp
+    game/SettingsHandler.cpp
 )
 
 target_include_directories(App PUBLIC

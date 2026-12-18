@@ -6,13 +6,13 @@ namespace
 {
     constexpr wchar_t MenuWindowClass[] = L"GameEnginePauseMenu";
     constexpr int MenuWidth = 390;
-    constexpr int MenuHeight = 290;
+    constexpr int MenuHeight = 350;
 }
 
 namespace App
 {
-    GameMenu::GameMenu(HWND owner, GGengine::Graphics& graphics)
-        : m_owner(owner), m_graphics(graphics)
+    GameMenu::GameMenu(HWND owner, SettingsHandler& settings)
+        : m_owner(owner), m_settings(settings)
     {
         HINSTANCE instance = GetModuleHandleW(nullptr);
         WNDCLASSW windowClass = {};
@@ -82,11 +82,18 @@ namespace App
         m_vSyncCheckBox = makeControl(
             L"BUTTON", L"Vertical Sync (VSync)", BS_AUTOCHECKBOX,
             55, 112, 280, 30, VSyncCheckBox);
-        m_settingsStatus = makeControl(L"STATIC", L"Changes apply immediately.", SS_LEFT, 55, 146, 280, 25, 0);
-        m_backButton = makeControl(L"BUTTON", L"Back", BS_DEFPUSHBUTTON, 85, 181, 220, 34, BackButton);
+        m_collisionCheckBox = makeControl(
+            L"BUTTON", L"Collision detection", BS_AUTOCHECKBOX,
+            55, 142, 280, 30, CollisionCheckBox);
+        m_colliderOutlinesCheckBox = makeControl(
+            L"BUTTON", L"Show collider outlines", BS_AUTOCHECKBOX,
+            55, 172, 280, 30, ColliderOutlinesCheckBox);
+        m_settingsStatus = makeControl(L"STATIC", L"Changes apply immediately.", SS_LEFT, 55, 207, 280, 25, 0);
+        m_backButton = makeControl(L"BUTTON", L"Back", BS_DEFPUSHBUTTON, 85, 241, 220, 34, BackButton);
 
         if (!m_mainTitle || !m_resumeButton || !m_settingsButton || !m_quitButton ||
-            !m_settingsTitle || !m_antiAliasingCheckBox || !m_vSyncCheckBox || !m_settingsStatus || !m_backButton)
+            !m_settingsTitle || !m_antiAliasingCheckBox || !m_vSyncCheckBox || !m_collisionCheckBox ||
+            !m_colliderOutlinesCheckBox || !m_settingsStatus || !m_backButton)
         {
             throw std::runtime_error("Failed to create pause menu controls");
         }
@@ -132,16 +139,22 @@ namespace App
         ShowWindow(m_settingsTitle, showMain ? SW_HIDE : SW_SHOW);
         ShowWindow(m_antiAliasingCheckBox, showMain ? SW_HIDE : SW_SHOW);
         ShowWindow(m_vSyncCheckBox, showMain ? SW_HIDE : SW_SHOW);
+        ShowWindow(m_collisionCheckBox, showMain ? SW_HIDE : SW_SHOW);
+        ShowWindow(m_colliderOutlinesCheckBox, showMain ? SW_HIDE : SW_SHOW);
         ShowWindow(m_settingsStatus, showMain ? SW_HIDE : SW_SHOW);
         ShowWindow(m_backButton, showMain ? SW_HIDE : SW_SHOW);
 
         if (!showMain)
         {
-            const bool supported = m_graphics.IsAntiAliasingSupported();
+            const bool supported = m_settings.IsAntiAliasingSupported();
             SendMessageW(m_antiAliasingCheckBox, BM_SETCHECK,
-                         m_graphics.IsAntiAliasingEnabled() ? BST_CHECKED : BST_UNCHECKED, 0);
+                         m_settings.IsAntiAliasingEnabled() ? BST_CHECKED : BST_UNCHECKED, 0);
             SendMessageW(m_vSyncCheckBox, BM_SETCHECK,
-                         m_graphics.IsVSyncEnabled() ? BST_CHECKED : BST_UNCHECKED, 0);
+                         m_settings.IsVSyncEnabled() ? BST_CHECKED : BST_UNCHECKED, 0);
+            SendMessageW(m_collisionCheckBox, BM_SETCHECK,
+                         m_settings.IsCollisionEnabled() ? BST_CHECKED : BST_UNCHECKED, 0);
+            SendMessageW(m_colliderOutlinesCheckBox, BM_SETCHECK,
+                         m_settings.AreColliderOutlinesVisible() ? BST_CHECKED : BST_UNCHECKED, 0);
             EnableWindow(m_antiAliasingCheckBox, supported);
             SetWindowTextW(m_settingsStatus, supported
                 ? L"Changes apply immediately."
@@ -193,16 +206,24 @@ namespace App
             case AntiAliasingCheckBox:
             {
                 const bool enabled = SendMessageW(m_antiAliasingCheckBox, BM_GETCHECK, 0, 0) == BST_CHECKED;
-                if (!m_graphics.SetAntiAliasingEnabled(enabled))
+                if (!m_settings.SetAntiAliasingEnabled(enabled))
                     ShowPage(Page::Settings);
                 return 0;
             }
             case VSyncCheckBox:
             {
                 const bool enabled = SendMessageW(m_vSyncCheckBox, BM_GETCHECK, 0, 0) == BST_CHECKED;
-                m_graphics.SetVSyncEnabled(enabled);
+                m_settings.SetVSyncEnabled(enabled);
                 return 0;
             }
+            case CollisionCheckBox:
+                m_settings.SetCollisionEnabled(
+                    SendMessageW(m_collisionCheckBox, BM_GETCHECK, 0, 0) == BST_CHECKED);
+                return 0;
+            case ColliderOutlinesCheckBox:
+                m_settings.SetColliderOutlinesVisible(
+                    SendMessageW(m_colliderOutlinesCheckBox, BM_GETCHECK, 0, 0) == BST_CHECKED);
+                return 0;
             }
         }
         else if (message == WM_CLOSE)

@@ -31,7 +31,7 @@ namespace App
         m_hypercraft = std::make_unique<GGengine::Hypercraft>(m_graphics, m_window);
 
         m_camera = std::make_unique<GGengine::Camera>(m_window);
-        m_menu = std::make_unique<GameMenu>(m_window.GetHWND(), m_graphics);
+        m_menu = std::make_unique<GameMenu>(m_window.GetHWND(), m_settings);
         m_house = std::make_unique<GGengine::Mesh>(m_graphics, L"Assets/Meshes/house.obj", L"", m_lighting.Sunlight());
         m_house2 = std::make_unique<GGengine::Mesh>(m_graphics, L"Assets/Meshes/house.obj", L"", m_lighting.Sunlight());
         m_house->SetTransform({10.0f, -3.477088f, 25.0f}, {0.0f, 0.0f, 0.0f}, {1.0f, 1.0f, 1.0f});
@@ -85,16 +85,7 @@ namespace App
         {
             m_camera->Update(dt);
             auto position = m_camera->GetPosition();
-            const auto& houseBounds = m_house->GetLocalBounds();
-            const auto& house2Bounds = m_house2->GetLocalBounds();
-            GGengine::ResolveSphereBoxCollision(position, cameraRadius, houseBounds.center, houseBounds.halfSize,
-                                                m_house->GetTransformXM());
-            GGengine::ResolveSphereBoxCollision(position, cameraRadius, house2Bounds.center, house2Bounds.halfSize,
-                                                m_house2->GetTransformXM());
-            GGengine::ResolveSphereGroundCollision(position, cameraRadius,
-                                                  m_plane->GetHeight(), m_plane->GetHalfSize());
-            GGengine::ResolveSphereGroundCollision(position, cameraRadius,
-                                                  m_plane->GetHeight(), m_plane->GetHalfSize());
+            m_settings.ActivateCollision(position, cameraRadius, *m_house, *m_house2, *m_plane);
             m_camera->SetPosition(position);
         }
         // Following the hypercraft
@@ -115,9 +106,8 @@ namespace App
         m_house->DrawWireframe(m_graphics);
         m_house2->Draw(m_graphics);
         m_house2->DrawWireframe(m_graphics);
-        m_houseColliderOutline->Draw(m_graphics);
-        m_house2ColliderOutline->Draw(m_graphics);
-        m_hypercraftColliderOutline->Draw(m_graphics);
+        m_settings.ActivateColliderOutlines(*m_houseColliderOutline, *m_house2ColliderOutline,
+                                            *m_hypercraftColliderOutline);
         m_graphics.EndFrame();
     }
 

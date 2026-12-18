@@ -23,6 +23,7 @@
 #include "Plane.h"
 #include "SceneLighting.h"
 #include "GameMenu.h"
+#include "SettingsHandler.h"
 #include <chrono>
 
 #ifdef BUILD_APP_DLL
@@ -50,6 +51,7 @@ namespace App
         Window& m_window;
         GGengine::Graphics m_graphics;
         SceneLighting m_lighting;
+        SettingsHandler m_settings;
 
         // Objects to be drawn
         std::unique_ptr<GGengine::Hypercraft> m_hypercraft;
@@ -67,7 +69,8 @@ namespace App
         std::chrono::steady_clock::time_point m_lastFrameTime{};
 
         public:
-        explicit Game(Window& window) : m_window(window), m_graphics(window.GetHWND(), &window) {}
+        explicit Game(Window& window)
+            : m_window(window), m_graphics(window.GetHWND(), &window), m_settings(m_graphics) {}
         //~Game();
 
         VOID Start();
