@@ -51,7 +51,7 @@ namespace App
         bool m_antiAliasingEnabled = false;
         bool m_vSyncEnabled = true;
         bool m_collisionEnabled = true;
-        bool m_colliderOutlinesVisible = true;
-        bool m_rainEnabled = false;
+        bool m_colliderOutlinesVisible = false;
+        bool m_rainEnabled = true;
     };
 }

@@ -12,6 +12,7 @@ namespace App
           m_antiAliasingEnabled(graphics.IsAntiAliasingEnabled()),
           m_vSyncEnabled(graphics.IsVSyncEnabled())
     {
+                m_fog.SetWeather(GGengine::FogWeather::DenseFog);
     }
 
     bool SettingsHandler::IsAntiAliasingEnabled() const noexcept

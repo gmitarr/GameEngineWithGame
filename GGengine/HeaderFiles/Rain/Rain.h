@@ -35,15 +35,12 @@ namespace GGengine
             float opacity;
         };
 
-        void SpawnDrop(Drop& drop, const DirectX::XMFLOAT3& cameraPosition,
-                       DirectX::FXMVECTOR direction, DirectX::FXMVECTOR right) noexcept;
+        void SpawnDrop(Drop& drop, const DirectX::XMFLOAT3& cameraPosition) noexcept;
 
         Graphics& m_graphics;
         VertexBuffer* m_vertexBuffer = nullptr;
         std::vector<Drop> m_drops;
         std::vector<Vertex> m_vertices;
-        DirectX::XMFLOAT3 m_lastCameraPosition{};
-        bool m_hasLastCameraPosition = false;
         bool m_initialized = false;
         std::mt19937 m_randomEngine;
     };
