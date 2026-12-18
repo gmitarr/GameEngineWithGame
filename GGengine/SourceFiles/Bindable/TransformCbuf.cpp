@@ -12,7 +12,13 @@ namespace GGengine
 
     VOID TransformCbuf::Bind(Graphics &graphics) noexcept
     {
-        m_VertexConstantBuffer.Update(graphics, DirectX::XMMatrixTranspose(m_parent.GetTransformXM() * graphics.GetView() * graphics.GetProjection()));
+        const DirectX::XMMATRIX model = m_parent.GetTransformXM();
+        const DirectX::XMMATRIX view = graphics.GetView();
+        const TransformData data = {
+            DirectX::XMMatrixTranspose(model * view * graphics.GetProjection()),
+            DirectX::XMMatrixTranspose(model * view)
+        };
+        m_VertexConstantBuffer.Update(graphics, data);
         m_VertexConstantBuffer.Bind(graphics);
     }
 }

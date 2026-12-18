@@ -14,6 +14,7 @@ add_library(GGengine SHARED
     SourceFiles/Camera/Camera.cpp
     SourceFiles/Collision/Collision.cpp
     SourceFiles/Collision/ColliderOutline.cpp
+    SourceFiles/Fog/Fog.cpp
     Graphics/src/Graphics.cpp
     Graphics/src/Exercises/DrawTestCube.cpp
     Graphics/src/Exercises/DrawTestHexagon.cpp
@@ -44,6 +45,7 @@ target_include_directories(GGengine PUBLIC
     Window
     HeaderFiles/Camera
     HeaderFiles/Collision
+    HeaderFiles/Fog
     pch
     Graphics/inc
     ErrorHandler

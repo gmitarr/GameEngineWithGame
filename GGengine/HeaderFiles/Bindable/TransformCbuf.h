@@ -35,7 +35,13 @@ namespace GGengine
         //In C++ Klassen sind alle Mitglieder 
         // standardmäßig private, wenn du keine Sichtbarkeitsmodifikatoren (public:, protected: oder private:) angibst.
         private:
-        VertexConstantBuffer<DirectX::XMMATRIX> m_VertexConstantBuffer;
+        struct TransformData
+        {
+            DirectX::XMMATRIX transform;
+            DirectX::XMMATRIX modelView;
+        };
+
+        VertexConstantBuffer<TransformData> m_VertexConstantBuffer;
         const IDrawable &m_parent;
 
         public:

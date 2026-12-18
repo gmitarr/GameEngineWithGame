@@ -1,5 +1,6 @@
 #pragma once
 
+#include "Fog.h"
 #include "Graphics.h"
 
 namespace GGengine
@@ -36,8 +37,14 @@ namespace App
                           const GGengine::IDrawable& secondHouse,
                           const GGengine::IDrawable& craft) const noexcept;
 
+        GGengine::FogWeather GetWeather() const noexcept;
+        void SetWeather(GGengine::FogWeather weather) noexcept;
+        const DirectX::XMFLOAT4& GetFogColor() const noexcept;
+        void BindFog() noexcept;
+
     private:
         GGengine::Graphics& m_graphics;
+        GGengine::Fog m_fog;
         bool m_antiAliasingEnabled = false;
         bool m_vSyncEnabled = true;
         bool m_collisionEnabled = true;

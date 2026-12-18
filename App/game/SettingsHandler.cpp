@@ -8,6 +8,7 @@ namespace App
 {
     SettingsHandler::SettingsHandler(GGengine::Graphics& graphics) noexcept
         : m_graphics(graphics),
+                    m_fog(graphics),
           m_antiAliasingEnabled(graphics.IsAntiAliasingEnabled()),
           m_vSyncEnabled(graphics.IsVSyncEnabled())
     {
@@ -78,6 +79,26 @@ namespace App
     void SettingsHandler::SetColliderOutlinesVisible(bool visible) noexcept
     {
         m_colliderOutlinesVisible = visible;
+    }
+
+    GGengine::FogWeather SettingsHandler::GetWeather() const noexcept
+    {
+        return m_fog.GetWeather();
+    }
+
+    void SettingsHandler::SetWeather(GGengine::FogWeather weather) noexcept
+    {
+        m_fog.SetWeather(weather);
+    }
+
+    const DirectX::XMFLOAT4& SettingsHandler::GetFogColor() const noexcept
+    {
+        return m_fog.GetColor();
+    }
+
+    void SettingsHandler::BindFog() noexcept
+    {
+        m_fog.Bind();
     }
 
     void SettingsHandler::ActivateColliderOutlines(const GGengine::IDrawable& firstHouse,

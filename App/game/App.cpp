@@ -92,7 +92,9 @@ namespace App
         // m_hypercraft->SetPose(m_camera->GetPosition(), m_camera->GetPitch(), m_camera->GetYaw());
         // m_camera->Follow(m_hypercraft->GetPosition(), m_hypercraft->GetYaw());
         m_graphics.SetView(m_camera->GetViewMatrix());
-        m_graphics.ClearBuffer(0.35f, 0.65f, 0.95f);
+        const auto& fogColor = m_settings.GetFogColor();
+        m_graphics.ClearBuffer(fogColor.x, fogColor.y, fogColor.z);
+        m_settings.BindFog();
 
         // for (auto &b : m_boxes)
         // {
