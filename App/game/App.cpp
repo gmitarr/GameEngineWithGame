@@ -112,7 +112,9 @@ namespace App
         m_sky->Draw(m_graphics);
         m_plane->Draw(m_graphics);
         m_house->Draw(m_graphics);
+        m_house->DrawWireframe(m_graphics);
         m_house2->Draw(m_graphics);
+        m_house2->DrawWireframe(m_graphics);
         m_houseColliderOutline->Draw(m_graphics);
         m_house2ColliderOutline->Draw(m_graphics);
         m_hypercraftColliderOutline->Draw(m_graphics);

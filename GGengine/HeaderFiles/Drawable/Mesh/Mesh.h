@@ -2,6 +2,8 @@
 
 #include "IDrawable.h"
 #include "Texture.h"
+#include "PixelShader.h"
+#include "RasterizerState.h"
 #include <string>
 #include <vector>
 
@@ -32,6 +34,7 @@ namespace GGengine
                D3D11_CULL_MODE cullMode, const MeshLightData& light);
 
         VOID Draw(Graphics& graphics) const noexcept override;
+        void DrawWireframe(Graphics& graphics) const noexcept;
 
         void SetTransform(const DirectX::XMFLOAT3& position,
                           const DirectX::XMFLOAT3& rotation,
@@ -49,6 +52,8 @@ namespace GGengine
         };
 
         std::vector<MaterialBatch> m_materialBatches;
+        std::unique_ptr<PixelShader> m_wireframePixelShader;
+        std::unique_ptr<RasterizerState> m_wireframeRasterizerState;
         MeshBounds m_localBounds{};
         DirectX::XMFLOAT3 m_position = {0.0f, 0.0f, 20.0f};
         DirectX::XMFLOAT3 m_rotation = {0.0f, 0.0f, 0.0f};

@@ -83,6 +83,7 @@ set(SHADERS
     PixelShader_HYPERCRAFT.hlsl
     MeshVertexShader.hlsl
     MeshPixelShader.hlsl
+    MeshWireframePixelShader.hlsl
     MeshUntexturedPixelShader.hlsl
     PlanePixelShader.hlsl
 )

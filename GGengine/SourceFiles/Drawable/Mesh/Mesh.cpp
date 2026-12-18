@@ -299,6 +299,8 @@ namespace GGengine
         AddBind(std::make_unique<InputLayout>(graphics, layout, pvsbc.Get()));
         AddBind(std::make_unique<Topology>(graphics, D3D11_PRIMITIVE_TOPOLOGY_TRIANGLELIST));
         AddBind(std::make_unique<RasterizerState>(graphics, cullMode));
+        m_wireframeRasterizerState = std::make_unique<RasterizerState>(graphics, cullMode, D3D11_FILL_WIREFRAME);
+        m_wireframePixelShader = std::make_unique<PixelShader>(graphics, L"/Shaders/MeshWireframePixelShader.cso");
         AddBind(std::make_unique<PixelConstantBuffer<MeshLightData>>(graphics, light, 1u));
         AddBind(std::make_unique<TransformCbuf>(graphics, *this));
 
@@ -339,6 +341,19 @@ namespace GGengine
                 batch.texture->Bind(graphics);
             graphics.DrawIndexed(batch.indexCount);
         }
+    }
+
+    void Mesh::DrawWireframe(Graphics& graphics) const noexcept
+    {
+        BindAll(graphics);
+        m_wireframeRasterizerState->Bind(graphics);
+        m_wireframePixelShader->Bind(graphics);
+        for (const auto& batch : m_materialBatches)
+        {
+            batch.indexBuffer->Bind(graphics);
+            graphics.DrawIndexed(batch.indexCount);
+        }
+        BindAll(graphics);
     }
 
     void Mesh::SetTransform(const DirectX::XMFLOAT3& position,
