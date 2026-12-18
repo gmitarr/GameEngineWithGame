@@ -42,6 +42,7 @@ namespace App
         m_house2ColliderOutline = std::make_unique<GGengine::BoxColliderOutline>(m_graphics, *m_house2, house2Bounds.center, house2Bounds.halfSize);
         m_hypercraftColliderOutline = std::make_unique<GGengine::SphereColliderOutline>(m_graphics, *m_hypercraft, craftRadius);
         m_plane = std::make_unique<GGengine::Plane>(m_graphics, 200.0f, L"Assets/Textures/ground.jpg");
+        m_rain = std::make_unique<GGengine::Rain>(m_graphics);
         m_sky = std::make_unique<GGengine::Mesh>(m_graphics, L"Assets/Meshes/sphere_hq.obj",
                                                  L"Assets/Textures/sky.jpg", D3D11_CULL_NONE, m_lighting.UnlitSky());
         m_sky->SetTransform({0.0f, 0.0f, 0.0f}, {0.0f, 0.0f, 0.0f}, {400.0f, 400.0f, 400.0f});
@@ -87,6 +88,8 @@ namespace App
             auto position = m_camera->GetPosition();
             m_settings.ActivateCollision(position, cameraRadius, *m_house, *m_house2, *m_plane);
             m_camera->SetPosition(position);
+            if (m_settings.IsRainEnabled())
+                m_rain->Update(m_camera->GetPosition(), dt);
         }
         // Following the hypercraft
         // m_hypercraft->SetPose(m_camera->GetPosition(), m_camera->GetPitch(), m_camera->GetYaw());
@@ -110,6 +113,8 @@ namespace App
         m_house2->DrawWireframe(m_graphics);
         m_settings.ActivateColliderOutlines(*m_houseColliderOutline, *m_house2ColliderOutline,
                                             *m_hypercraftColliderOutline);
+        if (m_settings.IsRainEnabled())
+            m_rain->Draw(m_graphics);
         m_graphics.EndFrame();
     }
 

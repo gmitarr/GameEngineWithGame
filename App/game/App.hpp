@@ -21,6 +21,7 @@
 #include "Mesh.h"
 #include "Camera.h"
 #include "Plane.h"
+#include "Rain.h"
 #include "SceneLighting.h"
 #include "GameMenu.h"
 #include "SettingsHandler.h"
@@ -61,6 +62,7 @@ namespace App
         std::unique_ptr<GGengine::IDrawable> m_house2ColliderOutline;
         std::unique_ptr<GGengine::IDrawable> m_hypercraftColliderOutline;
         std::unique_ptr<GGengine::Plane> m_plane;
+        std::unique_ptr<GGengine::Rain> m_rain;
         std::unique_ptr<GGengine::Mesh> m_sky;
         std::unique_ptr<GGengine::Camera> m_camera;
         std::vector<std::unique_ptr<GGengine::Box>> m_boxes;

@@ -42,6 +42,9 @@ namespace App
         const DirectX::XMFLOAT4& GetFogColor() const noexcept;
         void BindFog() noexcept;
 
+        bool IsRainEnabled() const noexcept;
+        void SetRainEnabled(bool enabled) noexcept;
+
     private:
         GGengine::Graphics& m_graphics;
         GGengine::Fog m_fog;
@@ -49,5 +52,6 @@ namespace App
         bool m_vSyncEnabled = true;
         bool m_collisionEnabled = true;
         bool m_colliderOutlinesVisible = true;
+        bool m_rainEnabled = false;
     };
 }

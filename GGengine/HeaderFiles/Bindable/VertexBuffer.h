@@ -31,14 +31,15 @@ class GGENGINE_API VertexBuffer : public IBindable
 {
     public:
     template <typename V>
-    VertexBuffer(Graphics &graphics, const std::vector<V> &vertices) : dataSize(sizeof(V))
+    VertexBuffer(Graphics &graphics, const std::vector<V> &vertices, bool dynamic = false)
+        : dataSize(sizeof(V)), bufferSize(static_cast<UINT>(sizeof(V) * vertices.size())), m_dynamic(dynamic)
     {
         D3D11_BUFFER_DESC bd = {};
         bd.BindFlags = D3D11_BIND_VERTEX_BUFFER;
-        bd.Usage = D3D11_USAGE_DEFAULT;
-        bd.CPUAccessFlags = 0u;
+        bd.Usage = m_dynamic ? D3D11_USAGE_DYNAMIC : D3D11_USAGE_DEFAULT;
+        bd.CPUAccessFlags = m_dynamic ? D3D11_CPU_ACCESS_WRITE : 0u;
         bd.MiscFlags = 0u;
-        bd.ByteWidth = UINT (dataSize * vertices.size() );
+        bd.ByteWidth = bufferSize;
         bd.StructureByteStride = dataSize;
         // Subresource Data
         D3D11_SUBRESOURCE_DATA sd = {};
@@ -52,6 +53,21 @@ class GGENGINE_API VertexBuffer : public IBindable
         m_offset = 0u;
     }
 
+    template <typename V>
+    void Update(Graphics& graphics, const std::vector<V>& vertices) noexcept
+    {
+        if (!m_dynamic || vertices.size() * sizeof(V) != bufferSize)
+            return;
+
+        D3D11_MAPPED_SUBRESOURCE mapped = {};
+        if (SUCCEEDED(GetContext(graphics)->Map(m_pVertexBuffer.Get(), 0u,
+                                                D3D11_MAP_WRITE_DISCARD, 0u, &mapped)))
+        {
+            memcpy(mapped.pData, vertices.data(), bufferSize);
+            GetContext(graphics)->Unmap(m_pVertexBuffer.Get(), 0u);
+        }
+    }
+
     VOID Bind(Graphics &graphics) noexcept
     {
         GetContext(graphics)->IASetVertexBuffers(0u, 1u, m_pVertexBuffer.GetAddressOf(), &m_stride, &m_offset);
@@ -60,8 +76,10 @@ class GGENGINE_API VertexBuffer : public IBindable
 
     Microsoft::WRL::ComPtr<ID3D11Buffer> m_pVertexBuffer;
     UINT dataSize;
+    UINT bufferSize;
     UINT m_stride;
     UINT m_offset;
+    bool m_dynamic;
 
 };
 }

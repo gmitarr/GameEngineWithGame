@@ -23,7 +23,7 @@ namespace GGengine
             m_data = {{0.35f, 0.65f, 0.95f, 1.0f}, 0.0f, 500.0f, 0.0f, 0.0f};
             break;
         case FogWeather::Mist:
-            m_data = {{0.56f, 0.67f, 0.73f, 1.0f}, 24.0f, 190.0f, 1.0f, 0.0f};
+            m_data = {{0.56f, 0.67f, 0.73f, 1.0f}, 0.0f, 100.0f, 1.0f, 0.0f};
             break;
         case FogWeather::DenseFog:
             m_data = {{0.66f, 0.70f, 0.72f, 1.0f}, 0.0f, 30.0f, 1.0f, 0.0f};

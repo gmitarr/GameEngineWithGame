@@ -101,6 +101,16 @@ namespace App
         m_fog.Bind();
     }
 
+    bool SettingsHandler::IsRainEnabled() const noexcept
+    {
+        return m_rainEnabled;
+    }
+
+    void SettingsHandler::SetRainEnabled(bool enabled) noexcept
+    {
+        m_rainEnabled = enabled;
+    }
+
     void SettingsHandler::ActivateColliderOutlines(const GGengine::IDrawable& firstHouse,
                                                    const GGengine::IDrawable& secondHouse,
                                                    const GGengine::IDrawable& craft) const noexcept

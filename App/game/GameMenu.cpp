@@ -6,7 +6,7 @@ namespace
 {
     constexpr wchar_t MenuWindowClass[] = L"GameEnginePauseMenu";
     constexpr int MenuWidth = 390;
-    constexpr int MenuHeight = 420;
+    constexpr int MenuHeight = 470;
 }
 
 namespace App
@@ -95,12 +95,16 @@ namespace App
         SendMessageW(m_weatherComboBox, CB_ADDSTRING, 0, reinterpret_cast<LPARAM>(L"Clear"));
         SendMessageW(m_weatherComboBox, CB_ADDSTRING, 0, reinterpret_cast<LPARAM>(L"Misty"));
         SendMessageW(m_weatherComboBox, CB_ADDSTRING, 0, reinterpret_cast<LPARAM>(L"Dense fog"));
-        m_settingsStatus = makeControl(L"STATIC", L"Changes apply immediately.", SS_LEFT, 55, 310, 280, 25, 0);
-        m_backButton = makeControl(L"BUTTON", L"Back", BS_DEFPUSHBUTTON, 85, 344, 220, 34, BackButton);
+        m_rainCheckBox = makeControl(
+            L"BUTTON", L"Rain", BS_AUTOCHECKBOX,
+            55, 318, 280, 30, RainCheckBox);
+        m_settingsStatus = makeControl(L"STATIC", L"Changes apply immediately.", SS_LEFT, 55, 355, 280, 25, 0);
+        m_backButton = makeControl(L"BUTTON", L"Back", BS_DEFPUSHBUTTON, 85, 389, 220, 34, BackButton);
 
         if (!m_mainTitle || !m_resumeButton || !m_settingsButton || !m_quitButton ||
             !m_settingsTitle || !m_antiAliasingCheckBox || !m_vSyncCheckBox || !m_collisionCheckBox ||
-            !m_colliderOutlinesCheckBox || !m_weatherLabel || !m_weatherComboBox || !m_settingsStatus || !m_backButton)
+            !m_colliderOutlinesCheckBox || !m_weatherLabel || !m_weatherComboBox || !m_rainCheckBox ||
+            !m_settingsStatus || !m_backButton)
         {
             throw std::runtime_error("Failed to create pause menu controls");
         }
@@ -150,6 +154,7 @@ namespace App
         ShowWindow(m_colliderOutlinesCheckBox, showMain ? SW_HIDE : SW_SHOW);
         ShowWindow(m_weatherLabel, showMain ? SW_HIDE : SW_SHOW);
         ShowWindow(m_weatherComboBox, showMain ? SW_HIDE : SW_SHOW);
+        ShowWindow(m_rainCheckBox, showMain ? SW_HIDE : SW_SHOW);
         ShowWindow(m_settingsStatus, showMain ? SW_HIDE : SW_SHOW);
         ShowWindow(m_backButton, showMain ? SW_HIDE : SW_SHOW);
 
@@ -166,6 +171,8 @@ namespace App
                          m_settings.AreColliderOutlinesVisible() ? BST_CHECKED : BST_UNCHECKED, 0);
             SendMessageW(m_weatherComboBox, CB_SETCURSEL,
                          static_cast<WPARAM>(m_settings.GetWeather()), 0);
+            SendMessageW(m_rainCheckBox, BM_SETCHECK,
+                         m_settings.IsRainEnabled() ? BST_CHECKED : BST_UNCHECKED, 0);
             EnableWindow(m_antiAliasingCheckBox, supported);
             SetWindowTextW(m_settingsStatus, supported
                 ? L"Changes apply immediately."
@@ -244,6 +251,10 @@ namespace App
                     m_settings.SetWeather(static_cast<GGengine::FogWeather>(selection));
                 return 0;
             }
+            case RainCheckBox:
+                m_settings.SetRainEnabled(
+                    SendMessageW(m_rainCheckBox, BM_GETCHECK, 0, 0) == BST_CHECKED);
+                return 0;
             }
         }
         else if (message == WM_CLOSE)

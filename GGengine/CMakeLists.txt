@@ -15,6 +15,7 @@ add_library(GGengine SHARED
     SourceFiles/Collision/Collision.cpp
     SourceFiles/Collision/ColliderOutline.cpp
     SourceFiles/Fog/Fog.cpp
+    SourceFiles/Rain/Rain.cpp
     Graphics/src/Graphics.cpp
     Graphics/src/Exercises/DrawTestCube.cpp
     Graphics/src/Exercises/DrawTestHexagon.cpp
@@ -46,6 +47,7 @@ target_include_directories(GGengine PUBLIC
     HeaderFiles/Camera
     HeaderFiles/Collision
     HeaderFiles/Fog
+    HeaderFiles/Rain
     pch
     Graphics/inc
     ErrorHandler
@@ -88,6 +90,7 @@ set(SHADERS
     MeshWireframePixelShader.hlsl
     MeshUntexturedPixelShader.hlsl
     PlanePixelShader.hlsl
+    RainVertexShader.hlsl
 )
 
 # Compile each shader

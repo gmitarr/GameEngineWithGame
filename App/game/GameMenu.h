@@ -35,7 +35,8 @@ namespace App
             VSyncCheckBox = 2003,
             CollisionCheckBox = 2004,
             ColliderOutlinesCheckBox = 2005,
-            WeatherComboBox = 2006
+            WeatherComboBox = 2006,
+            RainCheckBox = 2007
         };
 
         static LRESULT CALLBACK WindowProc(HWND hwnd, UINT message, WPARAM wParam, LPARAM lParam);
@@ -55,6 +56,7 @@ namespace App
         HWND m_vSyncCheckBox = nullptr;
         HWND m_collisionCheckBox = nullptr;
         HWND m_colliderOutlinesCheckBox = nullptr;
+        HWND m_rainCheckBox = nullptr;
         HWND m_weatherLabel = nullptr;
         HWND m_weatherComboBox = nullptr;
         HWND m_settingsStatus = nullptr;
