@@ -91,6 +91,7 @@ set(SHADERS
     MeshUntexturedPixelShader.hlsl
     PlanePixelShader.hlsl
     RainVertexShader.hlsl
+    RainPixelShader.hlsl
 )
 
 # Compile each shader

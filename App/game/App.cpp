@@ -88,13 +88,13 @@ namespace App
             auto position = m_camera->GetPosition();
             m_settings.ActivateCollision(position, cameraRadius, *m_house, *m_house2, *m_plane);
             m_camera->SetPosition(position);
-            if (m_settings.IsRainEnabled())
-                m_rain->Update(m_camera->GetPosition(), dt);
         }
         // Following the hypercraft
         // m_hypercraft->SetPose(m_camera->GetPosition(), m_camera->GetPitch(), m_camera->GetYaw());
         // m_camera->Follow(m_hypercraft->GetPosition(), m_hypercraft->GetYaw());
         m_graphics.SetView(m_camera->GetViewMatrix());
+        if (!m_menu->IsVisible() && m_settings.IsRainEnabled())
+            m_rain->Update(m_camera->GetPosition(), dt);
         const auto& fogColor = m_settings.GetFogColor();
         m_graphics.ClearBuffer(fogColor.x, fogColor.y, fogColor.z);
         m_settings.BindFog();
@@ -108,9 +108,9 @@ namespace App
         m_sky->Draw(m_graphics);
         m_plane->Draw(m_graphics);
         m_house->Draw(m_graphics);
-        m_house->DrawWireframe(m_graphics);
+        // m_house->DrawWireframe(m_graphics);
         m_house2->Draw(m_graphics);
-        m_house2->DrawWireframe(m_graphics);
+        // m_house2->DrawWireframe(m_graphics);
         m_settings.ActivateColliderOutlines(*m_houseColliderOutline, *m_house2ColliderOutline,
                                             *m_hypercraftColliderOutline);
         if (m_settings.IsRainEnabled())

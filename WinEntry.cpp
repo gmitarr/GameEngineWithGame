@@ -67,7 +67,7 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLine
             }
         }
         if (msg.message != WM_QUIT)
-            game.DoFrame();
+        game.DoFrame();
     }
 
     delete i; // Deallocate the memory for the integer

@@ -100,6 +100,8 @@ namespace GGengine
 		// Important methods
 		VOID EndFrame();
 		VOID ClearBuffer(float red, float green, float blue) noexcept;
+		void SetAlphaBlendingEnabled(bool enabled) noexcept;
+		void SetDepthWriteEnabled(bool enabled) noexcept;
 		bool SetAntiAliasingEnabled(bool enabled) noexcept;
 		bool IsAntiAliasingEnabled() const noexcept;
 		bool IsAntiAliasingSupported() const noexcept;
@@ -143,12 +145,15 @@ namespace GGengine
 
 		Microsoft::WRL::ComPtr<IDXGISwapChain> m_pSwap;
 		Microsoft::WRL::ComPtr<ID3D11RenderTargetView> m_pTarget;
+		Microsoft::WRL::ComPtr<ID3D11BlendState> m_pAlphaBlendState;
 		Microsoft::WRL::ComPtr<ID3D11Texture2D> m_pBackBuffer;
 		Microsoft::WRL::ComPtr<ID3D11Texture2D> m_pMultisampledColor;
 		Microsoft::WRL::ComPtr<ID3D11RenderTargetView> m_pMultisampledTarget;
 		Microsoft::WRL::ComPtr<ID3D11Buffer> m_pConstantBuffer;
 		Microsoft::WRL::ComPtr<ID3D11DepthStencilView> m_pDepthStencilView;
 		Microsoft::WRL::ComPtr<ID3D11DepthStencilView> m_pMultisampledDepthStencilView;
+		Microsoft::WRL::ComPtr<ID3D11DepthStencilState> m_pDepthStencilState;
+		Microsoft::WRL::ComPtr<ID3D11DepthStencilState> m_pDepthReadState;
 		UINT m_sampleCount = 1u;
 		UINT m_sampleQuality = 0u;
 		bool m_antiAliasingEnabled = false;

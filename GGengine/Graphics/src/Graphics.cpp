@@ -113,10 +113,26 @@ namespace GGengine
         dsDesc.DepthEnable = TRUE;
         dsDesc.DepthWriteMask = D3D11_DEPTH_WRITE_MASK_ALL;
         dsDesc.DepthFunc = D3D11_COMPARISON_LESS;
-        Microsoft::WRL::ComPtr<ID3D11DepthStencilState> pDSState;
-        hr = m_pDevice->CreateDepthStencilState(&dsDesc, &pDSState);
+        hr = m_pDevice->CreateDepthStencilState(&dsDesc, &m_pDepthStencilState);
         CHECK_HRESULT(hr, L"Failed to create depth stencil state");
-        m_pContext->OMSetDepthStencilState(pDSState.Get(), 1u);
+        D3D11_DEPTH_STENCIL_DESC depthReadDesc = dsDesc;
+        depthReadDesc.DepthWriteMask = D3D11_DEPTH_WRITE_MASK_ZERO;
+        hr = m_pDevice->CreateDepthStencilState(&depthReadDesc, &m_pDepthReadState);
+        CHECK_HRESULT(hr, L"Failed to create depth-read stencil state");
+        m_pContext->OMSetDepthStencilState(m_pDepthStencilState.Get(), 1u);
+
+        D3D11_BLEND_DESC blendDesc = {};
+        auto& renderTargetBlend = blendDesc.RenderTarget[0];
+        renderTargetBlend.BlendEnable = TRUE;
+        renderTargetBlend.SrcBlend = D3D11_BLEND_SRC_ALPHA;
+        renderTargetBlend.DestBlend = D3D11_BLEND_INV_SRC_ALPHA;
+        renderTargetBlend.BlendOp = D3D11_BLEND_OP_ADD;
+        renderTargetBlend.SrcBlendAlpha = D3D11_BLEND_ONE;
+        renderTargetBlend.DestBlendAlpha = D3D11_BLEND_INV_SRC_ALPHA;
+        renderTargetBlend.BlendOpAlpha = D3D11_BLEND_OP_ADD;
+        renderTargetBlend.RenderTargetWriteMask = D3D11_COLOR_WRITE_ENABLE_ALL;
+        hr = m_pDevice->CreateBlendState(&blendDesc, &m_pAlphaBlendState);
+        CHECK_HRESULT(hr, L"Failed to create alpha blend state");
 
         D3D11_TEXTURE2D_DESC descDepth = {};
         descDepth.Width = static_cast<UINT>(width);
@@ -216,6 +232,18 @@ namespace GGengine
             ? m_pMultisampledDepthStencilView.Get()
             : m_pDepthStencilView.Get();
         m_pContext->ClearDepthStencilView(depthTarget, D3D11_CLEAR_DEPTH, 1.0f, 0u);
+    }
+
+    void Graphics::SetAlphaBlendingEnabled(bool enabled) noexcept
+    {
+        const FLOAT blendFactor[4] = {0.0f, 0.0f, 0.0f, 0.0f};
+        m_pContext->OMSetBlendState(enabled ? m_pAlphaBlendState.Get() : nullptr, blendFactor, 0xffffffffu);
+    }
+
+    void Graphics::SetDepthWriteEnabled(bool enabled) noexcept
+    {
+        m_pContext->OMSetDepthStencilState(
+            enabled ? m_pDepthStencilState.Get() : m_pDepthReadState.Get(), 1u);
     }
 /****************************************************************************************** */
 
