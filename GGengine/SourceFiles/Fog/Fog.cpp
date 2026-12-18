@@ -26,7 +26,7 @@ namespace GGengine
             m_data = {{0.56f, 0.67f, 0.73f, 1.0f}, 24.0f, 190.0f, 1.0f, 0.0f};
             break;
         case FogWeather::DenseFog:
-            m_data = {{0.66f, 0.70f, 0.72f, 1.0f}, 5.0f, 65.0f, 1.0f, 0.0f};
+            m_data = {{0.66f, 0.70f, 0.72f, 1.0f}, 0.0f, 30.0f, 1.0f, 0.0f};
             break;
         }
         m_buffer.Update(m_graphics, m_data);
